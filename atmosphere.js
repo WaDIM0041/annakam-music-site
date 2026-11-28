@@ -127,7 +127,7 @@
   // Use a softer corona over the halo, with more headroom than the old bars.
   for(let i=0;i<rayLevels.length;i++){
    const step=i/(rayLevels.length-1);
-   const signal=active?bins[Math.min(bins.length-1,Math.round(1+step**1.65*32))]/255:0;
+   const signal=active?bins[Math.min(bins.length-1,Math.round(1+step**1.65*32))]/255:playing?(.25+.17*Math.sin(clock*5+i*.71)+.07*Math.sin(clock*9-i*.32)):0;
    const raw=lightLayout.matches?Math.min(1,signal*1.35):signal;
    const level=enabled?rayLevels[i]+(raw-rayLevels[i])*(raw>rayLevels[i]?.58:.23):0;
    rayLevels[i]=level;
@@ -179,16 +179,16 @@
   }
  }
  function tick(now){
-  frame=0;if(!enabled||document.hidden||!audioIsPlaying||!visualizerVisible||!analyser)return;
+  frame=0;if(!enabled||document.hidden||!audioIsPlaying||!visualizerVisible)return;
   const interval=1000/(coarse.matches||lowPower?24:30);
   if(now-lastFrame>=interval){const delta=lastClock?Math.min((now-lastClock)/1000,.1):0;clock+=delta;lastClock=now;lastFrame=now;frameCounter++;
    pointer.x+=(target.x-pointer.x)*.06;pointer.y+=(target.y-pointer.y)*.06;
    root.style.setProperty('--px',pointer.x.toFixed(3));root.style.setProperty('--py',pointer.y.toFixed(3));
    drawSpectrum();drawGL();drawDust();
   }
-  if(enabled&&!document.hidden&&audioIsPlaying&&visualizerVisible&&analyser)frame=requestAnimationFrame(tick);
+  if(enabled&&!document.hidden&&audioIsPlaying&&visualizerVisible)frame=requestAnimationFrame(tick);
  }
- function schedule(){cancelAnimationFrame(frame);frame=0;lastClock=0;if(enabled&&!document.hidden&&audioIsPlaying&&visualizerVisible&&analyser)frame=requestAnimationFrame(tick);else{drawSpectrum();drawGL();drawDust();}}
+ function schedule(){cancelAnimationFrame(frame);frame=0;lastClock=0;if(enabled&&!document.hidden&&audioIsPlaying&&visualizerVisible)frame=requestAnimationFrame(tick);else{drawSpectrum();drawGL();drawDust();}}
  function setAudioPlaying(value){audioIsPlaying=Boolean(value);schedule();}
  function update(){
   enabled=preference&&!reduce.matches;
