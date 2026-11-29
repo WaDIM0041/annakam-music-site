@@ -39,8 +39,8 @@
   {id:'chrono',title:'Chrono Loop Anomaly',file:'audio/chrono.mp3',cover:'chrono',word:'Chrono.',tag:'MINIMAL ELECTRONIC · SOUND EXPLORATIONS',description:'Короткая звуковая аномалия: петля времени, ритм и цифровое эхо.',duration:123.04}
  ];
  const coverImages={
-  'december-warm-lights':'assets/covers/december-warm-lights.webp',
-  'december-awaits':'assets/covers/december-awaits.webp',
+  'december-warm-lights':'assets/covers/december-awaits.webp',
+  'december-awaits':'assets/covers/december-warm-lights.webp',
   '30-november-sister':'assets/covers/30-november-sister.webp',
   'happy-birthday-sister':'assets/covers/happy-birthday-sister.webp',
   'long-winter-remix':'assets/covers/long-winter-remix.webp',
