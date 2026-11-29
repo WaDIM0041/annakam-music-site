@@ -16,6 +16,7 @@
   }
  }
  const tracks=[
+  {id:'december-enters-home',title:'30 - Декабрь входит в дом — Дар зимы (Winter Trance 108 BPM)',file:'audio/december-enters-home.mp3',cover:'december-enters-home',trackNumber:30,word:'',tag:'makanna · TRACK 30 · WINTER TRANCE · 108 BPM',description:'Зимний транс с атмосферой праздничного города и тёплого света в окнах.',duration:227.973500,sourceUrl:'https://suno.com/s/XtdKSfHopuKkmszt'},
   {id:'december-warm-lights',title:'29 - Декабрь (женский вокал)',file:'audio/december-warm-lights.mp3',cover:'december-warm-lights',trackNumber:29,word:'',tag:'makanna · TRACK 29 · WINTER TRANCE · 108 BPM',description:'Зимняя композиция о декабре, тёплом свете окон и вечернем Петербурге.',duration:247.013500},
   {id:'december-awaits',title:'28 - Декабрь (мужской вокал)',file:'audio/december-awaits.mp3',cover:'december-awaits',trackNumber:28,group:'experiments',word:'',tag:'makanna · TRACK 28 · WINTER TRANCE · 108 BPM',description:'Зимний транс с настроением ожидания декабря, светом окон и атмосферой вечернего города.',duration:244.213500},
   {id:'30-november-sister',title:'27 - С днём рождения, сестрёнка (30 ноября)',file:'audio/30-november-sister.mp3',cover:'30-november-sister',trackNumber:27,word:'',tag:'makanna · TRACK 27 · TRANCE · 110 BPM',description:'Поздравление сестрёнке на русском языке. Вечерний Петербург, снег над Невой и тёплые слова в ритме транса.',duration:338.413500},
@@ -39,6 +40,7 @@
   {id:'chrono',title:'Chrono Loop Anomaly',file:'audio/chrono.mp3',cover:'chrono',word:'Chrono.',tag:'MINIMAL ELECTRONIC · SOUND EXPLORATIONS',description:'Короткая звуковая аномалия: петля времени, ритм и цифровое эхо.',duration:123.04}
  ];
  const coverImages={
+  'december-enters-home':'assets/covers/december-enters-home.webp',
   'december-warm-lights':'assets/covers/december-awaits.webp',
   'december-awaits':'assets/covers/december-warm-lights.webp',
   '30-november-sister':'assets/covers/30-november-sister.webp',
@@ -132,7 +134,7 @@
    tag.className='eyebrow';tag.textContent=t.tag;title.textContent=t.title;description.className='track-description';description.textContent=t.description;artist.className='track-artist';artist.textContent='makanna';
    const eq=document.createElement('span');eq.className='track-equalizer';eq.setAttribute('aria-hidden','true');eq.innerHTML='<i></i><i></i><i></i>';eq.hidden=true;artist.append(eq);names.append(tag,title,description,artist);
    const tail=document.createElement('div');tail.className='track-tail';const duration=document.createElement('span');duration.className='track-duration';duration.textContent=format(t.duration)+' / MP3';
-   const download=document.createElement('a');download.className='download';download.href=t.file;download.download=t.title+'.mp3';download.setAttribute('aria-label','Скачать '+t.title+' в MP3');download.title='Скачать MP3';download.innerHTML=icon('down');const shareButton=document.createElement('button');shareButton.type='button';shareButton.className='share-track';shareButton.textContent='Поделиться';shareButton.setAttribute('aria-label','Поделиться: '+t.title);shareButton.addEventListener('click',()=>share(t.title,shareUrl(t.id)));tail.append(duration,download,shareButton);
+   const download=document.createElement('a');download.className='download';download.href=t.file;download.download=t.title+'.mp3';download.setAttribute('aria-label','Скачать '+t.title+' в MP3');download.title='Скачать MP3';download.innerHTML=icon('down');const shareButton=document.createElement('button');shareButton.type='button';shareButton.className='share-track';shareButton.textContent='Поделиться';shareButton.setAttribute('aria-label','Поделиться: '+t.title);shareButton.addEventListener('click',()=>share(t.title,shareUrl(t.id)));tail.append(duration,download,shareButton);if(t.sourceUrl){const sourceLink=document.createElement('a');sourceLink.href=t.sourceUrl;sourceLink.target='_blank';sourceLink.rel='noopener noreferrer';sourceLink.className='share-track';sourceLink.textContent='Слушать в Suno';sourceLink.setAttribute('aria-label','Открыть '+t.title+' в Suno');tail.append(sourceLink);}
    info.append(names,tail);card.append(cover,info);(t.group==='experiments'?$('experiments-tracks'):list).append(card);cards.set(t.id,{card,play,eq});
    const q=document.createElement('button');q.className='queue-track';q.dataset.play=t.id;q.innerHTML='<span>'+String(i+1).padStart(2,'0')+'</span><span></span>'+icon('play');q.children[1].textContent=t.title;$('queue-tracks').append(q);
   });
