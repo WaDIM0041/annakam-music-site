@@ -17,11 +17,11 @@
  }
  const tracks=[
   {id:'december-warm-lights',title:'29 - Декабрь (женский вокал)',file:'audio/december-warm-lights.mp3',cover:'december-warm-lights',trackNumber:29,word:'',tag:'makanna · TRACK 29 · WINTER TRANCE · 108 BPM',description:'Зимняя композиция о декабре, тёплом свете окон и вечернем Петербурге.',duration:247.013500},
-  {id:'december-awaits',title:'28 - Декабрь (мужской вокал)',file:'audio/december-awaits.mp3',cover:'december-awaits',trackNumber:28,word:'',tag:'makanna · TRACK 28 · WINTER TRANCE · 108 BPM',description:'Зимний транс с настроением ожидания декабря, светом окон и атмосферой вечернего города.',duration:244.213500},
+  {id:'december-awaits',title:'28 - Декабрь (мужской вокал)',file:'audio/december-awaits.mp3',cover:'december-awaits',trackNumber:28,group:'experiments',word:'',tag:'makanna · TRACK 28 · WINTER TRANCE · 108 BPM',description:'Зимний транс с настроением ожидания декабря, светом окон и атмосферой вечернего города.',duration:244.213500},
   {id:'30-november-sister',title:'27 - С днём рождения, сестрёнка (30 ноября)',file:'audio/30-november-sister.mp3',cover:'30-november-sister',trackNumber:27,word:'',tag:'makanna · TRACK 27 · TRANCE · 110 BPM',description:'Поздравление сестрёнке на русском языке. Вечерний Петербург, снег над Невой и тёплые слова в ритме транса.',duration:338.413500},
   {id:'happy-birthday-sister',title:'26 - Happy Birthday, Sister!',file:'audio/happy-birthday-sister.mp3',cover:'happy-birthday-sister',trackNumber:26,word:'',tag:'makanna · TRACK 26',description:'Поздравление сестре на английском языке. За окном снежный Петербург, а дома горят свечи на праздничном торте.',duration:297.773500},
   {id:'long-winter-remix',title:'25 - Эта долгая зима (Зимний вечер) — Vocal Trance Remix · 108 BPM',file:'audio/long-winter-remix-108.mp3',cover:'long-winter-remix',trackNumber:25,word:'',tag:'makanna · TRACK 25 · VOCAL TRANCE · 108 BPM',description:'Ритмичный ремикс «Зимнего вечера» из альбома «Опера Вселенной»: атмосферные синтезаторы, глубокий бас и мужской вокал.',duration:294.49},
-  {id:'01-winter-evening-light',title:'24 - COVER По мотивам — «Зимний вечер» Vocal Trance 13 — ОПЕРА ВСЕЛЕННОЙ ЛАЙТ',file:'audio/01-winter-evening-light.mp3',cover:'01-winter-evening-light',trackNumber:24,word:'',tag:'makanna · TRACK 24 · VOCAL TRANCE',description:'Лёгкая версия песни «Зимний вечер» — зимняя атмосфера и мелодия в новом звучании.',duration:389.61},
+  {id:'01-winter-evening-light',title:'24 - COVER По мотивам — «Зимний вечер» Vocal Trance 13 — ОПЕРА ВСЕЛЕННОЙ ЛАЙТ',file:'audio/01-winter-evening-light.mp3',cover:'01-winter-evening-light',trackNumber:24,group:'experiments',word:'',tag:'makanna · TRACK 24 · VOCAL TRANCE',description:'Лёгкая версия песни «Зимний вечер» — зимняя атмосфера и мелодия в новом звучании.',duration:389.61},
   {id:'23-side-window',title:'23 - side Window 1 Thank You, Universe',file:'audio/23-side-window-thank-you-universe.mp3',cover:'23-side-window',trackNumber:23,word:'',tag:'makanna · TRACK 23',description:'Композиция из проекта «Опера Вселенной» — музыкальное размышление о благодарности.',duration:339.85},
   {id:'21-the-mark-remains',title:'21 - The Mark Remains My ideas',file:'audio/21-the-mark-remains.mp3',cover:'21-the-mark-remains',trackNumber:21,word:'',tag:'makanna · TRACK 21',description:'Музыкальная история о следе, который остаётся с нами.',duration:217.61},
   {id:'20-quiet-gratitude',title:'20 - Тихая благодарность медляк',file:'audio/20-quiet-gratitude.mp3',cover:'20-quiet-gratitude',trackNumber:20,word:'',tag:'makanna · TRACK 20',description:'Тихая мелодия благодарности для спокойного вечера и неспешного танца.',duration:219.17},
@@ -119,7 +119,7 @@
   radioMount.append(frame);
  });
  function render(){
-  list.replaceChildren();$('queue-tracks').replaceChildren();
+  list.replaceChildren();$('experiments-tracks').replaceChildren();$('queue-tracks').replaceChildren();
   tracks.forEach((t,i)=>{
    const card=document.createElement('article');card.className='track reveal';card.dataset.id=t.id;
    const cover=document.createElement('div');cover.className='cover '+t.cover;
@@ -133,10 +133,10 @@
    const eq=document.createElement('span');eq.className='track-equalizer';eq.setAttribute('aria-hidden','true');eq.innerHTML='<i></i><i></i><i></i>';eq.hidden=true;artist.append(eq);names.append(tag,title,description,artist);
    const tail=document.createElement('div');tail.className='track-tail';const duration=document.createElement('span');duration.className='track-duration';duration.textContent=format(t.duration)+' / MP3';
    const download=document.createElement('a');download.className='download';download.href=t.file;download.download=t.title+'.mp3';download.setAttribute('aria-label','Скачать '+t.title+' в MP3');download.title='Скачать MP3';download.innerHTML=icon('down');const shareButton=document.createElement('button');shareButton.type='button';shareButton.className='share-track';shareButton.textContent='Поделиться';shareButton.setAttribute('aria-label','Поделиться: '+t.title);shareButton.addEventListener('click',()=>share(t.title,shareUrl(t.id)));tail.append(duration,download,shareButton);
-   info.append(names,tail);card.append(cover,info);list.append(card);cards.set(t.id,{card,play,eq});
+   info.append(names,tail);card.append(cover,info);(t.group==='experiments'?$('experiments-tracks'):list).append(card);cards.set(t.id,{card,play,eq});
    const q=document.createElement('button');q.className='queue-track';q.dataset.play=t.id;q.innerHTML='<span>'+String(i+1).padStart(2,'0')+'</span><span></span>'+icon('play');q.children[1].textContent=t.title;$('queue-tracks').append(q);
   });
-  $('track-count').textContent=$('nav-count').textContent=String(tracks.length).padStart(2,'0');
+  $('track-count').textContent=$('nav-count').textContent=String(list.childElementCount).padStart(2,'0');$('experiments-count').textContent=String($('experiments-tracks').childElementCount).padStart(2,'0');
   window.AnnaAtmosphere?.observe();
  }
  function update(){
@@ -295,7 +295,7 @@
  }
  addEventListener('scroll',syncFloatingSphere,{passive:true});addEventListener('resize',syncFloatingSphere);syncFloatingSphere();
  const search=$('search');
- function filter(){const query=search.value.trim().toLocaleLowerCase();let count=0;tracks.forEach(t=>{const card=cards.get(t.id).card;card.hidden=!t.title.toLocaleLowerCase().includes(query);if(!card.hidden){count++;card.classList.remove('waiting');}});$('empty').hidden=count>0;}
+ function filter(){const query=search.value.trim().toLocaleLowerCase();let count=0;tracks.forEach(t=>{const card=cards.get(t.id).card;card.hidden=!t.title.toLocaleLowerCase().includes(query);if(!card.hidden){count++;card.classList.remove('waiting');}});$('empty').hidden=count>0;$('experiments').hidden=!$('experiments-tracks').querySelector('.track:not([hidden])');}
  search.addEventListener('input',filter);
  $('clear-search').addEventListener('click',()=>{search.value='';filter();search.focus();});
  function showQueue(open){queue.hidden=!open;$('queue').setAttribute('aria-expanded',String(open));$('queue').setAttribute('aria-label',open?'Закрыть очередь треков':'Открыть очередь треков');}
