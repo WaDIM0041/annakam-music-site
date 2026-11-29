@@ -16,6 +16,8 @@
   }
  }
  const tracks=[
+  {id:'30-november-sister',title:'27 - 30 ноября, сестрёнка (Trance 110 BPM)',file:'audio/30-november-sister.mp3',cover:'30-november-sister',trackNumber:27,word:'',tag:'makanna · TRACK 27 · TRANCE · 110 BPM',description:'Поздравление сестрёнке на русском языке. Вечерний Петербург, снег над Невой и тёплые слова в ритме транса.',duration:338.413500},
+  {id:'happy-birthday-sister',title:'26 - Happy Birthday, Sister!',file:'audio/happy-birthday-sister.mp3',cover:'happy-birthday-sister',trackNumber:26,word:'',tag:'makanna · TRACK 26',description:'Поздравление сестре на английском языке. За окном снежный Петербург, а дома горят свечи на праздничном торте.',duration:297.773500},
   {id:'long-winter-remix',title:'25 - Эта долгая зима (Зимний вечер) — Vocal Trance Remix · 108 BPM',file:'audio/long-winter-remix-108.mp3',cover:'long-winter-remix',trackNumber:25,word:'',tag:'makanna · TRACK 25 · VOCAL TRANCE · 108 BPM',description:'Ритмичный ремикс «Зимнего вечера» из альбома «Опера Вселенной»: атмосферные синтезаторы, глубокий бас и мужской вокал.',duration:294.49},
   {id:'01-winter-evening-light',title:'24 - COVER По мотивам — «Зимний вечер» Vocal Trance 13 — ОПЕРА ВСЕЛЕННОЙ ЛАЙТ',file:'audio/01-winter-evening-light.mp3',cover:'01-winter-evening-light',trackNumber:24,word:'',tag:'makanna · TRACK 24 · VOCAL TRANCE',description:'Лёгкая версия песни «Зимний вечер» — зимняя атмосфера и мелодия в новом звучании.',duration:389.61},
   {id:'23-side-window',title:'23 - side Window 1 Thank You, Universe',file:'audio/23-side-window-thank-you-universe.mp3',cover:'23-side-window',trackNumber:23,word:'',tag:'makanna · TRACK 23',description:'Композиция из проекта «Опера Вселенной» — музыкальное размышление о благодарности.',duration:339.85},
@@ -35,6 +37,8 @@
   {id:'chrono',title:'Chrono Loop Anomaly',file:'audio/chrono.mp3',cover:'chrono',word:'Chrono.',tag:'MINIMAL ELECTRONIC · SOUND EXPLORATIONS',description:'Короткая звуковая аномалия: петля времени, ритм и цифровое эхо.',duration:123.04}
  ];
  const coverImages={
+  '30-november-sister':'assets/covers/30-november-sister.webp',
+  'happy-birthday-sister':'assets/covers/happy-birthday-sister.webp',
   'long-winter-remix':'assets/covers/long-winter-remix.webp',
   '01-winter-evening-light':'assets/covers/24-winter-evening-light.webp',
   '23-side-window':'assets/covers/brand-23-side-window.svg',
