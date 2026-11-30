@@ -190,7 +190,7 @@ body:not(.is-playing) .sound-core{--star-energy:0}
 }
 .is-playing .track.active {
  background-color: #3564544d;
- border-color: #a9c89385;
+ border-color: #6bc7c9bd;
 }
 .track-playing-label {
  display: none;
@@ -229,7 +229,7 @@ body:not(.is-playing) .sound-core{--star-energy:0}
   border-radius: inherit;
   pointer-events: none;
   background: conic-gradient(from var(--track-orbit-angle, 0deg),
-   transparent 0% 25%, #bfe9ad73 34%, #d9f5b8 40%, #bfe9ad73 46%, transparent 55% 100%);
+   transparent 0% 25%, #81d9de80 34%, #c6f9fa 40%, #81d9de80 46%, transparent 55% 100%);
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
   mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
