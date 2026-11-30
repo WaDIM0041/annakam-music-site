@@ -16,6 +16,7 @@
   }
  }
  const tracks=[
+  {id:'unfamiliar-window-progressive-mix',title:'31 - Незнакомое окно — Progressive Mix',file:'audio/unfamiliar-window-progressive-mix.mp3',cover:'unfamiliar-window-progressive-mix',trackNumber:31,word:'',tag:'makanna · TRACK 31 · PROGRESSIVE MIX',description:'Ночной двор, мокрая мостовая и тёплый свет в незнакомом окне. Композиция из проекта «Опера Вселенной».',duration:248.640000},
   {id:'december-enters-home',title:'30 - Декабрь входит в дом — Дар зимы (Winter Trance 108 BPM)',file:'audio/december-enters-home.mp3',cover:'december-enters-home',trackNumber:30,word:'',tag:'makanna · TRACK 30 · WINTER TRANCE · 108 BPM',description:'Зимний транс с атмосферой праздничного города и тёплого света в окнах.',duration:227.973500,sourceUrl:'https://suno.com/s/XtdKSfHopuKkmszt'},
   {id:'december-warm-lights',title:'29 - Декабрь (женский вокал)',file:'audio/december-warm-lights.mp3',cover:'december-warm-lights',trackNumber:29,word:'',tag:'makanna · TRACK 29 · WINTER TRANCE · 108 BPM',description:'Зимняя композиция о декабре, тёплом свете окон и вечернем Петербурге.',duration:247.013500},
   {id:'december-awaits',title:'28 - Декабрь (мужской вокал)',file:'audio/december-awaits.mp3',cover:'december-awaits',trackNumber:28,group:'experiments',word:'',tag:'makanna · TRACK 28 · WINTER TRANCE · 108 BPM',description:'Зимний транс с настроением ожидания декабря, светом окон и атмосферой вечернего города.',duration:244.213500},
@@ -63,6 +64,7 @@ function renderQueue(){
   });
 }
 const coverImages={
+  'unfamiliar-window-progressive-mix':'assets/covers/unfamiliar-window-progressive-mix.webp',
   'december-enters-home':'assets/covers/december-enters-home.webp',
   'december-warm-lights':'assets/covers/december-awaits.webp',
   'december-awaits':'assets/covers/december-warm-lights.webp',
