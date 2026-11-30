@@ -209,3 +209,36 @@ body:not(.is-playing) .sound-core{--star-energy:0}
 @media (prefers-reduced-motion: reduce) {
  .track { transition: none; }
 }
+
+/* The moving contour follows the studio site's showcase cards. */
+@property --track-orbit-angle {
+ syntax: '<angle>';
+ inherits: false;
+ initial-value: 0deg;
+}
+@keyframes track-orbit {
+ to { --track-orbit-angle: 360deg; }
+}
+@supports (mask-composite: exclude) or (-webkit-mask-composite: xor) {
+ .is-playing .track.active::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  padding: 2px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: conic-gradient(from var(--track-orbit-angle, 0deg),
+   transparent 0% 25%, #bfe9ad73 34%, #d9f5b8 40%, #bfe9ad73 46%, transparent 55% 100%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+ }
+ .motion-on.is-playing .track.active::after {
+  animation: track-orbit 12s linear infinite;
+ }
+ @media (prefers-reduced-motion: reduce) {
+  .motion-on.is-playing .track.active::after { animation: none; }
+ }
+}
