@@ -184,52 +184,28 @@ body:not(.is-playing) .sound-core{--star-energy:0}
 .share-toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));z-index:120;transform:translate(-50%,10px);padding:10px 18px;border-radius:999px;background:#0f2a31f2;border:1px solid #b9d9cd66;color:#e8f2dc;font-size:12px;letter-spacing:.03em;box-shadow:0 12px 30px #04120f66;opacity:0;visibility:hidden;transition:opacity .25s ease,transform .25s ease,visibility .25s;pointer-events:none;max-width:calc(100vw - 32px);text-align:center}.share-toast.is-visible{opacity:1;visibility:visible;transform:translate(-50%,0)}
 
 
-.track .cover {
- transition: box-shadow .25s ease;
-}
-.track.active .cover {
- box-shadow: 0 0 0 1px #d8edb6cc;
-}
-.track .cover-playing-label {
- display: none;
- position: absolute;
- left: 12px;
- bottom: 12px;
- z-index: 2;
- padding: 5px 10px;
- border-radius: 999px;
- background: #e4f5bd;
- color: #122b23;
- font-size: 12px;
- font-weight: 800;
- pointer-events: none;
-}
-.is-playing .track.active .cover {
- box-shadow: 0 0 0 3px #def4ad;
-}
-.is-playing .track.active .cover::after {
- content: "";
- position: absolute;
- inset: 0;
- border-radius: inherit;
- background: #ade76a26;
- pointer-events: none;
-}
-.is-playing .track.active .cover-playing-label {
- display: inline-block;
+.track {
+ transition: transform var(--normal) var(--ease), border-color var(--normal) var(--ease),
+  box-shadow var(--normal) var(--ease), background-color .25s ease;
 }
 .is-playing .track.active {
- border-color: #bdd98b;
+ background-color: #3564544d;
+ border-color: #a9c89385;
 }
-.is-playing .track.active .cover-play,
-.is-playing .track.active .cover-play:hover {
- background: #def4ad;
- color: #122b23;
- border-color: #f2ffd7;
+.track-playing-label {
+ display: none;
+ width: fit-content;
+ margin: 0 0 7px;
+ padding: 3px 8px;
+ border-radius: 999px;
+ background: #b9dc9824;
+ color: #d5e9bb;
+ font-size: 11px;
+ font-weight: 700;
 }
-.is-playing .track.active .cover-play svg {
- filter: none;
+.is-playing .track.active .track-playing-label {
+ display: block;
 }
 @media (prefers-reduced-motion: reduce) {
- .track .cover { transition: none; }
+ .track { transition: none; }
 }

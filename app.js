@@ -82,6 +82,7 @@ const coverImages={
  const format=n=>Number.isFinite(n)?Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0'):'—:—';
  const icon=name=>'<svg aria-hidden="true"><use href="#i-'+name+'"/></svg>';
  const cards=new Map();
+ let pendingBackgroundTrack=null;
  function message(text,retry=false,next=false){$('status-text').textContent=text;$('status').hidden=!text;$('retry').hidden=!retry;$('error-next').hidden=!next;if(text)showPlayer();}
  function clearRecovery(){clearTimeout(recoveryTimer);recoveryTimer=0;}
  function mediaErrorText(error){if(error?.name==='NotAllowedError')return 'Автозапуск запрещён браузером. Нажмите «Воспроизвести».';const code=audio.error?.code;if(code===2)return 'Передача MP3 прервалась. Можно повторить или перейти дальше.';if(code===3)return 'Не удалось декодировать MP3. Можно повторить или перейти дальше.';if(code===4||error?.name==='NotSupportedError')return 'Не удалось открыть MP3. Файл недоступен или формат не поддерживается. Можно повторить или перейти дальше.';if(error?.name==='TimeoutError')return 'Трек не загрузился вовремя. Можно повторить или перейти дальше.';return 'Не удалось включить трек. Проверьте соединение или перейдите дальше.';}
@@ -157,15 +158,14 @@ const coverImages={
    const artwork=document.createElement('img');artwork.className='cover-art';artwork.alt='';artwork.setAttribute('aria-hidden','true');artwork.width=1200;artwork.height=686;artwork.loading='lazy';artwork.decoding='async';artwork.fetchPriority='low';artwork.src=coverImages[t.id]||'assets/aurora-coast-mobile.webp';cover.prepend(artwork);const view=document.createElement('button');view.type='button';view.className='cover-view';view.setAttribute('aria-label','Открыть обложку: '+t.title);view.addEventListener('click',()=>openCover(artwork.src,t.title));cover.append(view);
    const word=document.createElement('span');word.className='cover-word';word.textContent=t.word;word.setAttribute('aria-hidden','true');cover.append(word);
    const playingLabel=document.createElement('span');
-   playingLabel.className='cover-playing-label';
+   playingLabel.className='track-playing-label';
    playingLabel.setAttribute('aria-hidden','true');
    playingLabel.textContent='Сейчас играет';
-   cover.append(playingLabel);
    const play=document.createElement('button');play.className='cover-play';play.dataset.play=t.id;cover.append(play);
    const info=document.createElement('div');info.className='track-info';
    const names=document.createElement('div'),tag=document.createElement('p'),title=document.createElement('h3'),description=document.createElement('p'),artist=document.createElement('p');
    tag.className='eyebrow';tag.textContent=t.tag;title.textContent=t.title;description.className='track-description';description.textContent=t.description;artist.className='track-artist';artist.textContent='makanna';
-   const eq=document.createElement('span');eq.className='track-equalizer';eq.setAttribute('aria-hidden','true');eq.innerHTML='<i></i><i></i><i></i>';eq.hidden=true;artist.append(eq);names.append(tag,title,description,artist);
+   const eq=document.createElement('span');eq.className='track-equalizer';eq.setAttribute('aria-hidden','true');eq.innerHTML='<i></i><i></i><i></i>';eq.hidden=true;artist.append(eq);names.append(tag,title,playingLabel,description,artist);
    const tail=document.createElement('div');tail.className='track-tail';const duration=document.createElement('span');duration.className='track-duration';duration.textContent=format(t.duration)+' / MP3';
    const download=document.createElement('a');download.className='download';download.href=t.file;download.download=t.title+'.mp3';download.setAttribute('aria-label','Скачать '+t.title+' в MP3');download.title='Скачать MP3';download.innerHTML=icon('down');const shareButton=document.createElement('button');shareButton.type='button';shareButton.className='share-track';shareButton.textContent='Поделиться';shareButton.setAttribute('aria-label','Поделиться: '+t.title);shareButton.addEventListener('click',()=>share(t.title,shareUrl(t.id)));tail.append(duration,download,shareButton);if(t.sourceUrl){const sourceLink=document.createElement('a');sourceLink.href=t.sourceUrl;sourceLink.target='_blank';sourceLink.rel='noopener noreferrer';sourceLink.className='share-track';sourceLink.textContent='Слушать в Suno';sourceLink.setAttribute('aria-label','Открыть '+t.title+' в Suno');tail.append(sourceLink);}
    info.append(names,tail);card.append(cover,info);(t.group==='experiments'?$('experiments-tracks'):list).append(card);cards.set(t.id,{card,play,eq});
@@ -213,8 +213,9 @@ const coverImages={
   if(!('mediaSession'in navigator)||!('MediaMetadata'in window))return;
   const image=sessionArtwork[tracks[current].id]||'assets/covers/media-session/explorations.webp';navigator.mediaSession.metadata=new MediaMetadata({title:tracks[current].title,artist:'makanna',album:'makanna Originals',artwork:[{src:new URL(image,location.href).href,sizes:image.endsWith('.svg')?'1200x686':'512x512',type:image.endsWith('.svg')?'image/svg+xml':'image/webp'}]});
  }
- async function playTrack(index){
+ async function playTrack(index,{automatic=false}={}){
   if(index<0||index>=tracks.length)return;
+  pendingBackgroundTrack=null;
   stopLikedPlayer();closeVkRadio();clearRecovery();
   const id=++requestId;failed=false;sunoActive=false;playIntent=true;recoveryAttempts=0;pendingSeek=null;playbackState='loading';message('');setBuffer(true);
   if(current!==index||audio.src!==new URL(tracks[index].file,document.baseURI).href){current=index;audio.src=tracks[index].file;updateTime();updateMedia();}else if(audio.error){audio.load();}
@@ -240,6 +241,7 @@ const coverImages={
   }catch(error){
    if(id!==requestId)return;
    if(error.name==='NotAllowedError'){
+    if(automatic&&document.hidden)pendingBackgroundTrack=index;
     clearRecovery();playIntent=false;playbackState='blocked';setBuffer(false);
     window.AnnaAtmosphere?.setAudioPlaying(false);
     message(mediaErrorText(error),true,true);
@@ -247,7 +249,7 @@ const coverImages={
   }
   update();
  }
- function pausePlayback(){requestId++;playIntent=false;clearRecovery();audio.pause();setBuffer(false);if(playbackState!=='error')playbackState='paused';message('');update();}
+ function pausePlayback(){pendingBackgroundTrack=null;requestId++;playIntent=false;clearRecovery();audio.pause();setBuffer(false);if(playbackState!=='error')playbackState='paused';message('');update();}
  const winterClip=document.getElementById('winter-clip'),winterDialog=document.getElementById('winter-video-dialog'),winterHD=winterDialog.querySelector('.video-hd');
  const winterSmall='assets/video/winter-evening-720.mp4',winterLarge='assets/video/winter-evening-1080-web.mp4';
  function winterSetSource(src,time,play){winterClip.src=src;winterClip.load();winterClip.addEventListener('loadedmetadata',()=>{if(Number.isFinite(time)&&time>0)winterClip.currentTime=Math.min(time,winterClip.duration||time);if(play)winterClip.play().catch(()=>{});},{once:true});}
@@ -273,16 +275,38 @@ const coverImages={
  audio.addEventListener('timeupdate',updateTime);
   audio.addEventListener('waiting',()=>{if(!audio.paused){setBuffer(true);if(playIntent){message('Загружаем музыку…');armRecovery(requestId);}}});
  audio.addEventListener('pause',()=>{
-  if(!audio.paused||(audio.ended&&playIntent))return;
+  const atTrackEnd=audio.ended||(Number.isFinite(audio.duration)&&audio.duration-audio.currentTime<=.15);
+  if(!audio.paused||(playIntent&&atTrackEnd))return;
   setBuffer(false);if(!failed&&!sunoActive&&playbackState!=='blocked'&&playbackState!=='loading'&&playbackState!=='recovering'){if(playIntent&&!audio.ended){playIntent=false;clearRecovery();message('Воспроизведение приостановлено системой. Нажмите «Воспроизвести», чтобы продолжить.');}else if(!playIntent)message('');playbackState='paused';}else if(!failed&&!sunoActive&&playbackState!=='blocked')message('');window.AnnaAtmosphere?.setAudioPlaying(false);update();});
  audio.addEventListener('playing',()=>{if(!playIntent||audio.paused)return;clearRecovery();playbackState='playing';window.AnnaAtmosphere?.setAudioPlaying(true);failed=false;setBuffer(false);message('');update();});
  window.addEventListener('anna-audio-context-state',event=>{if(event.detail?.state!=='running'&&playIntent&&playbackState==='playing'){requestId++;playIntent=false;clearRecovery();audio.pause();playbackState='blocked';setBuffer(false);message('Аудиосистема прервала звук. Нажмите «Воспроизвести», чтобы продолжить.');update();}});
  audio.addEventListener('play',update);
- audio.addEventListener('ended',()=>{if(!audio.ended||!playIntent)return;clearRecovery();const nextInGroup=stepInGroup(current,1,repeatMode==='all');if(nextInGroup>=0)playTrack(nextInGroup);else{playIntent=false;playbackState='ended';setBuffer(false);window.AnnaAtmosphere?.setAudioPlaying(false);update();updateTime();}});
+ function advanceEndedTrack(){
+  if(!audio.ended||!playIntent)return false;
+  clearRecovery();
+  const next=stepInGroup(current,1,repeatMode==='all');
+  if(next>=0)playTrack(next,{automatic:true});
+  else{
+   playIntent=false;
+   playbackState='ended';
+   setBuffer(false);
+   window.AnnaAtmosphere?.setAudioPlaying(false);
+   update();
+   updateTime();
+  }
+  return true;
+ }
+ audio.addEventListener('ended',advanceEndedTrack);
  audio.addEventListener('error',()=>{if(!playIntent)return;failPlayback(mediaErrorText(audio.error));});
  audio.addEventListener('abort',()=>{if(playIntent&&playbackState==='loading')armRecovery(requestId);});
  audio.addEventListener('stalled',()=>{if(playIntent&&!audio.paused)armRecovery(requestId);});
- document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateTime();});
+ function reconcilePlayback(){
+  if(document.hidden||advanceEndedTrack())return;
+  if(pendingBackgroundTrack!==null)playTrack(pendingBackgroundTrack);
+  else updateTime();
+ }
+ document.addEventListener('visibilitychange',reconcilePlayback);
+ window.addEventListener('pageshow',reconcilePlayback);
  const coverDialog=document.createElement('dialog');coverDialog.className='cover-dialog';coverDialog.setAttribute('aria-label','Просмотр обложки');coverDialog.innerHTML='<button type="button" class="cover-close" aria-label="Закрыть">×</button><img alt="">';document.body.append(coverDialog);coverDialog.querySelector('button').addEventListener('click',()=>coverDialog.close());coverDialog.addEventListener('click',e=>{if(e.target===coverDialog)coverDialog.close();});function openCover(src,title){coverDialog.querySelector('img').src=src;coverDialog.querySelector('img').alt='Обложка: '+title;coverDialog.showModal();}
  const player=document.querySelector('.player');
  let hidePlayerTimer;
