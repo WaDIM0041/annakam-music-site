@@ -39,7 +39,30 @@
   {id:'pulse',title:'Пульс Вакума (Vocal)',file:'audio/pulse.mp3',cover:'pulse',word:'Пульс.',tag:'VOCAL · SOUND EXPLORATIONS',description:'Вокальная электронная композиция о внутреннем импульсе и движении.',duration:217.88},
   {id:'chrono',title:'Chrono Loop Anomaly',file:'audio/chrono.mp3',cover:'chrono',word:'Chrono.',tag:'MINIMAL ELECTRONIC · SOUND EXPLORATIONS',description:'Короткая звуковая аномалия: петля времени, ритм и цифровое эхо.',duration:123.04}
  ];
- const coverImages={
+ function trackGroup(t){return t&&t.group==='experiments'?'experiments':'main';}
+function groupIndexes(index){const g=trackGroup(tracks[index]);const out=[];tracks.forEach((t,i)=>{if(trackGroup(t)===g)out.push(i)});return out;}
+function stepInGroup(index,dir,wrap){const idx=groupIndexes(index);const pos=idx.indexOf(index);if(pos<0)return index;if(!wrap&&pos===idx.length-1)return -1;return idx[(pos+dir+idx.length)%idx.length];}
+let queueGroup='';
+function renderQueue(){
+  const g=trackGroup(tracks[current]);
+  if(g===queueGroup)return;
+  queueGroup=g;
+  const host=$('queue-tracks');
+  if(!host)return;
+  host.replaceChildren();
+  let n=0;
+  tracks.forEach(t=>{
+    if(trackGroup(t)!==g)return;
+    n++;
+    const q=document.createElement('button');
+    q.className='queue-track';
+    q.dataset.play=t.id;
+    q.innerHTML='<span>'+String(n).padStart(2,'0')+'</span><span></span>'+icon('play');
+    q.children[1].textContent=t.title;
+    host.append(q);
+  });
+}
+const coverImages={
   'december-enters-home':'assets/covers/december-enters-home.webp',
   'december-warm-lights':'assets/covers/december-awaits.webp',
   'december-awaits':'assets/covers/december-warm-lights.webp',
@@ -106,10 +129,15 @@
  async function share(title,url){
   if(navigator.share){try{await navigator.share({title,url});return;}catch(error){if(error.name==='AbortError')return;}}
   try{await navigator.clipboard.writeText(url);announceShare('Ссылка скопирована');}
-  catch{window.prompt('Скопируйте ссылку',url);}
+  catch{announceShare('Скопируйте ссылку вручную');window.prompt('Скопируйте ссылку',url);}
  }
- function announceShare(text){const note=$('share-status');note.textContent=text;clearTimeout(announceShare.timer);announceShare.timer=setTimeout(()=>{note.textContent='';},3000);}
- $('share-site').addEventListener('click',()=>share('makanna Music Studio',shareUrl()));
+ function announceShare(text){
+  const toast=$('share-toast'),note=$('share-status');
+  if(note)note.textContent=text;
+  if(toast){toast.textContent=text;toast.classList.add('is-visible');}
+  clearTimeout(announceShare.timer);
+  announceShare.timer=setTimeout(()=>{if(note)note.textContent='';if(toast)toast.classList.remove('is-visible');},3000);
+ } $('share-site').addEventListener('click',()=>share('makanna Music Studio',shareUrl()));
  const radioMount=$('vk-radio-mount'),radioButton=$('vk-radio-toggle');
  function closeVkRadio(){radioMount.replaceChildren();radioMount.hidden=true;radioButton.setAttribute('aria-expanded','false');radioButton.textContent='Открыть радио VK';$('vk-radio-status').textContent='';}
  radioButton.addEventListener('click',()=>{
@@ -128,6 +156,11 @@
    cover.innerHTML='<span class="cover-number" aria-hidden="true">'+String(t.trackNumber||i+1).padStart(2,'0')+'</span><span class="cover-note" aria-hidden="true">makanna / ORIGINAL SOUND</span>'+(i===1?'<span class="cover-orbit" aria-hidden="true"></span>':'');
    const artwork=document.createElement('img');artwork.className='cover-art';artwork.alt='';artwork.setAttribute('aria-hidden','true');artwork.width=1200;artwork.height=686;artwork.loading='lazy';artwork.decoding='async';artwork.fetchPriority='low';artwork.src=coverImages[t.id]||'assets/aurora-coast-mobile.webp';cover.prepend(artwork);const view=document.createElement('button');view.type='button';view.className='cover-view';view.setAttribute('aria-label','Открыть обложку: '+t.title);view.addEventListener('click',()=>openCover(artwork.src,t.title));cover.append(view);
    const word=document.createElement('span');word.className='cover-word';word.textContent=t.word;word.setAttribute('aria-hidden','true');cover.append(word);
+   const playingLabel=document.createElement('span');
+   playingLabel.className='cover-playing-label';
+   playingLabel.setAttribute('aria-hidden','true');
+   playingLabel.textContent='Сейчас играет';
+   cover.append(playingLabel);
    const play=document.createElement('button');play.className='cover-play';play.dataset.play=t.id;cover.append(play);
    const info=document.createElement('div');info.className='track-info';
    const names=document.createElement('div'),tag=document.createElement('p'),title=document.createElement('h3'),description=document.createElement('p'),artist=document.createElement('p');
@@ -136,12 +169,12 @@
    const tail=document.createElement('div');tail.className='track-tail';const duration=document.createElement('span');duration.className='track-duration';duration.textContent=format(t.duration)+' / MP3';
    const download=document.createElement('a');download.className='download';download.href=t.file;download.download=t.title+'.mp3';download.setAttribute('aria-label','Скачать '+t.title+' в MP3');download.title='Скачать MP3';download.innerHTML=icon('down');const shareButton=document.createElement('button');shareButton.type='button';shareButton.className='share-track';shareButton.textContent='Поделиться';shareButton.setAttribute('aria-label','Поделиться: '+t.title);shareButton.addEventListener('click',()=>share(t.title,shareUrl(t.id)));tail.append(duration,download,shareButton);if(t.sourceUrl){const sourceLink=document.createElement('a');sourceLink.href=t.sourceUrl;sourceLink.target='_blank';sourceLink.rel='noopener noreferrer';sourceLink.className='share-track';sourceLink.textContent='Слушать в Suno';sourceLink.setAttribute('aria-label','Открыть '+t.title+' в Suno');tail.append(sourceLink);}
    info.append(names,tail);card.append(cover,info);(t.group==='experiments'?$('experiments-tracks'):list).append(card);cards.set(t.id,{card,play,eq});
-   const q=document.createElement('button');q.className='queue-track';q.dataset.play=t.id;q.innerHTML='<span>'+String(i+1).padStart(2,'0')+'</span><span></span>'+icon('play');q.children[1].textContent=t.title;$('queue-tracks').append(q);
   });
   $('track-count').textContent=$('nav-count').textContent=String(list.childElementCount).padStart(2,'0');$('experiments-count').textContent=String($('experiments-tracks').childElementCount).padStart(2,'0');
   window.AnnaAtmosphere?.observe();
  }
  function update(){
+  renderQueue();
   const playing=playbackState==='playing',pending=playIntent&&!playing,t=tracks[current];
   document.body.classList.toggle('is-playing',playing);
   toggle.innerHTML=icon(playing||pending?'pause':'play');toggle.setAttribute('aria-label',playing||pending?'Пауза':'Воспроизвести');
@@ -224,13 +257,13 @@
  winterDialog.addEventListener('close',()=>{winterClip.pause();if(document.fullscreenElement===winterDialog)document.exitFullscreen().catch(()=>{});winterSetSource(winterSmall,0,false);winterHD.hidden=false;});
  winterClip.addEventListener('play',()=>{if(!audio.paused)pausePlayback();});audio.addEventListener('play',()=>{if(!winterClip.paused)winterClip.pause();});
  function togglePlay(){if(playbackState==='blocked'){playTrack(current);return;}if(playIntent||!audio.paused&&!audio.ended)pausePlayback();else playTrack(current);}
- $('repeat').addEventListener('click',()=>setRepeatMode(repeatMode==='all'?'off':'all'));$('error-next').addEventListener('click',()=>playTrack((current+1)%tracks.length));
+ $('repeat').addEventListener('click',()=>setRepeatMode(repeatMode==='all'?'off':'all'));$('error-next').addEventListener('click',()=>playTrack(stepInGroup(current,1,true)));
  document.addEventListener('click',event=>{const button=event.target.closest('[data-play]');if(!button)return;const index=tracks.findIndex(t=>t.id===button.dataset.play);if(index===current&&!audio.paused){togglePlay();}else{playTrack(index);}});
  toggle.addEventListener('click',togglePlay);
- $('prev').addEventListener('click',()=>{if(audio.currentTime>3){audio.currentTime=0;updateTime();}else{playTrack((current-1+tracks.length)%tracks.length);}});
- $('next').addEventListener('click',()=>playTrack((current+1)%tracks.length));
- $('hero-prev').addEventListener('click',()=>{if(audio.currentTime>3){audio.currentTime=0;updateTime();}else{playTrack((current-1+tracks.length)%tracks.length);}});
- $('hero-next').addEventListener('click',()=>playTrack((current+1)%tracks.length));
+ $('prev').addEventListener('click',()=>{if(audio.currentTime>3){audio.currentTime=0;updateTime();}else{playTrack(stepInGroup(current,-1,true));}});
+ $('next').addEventListener('click',()=>playTrack(stepInGroup(current,1,true)));
+ $('hero-prev').addEventListener('click',()=>{if(audio.currentTime>3){audio.currentTime=0;updateTime();}else{playTrack(stepInGroup(current,-1,true));}});
+ $('hero-next').addEventListener('click',()=>playTrack(stepInGroup(current,1,true)));
  $('retry').addEventListener('click',()=>playTrack(current));
  seek.addEventListener('input',()=>{if(!seek.disabled){audio.currentTime=(+seek.value/1000)*audio.duration;updateTime();}});
  $('volume').addEventListener('input',()=>{audio.volume=+$('volume').value;audio.muted=false;});
@@ -245,7 +278,7 @@
  audio.addEventListener('playing',()=>{if(!playIntent||audio.paused)return;clearRecovery();playbackState='playing';window.AnnaAtmosphere?.setAudioPlaying(true);failed=false;setBuffer(false);message('');update();});
  window.addEventListener('anna-audio-context-state',event=>{if(event.detail?.state!=='running'&&playIntent&&playbackState==='playing'){requestId++;playIntent=false;clearRecovery();audio.pause();playbackState='blocked';setBuffer(false);message('Аудиосистема прервала звук. Нажмите «Воспроизвести», чтобы продолжить.');update();}});
  audio.addEventListener('play',update);
- audio.addEventListener('ended',()=>{if(!audio.ended||!playIntent)return;clearRecovery();if(current+1<tracks.length)playTrack(current+1);else if(repeatMode==='all')playTrack(0);else{playIntent=false;playbackState='ended';setBuffer(false);window.AnnaAtmosphere?.setAudioPlaying(false);update();updateTime();}});
+ audio.addEventListener('ended',()=>{if(!audio.ended||!playIntent)return;clearRecovery();const nextInGroup=stepInGroup(current,1,repeatMode==='all');if(nextInGroup>=0)playTrack(nextInGroup);else{playIntent=false;playbackState='ended';setBuffer(false);window.AnnaAtmosphere?.setAudioPlaying(false);update();updateTime();}});
  audio.addEventListener('error',()=>{if(!playIntent)return;failPlayback(mediaErrorText(audio.error));});
  audio.addEventListener('abort',()=>{if(playIntent&&playbackState==='loading')armRecovery(requestId);});
  audio.addEventListener('stalled',()=>{if(playIntent&&!audio.paused)armRecovery(requestId);});
@@ -264,7 +297,7 @@
    if(!(matchMedia('(hover: hover)').matches&&player.matches(':hover')))hidePlayer();
   },4000);
  }
- document.addEventListener('pointerup',showPlayer,{passive:true});
+ document.addEventListener('pointerup',event=>{if(event.target.closest('.share-track,.site-share'))return;showPlayer();},{passive:true});
  player.addEventListener('pointerenter',()=>clearTimeout(hidePlayerTimer));
  player.addEventListener('pointerleave',showPlayer);
  player.addEventListener('focusin',showPlayer);
@@ -346,7 +379,7 @@
  $('close-queue').addEventListener('click',()=>{showQueue(false);$('queue').focus();});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!queue.hidden){showQueue(false);$('queue').focus();}});
  document.addEventListener('click',e=>{if(!queue.hidden&&!queue.contains(e.target)&&!$('queue').contains(e.target))showQueue(false);});
- if('mediaSession'in navigator){const actions={play:()=>playTrack(current),pause:pausePlayback,previoustrack:()=>playTrack((current-1+tracks.length)%tracks.length),nexttrack:()=>playTrack((current+1)%tracks.length),seekto:d=>{if(Number.isFinite(audio.duration))audio.currentTime=d.seekTime;}};Object.entries(actions).forEach(([key,handler])=>{try{navigator.mediaSession.setActionHandler(key,handler);}catch{}});}
+ if('mediaSession'in navigator){const actions={play:()=>playTrack(current),pause:pausePlayback,previoustrack:()=>playTrack(stepInGroup(current,-1,true)),nexttrack:()=>playTrack(stepInGroup(current,1,true)),seekto:d=>{if(Number.isFinite(audio.duration))audio.currentTime=d.seekTime;}};Object.entries(actions).forEach(([key,handler])=>{try{navigator.mediaSession.setActionHandler(key,handler);}catch{}});}
  setRepeatMode('all');
  render();
  const sharedTrack=new URL(location.href).searchParams.get('track');

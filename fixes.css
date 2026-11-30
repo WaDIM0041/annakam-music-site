@@ -158,3 +158,78 @@ body:not(.is-playing) .sound-core{--star-energy:0}
 
 
 .studio-brand .brand-word,.signature .brand-word,.footer-identity .brand-word{display:block;width:118px;height:auto}.signature .brand-word{width:140px}.footer-identity .brand-word{width:125px}@media(max-width:600px){.studio-brand .brand-word{width:96px}.signature .brand-word{width:120px}}
+
+.cover{overflow:visible}
+.track .cover-play{width:70px;height:70px;right:18px;bottom:0;transform:translateY(50%);z-index:5;border:1px solid #ffffff8c;background:linear-gradient(160deg,#ffffff38,#ffffff17 58%,#ffffff0a);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);color:#fff;box-shadow:inset 0 1px 0 #ffffff66,inset 0 -1px 0 #00000014,0 12px 28px #000b0f66,0 0 0 3px #040c102e}
+.track .cover-play svg{width:27px;height:27px;filter:drop-shadow(0 1px 2px #000a0ec2) drop-shadow(0 0 7px #000a0e59)}
+.track .cover-play:hover{transform:translateY(50%) scale(1.07);background:linear-gradient(160deg,#ffffff5c,#ffffff26 58%,#ffffff14);border-color:#ffffffc7;color:#fff}
+.track .cover-play:active{transform:translateY(50%) scale(.95)}
+.track-info{padding-top:48px}
+@media(max-width:800px){.track .cover-play{width:64px;height:64px;right:14px}.track .cover-play svg{width:25px;height:25px}.track-info{padding-top:44px}}
+@media(max-width:600px){.track .cover-play{width:60px;height:60px;right:12px}.track .cover-play svg{width:23px;height:23px}.track-info{padding-top:40px}}
+.track-like{display:grid;place-items:center;width:40px;height:40px;min-height:40px;padding:0;border:1px solid #bad6b12b;border-radius:50%;background:transparent;color:#bdd2bf;cursor:pointer;transition:background var(--fast),border-color var(--fast),color var(--fast)}
+.track-like svg{width:18px;height:18px;stroke-width:1.6}
+.track-like:hover{border-color:#b6d4bbaa;background:#c3dfae19;color:#e6f2df}
+.track-like[aria-pressed="true"]{color:#d8edb6;border-color:#d8edb6a8;background:#d8edb61a}
+.track-like[aria-pressed="true"] svg path{fill:currentColor}
+.track-like.like-error{border-color:#ffb4a8;color:#ffb4a8}
+@media(max-width:600px){.track-like{width:38px;height:38px}.track-like svg{width:17px;height:17px}}.install-app{white-space:nowrap}
+.install-dialog{max-width:min(92vw,430px);padding:26px 24px 22px;border:1px solid #b9d9cd66;border-radius:16px;background:#0b2026;color:#f1f4e9;box-shadow:0 24px 60px #000000a6}
+.install-dialog::backdrop{background:rgba(0,0,0,.72)}
+.install-dialog h3{margin:0 0 12px;font-size:18px;font-weight:700}
+.install-dialog ol{margin:0;padding-left:20px;color:#cfe0d4;font-size:14px;line-height:1.55}
+.install-dialog li{margin-bottom:8px}
+.install-close{position:absolute;right:12px;top:10px;width:34px;height:34px;border-radius:50%;border:1px solid #b9d9cd55;background:#071a20;color:#f1f4e9;font-size:20px;line-height:1;cursor:pointer}
+@media(max-width:600px){.install-app{font-size:12px;padding:10px 14px}}
+.share-toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));z-index:120;transform:translate(-50%,10px);padding:10px 18px;border-radius:999px;background:#0f2a31f2;border:1px solid #b9d9cd66;color:#e8f2dc;font-size:12px;letter-spacing:.03em;box-shadow:0 12px 30px #04120f66;opacity:0;visibility:hidden;transition:opacity .25s ease,transform .25s ease,visibility .25s;pointer-events:none;max-width:calc(100vw - 32px);text-align:center}.share-toast.is-visible{opacity:1;visibility:visible;transform:translate(-50%,0)}
+
+
+.track .cover {
+ transition: box-shadow .25s ease;
+}
+.track.active .cover {
+ box-shadow: 0 0 0 1px #d8edb6cc;
+}
+.track .cover-playing-label {
+ display: none;
+ position: absolute;
+ left: 12px;
+ bottom: 12px;
+ z-index: 2;
+ padding: 5px 10px;
+ border-radius: 999px;
+ background: #e4f5bd;
+ color: #122b23;
+ font-size: 12px;
+ font-weight: 800;
+ pointer-events: none;
+}
+.is-playing .track.active .cover {
+ box-shadow: 0 0 0 3px #def4ad;
+}
+.is-playing .track.active .cover::after {
+ content: "";
+ position: absolute;
+ inset: 0;
+ border-radius: inherit;
+ background: #ade76a26;
+ pointer-events: none;
+}
+.is-playing .track.active .cover-playing-label {
+ display: inline-block;
+}
+.is-playing .track.active {
+ border-color: #bdd98b;
+}
+.is-playing .track.active .cover-play,
+.is-playing .track.active .cover-play:hover {
+ background: #def4ad;
+ color: #122b23;
+ border-color: #f2ffd7;
+}
+.is-playing .track.active .cover-play svg {
+ filter: none;
+}
+@media (prefers-reduced-motion: reduce) {
+ .track .cover { transition: none; }
+}
