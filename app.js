@@ -83,6 +83,42 @@ const coverImages={
  let playbackState='idle',playIntent=false,recoveryAttempts=0,recoveryTimer=0,pendingSeek=null,repeatMode='all';
  const format=n=>Number.isFinite(n)?Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0'):'—:—';
  const icon=name=>'<svg aria-hidden="true"><use href="#i-'+name+'"/></svg>';
+ // A native audio resource spans each mobile queue. Track boundaries require no JS.
+ const chaptersById = new Map();
+ const touchPlayer = navigator.maxTouchPoints > 0 || matchMedia('(pointer: coarse)').matches;
+ if (touchPlayer && audio.canPlayType('audio/mp4')) {
+  for (const [group, queue] of Object.entries(window.mobileQueues || {})) {
+   const members = tracks.filter(track => trackGroup(track) === group);
+   if (members.length !== queue.chapters.length ||
+       !members.every((track, i) => track.id === queue.chapters[i].id)) continue;
+   queue.chapters.forEach((chapter, i) => chaptersById.set(chapter.id, {
+    queue, start: chapter.start, end: queue.chapters[i + 1]?.start ?? queue.duration
+   }));
+  }
+ }
+ function chapterFor(index) { return chaptersById.get(tracks[index].id); }
+ function fileFor(index) { return chapterFor(index)?.queue.file || tracks[index].file; }
+ function elapsedInTrack() { return Math.max(0, audio.currentTime - (chapterFor(current)?.start || 0)); }
+ function trackDuration() {
+  const chapter = chapterFor(current);
+  if (chapter) return chapter.end - chapter.start;
+  return Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : tracks[current].duration;
+ }
+ function seekTrack(seconds) {
+  audio.currentTime = (chapterFor(current)?.start || 0) + Math.min(trackDuration(),Math.max(0,seconds));
+ }
+ function syncChapter() {
+  const chapter = chapterFor(current);
+  if (!chapter || !audio.readyState || pendingSeek || audio.seeking ||
+      audio.currentSrc !== new URL(chapter.queue.file,document.baseURI).href) return;
+  if (audio.currentTime >= chapter.start && audio.currentTime < chapter.end) return;
+  const next = chapter.queue.chapters.findLast(entry => entry.start <= audio.currentTime);
+  if (next && next.id !== tracks[current].id) {
+   current = tracks.findIndex(track => track.id === next.id);
+   updateMedia();
+   update();
+  }
+ }
  const cards=new Map();
  let pendingBackgroundTrack=null;
  function message(text,retry=false,next=false){$('status-text').textContent=text;$('status').hidden=!text;$('retry').hidden=!retry;$('error-next').hidden=!next;if(text)showPlayer();}
@@ -122,7 +158,7 @@ const coverImages={
    });
   },10000);
  }
- function setRepeatMode(mode){repeatMode=mode;$('repeat').setAttribute('aria-pressed',String(mode==='all'));$('repeat').setAttribute('aria-label',mode==='all'?'Выключить повтор плейлиста':'Включить повтор плейлиста');$('repeat').title=mode==='all'?'Повтор плейлиста включён':'Повтор плейлиста выключен';}
+ function setRepeatMode(mode){repeatMode=mode;audio.loop=Boolean(chapterFor(current))&&mode==='all';$('repeat').setAttribute('aria-pressed',String(mode==='all'));$('repeat').setAttribute('aria-label',mode==='all'?'Выключить повтор плейлиста':'Включить повтор плейлиста');$('repeat').title=mode==='all'?'Повтор плейлиста включён':'Повтор плейлиста выключен';}
  function setBuffer(value){buffering=value;document.querySelector('.player').classList.toggle('is-buffering',value);toggle.setAttribute('aria-busy',String(value));}
  function shareUrl(trackId){
   const url=new URL(location.pathname,location.origin);
@@ -205,13 +241,18 @@ const coverImages={
   activeLikedPlayer=null;
  }
  function updateTime(){
-  const duration=Number.isFinite(audio.duration)&&audio.duration>0?audio.duration:tracks[current].duration;
-  $('elapsed').textContent=format(audio.currentTime);$('duration').textContent=format(duration);
+  syncChapter();
+  const duration=trackDuration(),elapsed=elapsedInTrack();
+  $('elapsed').textContent=format(elapsed);$('duration').textContent=format(duration);
+  if(chapterFor(current)&&audio.readyState&&navigator.mediaSession?.setPositionState){
+   navigator.mediaSession.setPositionState({duration,position:Math.min(duration,elapsed),playbackRate:audio.playbackRate});
+  }
   seek.disabled=!Number.isFinite(audio.duration)||audio.duration<=0;
-  seek.value=String(duration?Math.round(audio.currentTime/duration*1000):0);
-  seek.style.setProperty('--fill',(+seek.value/10)+'%');seek.setAttribute('aria-valuetext',format(audio.currentTime)+' из '+format(duration));
+  seek.value=String(duration?Math.round(elapsed/duration*1000):0);
+  seek.style.setProperty('--fill',(+seek.value/10)+'%');seek.setAttribute('aria-valuetext',format(elapsed)+' из '+format(duration));
  }
  function updateMedia(){
+  audio.dataset.trackId=tracks[current].id;
   if(!('mediaSession'in navigator)||!('MediaMetadata'in window))return;
   const image=sessionArtwork[tracks[current].id]||'assets/covers/media-session/explorations.webp';navigator.mediaSession.metadata=new MediaMetadata({title:tracks[current].title,artist:'makanna',album:'makanna Originals',artwork:[{src:new URL(image,location.href).href,sizes:image.endsWith('.svg')?'1200x686':'512x512',type:image.endsWith('.svg')?'image/svg+xml':'image/webp'}]});
  }
@@ -220,7 +261,20 @@ const coverImages={
   pendingBackgroundTrack=null;
   stopLikedPlayer();closeVkRadio();clearRecovery();
   const id=++requestId;failed=false;sunoActive=false;playIntent=true;recoveryAttempts=0;pendingSeek=null;playbackState='loading';message('');setBuffer(true);
-  if(current!==index||audio.src!==new URL(tracks[index].file,document.baseURI).href){current=index;audio.src=tracks[index].file;updateTime();updateMedia();}else if(audio.error){audio.load();}
+  const src=new URL(fileFor(index),document.baseURI).href;
+  const changedSource=audio.src!==src;
+  const changedTrack=current!==index;
+  current=index;
+  const chapter=chapterFor(index);
+  audio.loop=Boolean(chapter)&&repeatMode==='all';
+  if(changedSource)audio.src=src;
+  else if(audio.error)audio.load();
+  if(chapter&&(changedTrack||changedSource||audio.ended)){
+   if(!audio.readyState)pendingSeek={token:id,position:chapter.start};
+   audio.currentTime=chapter.start;
+  }
+  updateTime();
+  updateMedia();
   update();
   try{
    let route=window.AnnaAtmosphere?.connectAudio(audio);
@@ -264,12 +318,12 @@ const coverImages={
  $('repeat').addEventListener('click',()=>setRepeatMode(repeatMode==='all'?'off':'all'));$('error-next').addEventListener('click',()=>playTrack(stepInGroup(current,1,true)));
  document.addEventListener('click',event=>{const button=event.target.closest('[data-play]');if(!button)return;const index=tracks.findIndex(t=>t.id===button.dataset.play);if(index===current&&!audio.paused){togglePlay();}else{playTrack(index);}});
  toggle.addEventListener('click',togglePlay);
- $('prev').addEventListener('click',()=>{if(audio.currentTime>3){audio.currentTime=0;updateTime();}else{playTrack(stepInGroup(current,-1,true));}});
+ $('prev').addEventListener('click',()=>{if(elapsedInTrack()>3){seekTrack(0);updateTime();}else{playTrack(stepInGroup(current,-1,true));}});
  $('next').addEventListener('click',()=>playTrack(stepInGroup(current,1,true)));
- $('hero-prev').addEventListener('click',()=>{if(audio.currentTime>3){audio.currentTime=0;updateTime();}else{playTrack(stepInGroup(current,-1,true));}});
+ $('hero-prev').addEventListener('click',()=>{if(elapsedInTrack()>3){seekTrack(0);updateTime();}else{playTrack(stepInGroup(current,-1,true));}});
  $('hero-next').addEventListener('click',()=>playTrack(stepInGroup(current,1,true)));
  $('retry').addEventListener('click',()=>playTrack(current));
- seek.addEventListener('input',()=>{if(!seek.disabled){audio.currentTime=(+seek.value/1000)*audio.duration;updateTime();}});
+ seek.addEventListener('input',()=>{if(!seek.disabled){seekTrack((+seek.value/1000)*trackDuration());updateTime();}});
  $('volume').addEventListener('input',()=>{audio.volume=+$('volume').value;audio.muted=false;});
  $('mute').addEventListener('click',()=>{audio.muted=!audio.muted;});
  audio.addEventListener('volumechange',()=>{const muted=audio.muted||audio.volume===0;$('mute').innerHTML=icon(muted?'muted':'volume');$('mute').setAttribute('aria-label',muted?'Включить звук':'Выключить звук');$('volume').value=String(audio.muted?0:audio.volume);});
@@ -405,12 +459,13 @@ const coverImages={
  $('close-queue').addEventListener('click',()=>{showQueue(false);$('queue').focus();});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!queue.hidden){showQueue(false);$('queue').focus();}});
  document.addEventListener('click',e=>{if(!queue.hidden&&!queue.contains(e.target)&&!$('queue').contains(e.target))showQueue(false);});
- if('mediaSession'in navigator){const actions={play:()=>playTrack(current),pause:pausePlayback,previoustrack:()=>playTrack(stepInGroup(current,-1,true)),nexttrack:()=>playTrack(stepInGroup(current,1,true)),seekto:d=>{if(Number.isFinite(audio.duration))audio.currentTime=d.seekTime;}};Object.entries(actions).forEach(([key,handler])=>{try{navigator.mediaSession.setActionHandler(key,handler);}catch{}});}
+ if('mediaSession'in navigator){const actions={play:()=>playTrack(current),pause:pausePlayback,previoustrack:()=>playTrack(stepInGroup(current,-1,true)),nexttrack:()=>playTrack(stepInGroup(current,1,true)),seekto:d=>{if(Number.isFinite(d.seekTime))seekTrack(d.seekTime);}};Object.entries(actions).forEach(([key,handler])=>{try{navigator.mediaSession.setActionHandler(key,handler);}catch{}});}
  setRepeatMode('all');
  render();
  const sharedTrack=new URL(location.href).searchParams.get('track');
  const sharedIndex=tracks.findIndex(track=>track.id===sharedTrack);
  if(sharedIndex>=0){current=sharedIndex;cards.get(tracks[current].id).card.scrollIntoView({block:'center'});}
- audio.src=tracks[current].file;
+ audio.src=fileFor(current);
+ if(chapterFor(current)){audio.loop=repeatMode==='all';audio.currentTime=chapterFor(current).start;}
  renderLiked();update();updateTime();updateMedia();document.body.classList.add('enhanced');
 })();
