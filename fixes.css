@@ -185,13 +185,13 @@ body:not(.is-playing) .sound-core{--star-energy:0}
 
 
 .track {
- background-color: #101316c8;
+ background-color: #10131699;
  background-image: linear-gradient(145deg,#25292938,#14161800);
  transition: transform var(--normal) var(--ease), border-color var(--normal) var(--ease),
   box-shadow var(--normal) var(--ease), background-color .25s ease;
 }
 .is-playing .track.active {
- background-color: #294a46d8;
+ background-color: #294a46b0;
  border-color: #6bc7c9bd;
  box-shadow: 0 0 0 1px #89d9d54d, 0 0 24px #74d8cb61,
   0 0 48px #5abbad39, inset 0 0 24px #9ce5c51a;
