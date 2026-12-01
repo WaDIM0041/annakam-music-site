@@ -185,13 +185,13 @@ body:not(.is-playing) .sound-core{--star-energy:0}
 
 
 .track {
- background-color: #10191d66;
+ background-color: #10191d78;
  background-image: linear-gradient(145deg,#25292938,#14161800);
  transition: transform var(--normal) var(--ease), border-color var(--normal) var(--ease),
   box-shadow var(--normal) var(--ease), background-color .25s ease;
 }
 .is-playing .track.active {
- background-color: #294a4688;
+ background-color: #294a4698;
  border-color: #6bc7c9bd;
  box-shadow: 0 0 0 1px #89d9d54d, 0 0 24px #74d8cb61,
   0 0 48px #5abbad39, inset 0 0 24px #9ce5c51a;
@@ -248,4 +248,4 @@ body:not(.is-playing) .sound-core{--star-energy:0}
 }
 
 /* Keep the background visible through the music collection. */
-.catalog { background: #071c243d; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.catalog { background: #071c244d; backdrop-filter: none; -webkit-backdrop-filter: none; }
