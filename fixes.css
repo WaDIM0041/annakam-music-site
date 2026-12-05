@@ -314,3 +314,7 @@ body:not(.is-playing) .sound-core{--star-energy:0}
 @media(prefers-reduced-motion:reduce){.folder-toggle {animation-play-state:paused}}
 .motion-off .folder-toggle {animation-play-state:paused}
 .motion-off .media-folder * {transition-duration:0s!important;transition-delay:0s!important}
+
+.hero-actions-placeholder {visibility:hidden;pointer-events:none}
+.footer-actions {display:flex;align-items:center;flex-wrap:wrap;gap:16px;padding-top:32px;padding-bottom:24px}
+.footer-actions .text-link {display:inline-flex}
