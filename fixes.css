@@ -318,3 +318,17 @@ body:not(.is-playing) .sound-core{--star-energy:0}
 .hero-actions-placeholder {visibility:hidden;pointer-events:none}
 .footer-actions {display:flex;align-items:center;flex-wrap:wrap;gap:16px;padding-top:32px;padding-bottom:24px}
 .footer-actions .text-link {display:inline-flex}
+
+.sphere-edge {position:absolute;z-index:4;top:23%;bottom:23%;width:18%;border:0;background:transparent;cursor:pointer;border-radius:50%}
+.sphere-edge-prev {left:3%}
+.sphere-edge-next {right:3%}
+.sphere-edge:focus-visible {outline:2px solid #c8eddb;outline-offset:-5px}
+.floating-player {position:fixed;z-index:90;left:max(16px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));min-height:44px;padding:0 16px;border:1px solid #d7e9ba88;border-radius:999px;background:#102e35ed;color:#e5f3cd;font:inherit;font-size:12px;cursor:pointer;box-shadow:0 4px 18px #00101688}
+.floating-player:focus-visible {outline:2px solid #ffd879;outline-offset:3px}
+.enhanced:has(.player:not(.player-hidden)) .floating-player {bottom:210px}
+@media(min-width:601px){.enhanced:has(.player:not(.player-hidden)) .floating-player {bottom:115px}}
+
+.note-word {display:inline-block;white-space:nowrap}
+.note-letter {display:inline-block;transform-origin:center;backface-visibility:hidden}
+.motion-on .note-letter {animation:headline-flip 14s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.note-letter {animation:none!important}}

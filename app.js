@@ -15,6 +15,24 @@
    node.replaceWith(fragment);
   }
  }
+ const note=document.querySelector('.hero-note > span:last-child');
+ const noteText=note.textContent;
+ note.setAttribute('aria-label',noteText);
+ note.replaceChildren();
+ noteText.split(' ').forEach((word,wordIndex)=>{
+  if(wordIndex)note.append(' ');
+  const group=document.createElement('span');
+  group.className='note-word';
+  for(const letter of word){
+   const character=document.createElement('span');
+   character.className='note-letter';
+   character.textContent=letter;
+   character.setAttribute('aria-hidden','true');
+   character.style.animationDelay=(letterIndex++*.12)+'s';
+   group.append(character);
+  }
+  note.append(group);
+ });
  const tracks=[
   {id:'distant-knocks',title:'37 - Distant Knocks',file:'audio/distant-knocks.mp3',cover:'distant-knocks',trackNumber:37,word:'',tag:'makanna · TRACK 37 · ОПЕРА ВСЕЛЕННОЙ',description:'Звук далёких ударов в пространстве ночного коридора.',duration:308.573500},
   {id:'dva-derevyannyh-udara',title:'36 - Два деревянных удара',file:'audio/dva-derevyannyh-udara.mp3',cover:'dva-derevyannyh-udara',trackNumber:36,group:'experiments',word:'',tag:'makanna · TRACK 36 · ОПЕРА ВСЕЛЕННОЙ',description:'Два стука в дверь и ожидание встречи в тишине.',duration:223.613500},
@@ -142,7 +160,7 @@ const coverImages={
  }
  const cards=new Map();
  let pendingBackgroundTrack=null;
- function message(text,retry=false,next=false){$('status-text').textContent=text;$('status').hidden=!text;$('retry').hidden=!retry;$('error-next').hidden=!next;if(text)showPlayer();}
+ function message(text,retry=false,next=false){$('status-text').textContent=text;$('status').hidden=!text;$('retry').hidden=!retry;$('error-next').hidden=!next;}
  function clearRecovery(){clearTimeout(recoveryTimer);recoveryTimer=0;}
  function mediaErrorText(error){if(error?.name==='NotAllowedError')return 'Автозапуск запрещён браузером. Нажмите «Воспроизвести».';const code=audio.error?.code;if(code===2)return 'Передача MP3 прервалась. Можно повторить или перейти дальше.';if(code===3)return 'Не удалось декодировать MP3. Можно повторить или перейти дальше.';if(code===4||error?.name==='NotSupportedError')return 'Не удалось открыть MP3. Файл недоступен или формат не поддерживается. Можно повторить или перейти дальше.';if(error?.name==='TimeoutError')return 'Трек не загрузился вовремя. Можно повторить или перейти дальше.';return 'Не удалось включить трек. Проверьте соединение или перейдите дальше.';}
  function failPlayback(text){clearRecovery();playIntent=false;failed=true;playbackState='error';audio.pause();window.AnnaAtmosphere?.setAudioPlaying(false);setBuffer(false);message(text,true,true);update();}
@@ -354,7 +372,7 @@ const coverImages={
  toggle.addEventListener('click',togglePlay);
  $('prev').addEventListener('click',()=>{if(elapsedInTrack()>3){seekTrack(0);updateTime();}else{playTrack(stepInGroup(current,-1,true));}});
  $('next').addEventListener('click',()=>playTrack(stepInGroup(current,1,true)));
- $('hero-prev').addEventListener('click',()=>{if(elapsedInTrack()>3){seekTrack(0);updateTime();}else{playTrack(stepInGroup(current,-1,true));}});
+ $('hero-prev').addEventListener('click',()=>playTrack(stepInGroup(current,-1,true)));
  $('hero-next').addEventListener('click',()=>playTrack(stepInGroup(current,1,true)));
  $('retry').addEventListener('click',()=>playTrack(current));
  seek.addEventListener('input',()=>{if(!seek.disabled){seekTrack((+seek.value/1000)*trackDuration());updateTime();}});
@@ -399,24 +417,21 @@ const coverImages={
  window.addEventListener('pageshow',reconcilePlayback);
  const coverDialog=document.createElement('dialog');coverDialog.className='cover-dialog';coverDialog.setAttribute('aria-label','Просмотр обложки');coverDialog.innerHTML='<button type="button" class="cover-close" aria-label="Закрыть">×</button><img alt="">';document.body.append(coverDialog);coverDialog.querySelector('button').addEventListener('click',()=>coverDialog.close());coverDialog.addEventListener('click',e=>{if(e.target===coverDialog)coverDialog.close();});function openCover(src,title){coverDialog.querySelector('img').src=src;coverDialog.querySelector('img').alt='Обложка: '+title;coverDialog.showModal();}
  const player=document.querySelector('.player');
- let hidePlayerTimer;
+
+ const playerShortcut=document.querySelector('.floating-player');
  function hidePlayer(){
-  clearTimeout(hidePlayerTimer);
-  if(!$('status').hidden||!queue.hidden||player.contains(document.activeElement))return;
   player.classList.add('player-hidden');
+  playerShortcut.setAttribute('aria-expanded','false');
+  if(!queue.hidden)showQueue(false);
  }
  function showPlayer(){
-  player.classList.remove('player-hidden');clearTimeout(hidePlayerTimer);
-  hidePlayerTimer=setTimeout(()=>{
-   if(!(matchMedia('(hover: hover)').matches&&player.matches(':hover')))hidePlayer();
-  },4000);
+  player.classList.remove('player-hidden');
+  playerShortcut.setAttribute('aria-expanded','true');
  }
- document.addEventListener('pointerup',event=>{if(event.target.closest('.share-track,.site-share'))return;showPlayer();},{passive:true});
- player.addEventListener('pointerenter',()=>clearTimeout(hidePlayerTimer));
- player.addEventListener('pointerleave',showPlayer);
- player.addEventListener('focusin',showPlayer);
- player.addEventListener('focusout',()=>setTimeout(showPlayer,0));
- audio.addEventListener('playing',showPlayer);
+ playerShortcut.addEventListener('click',()=>{
+  if(player.classList.contains('player-hidden'))showPlayer();
+  else hidePlayer();
+ });
  hidePlayer();
 
  const homeShortcut=document.querySelector('.floating-home');function syncHomeShortcut(){homeShortcut.classList.toggle('is-visible',document.querySelector('.hero').getBoundingClientRect().bottom<=0);}addEventListener('scroll',syncHomeShortcut,{passive:true});addEventListener('resize',syncHomeShortcut);syncHomeShortcut();
