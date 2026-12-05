@@ -330,5 +330,11 @@ body:not(.is-playing) .sound-core{--star-energy:0}
 
 .note-word {display:inline-block;white-space:nowrap}
 .note-letter {display:inline-block;transform-origin:center;backface-visibility:hidden}
-.motion-on .note-letter {animation:headline-flip 14s ease-in-out infinite}
+.motion-on .note-letter {animation:note-wave 14s ease-in-out infinite}
+@keyframes note-wave {
+  0%, 30%, 82%, 100% {transform:translateY(0) rotateY(0);color:inherit;text-shadow:none;-webkit-text-fill-color:currentColor;-webkit-text-stroke:1px transparent}
+  34%, 74% {transform:translateY(-.52em) rotateY(60deg);color:#d8fff5;text-shadow:0 0 5px #d8fff5,0 0 14px #65dfd2,0 5px 18px #4ec9c599;-webkit-text-fill-color:currentColor;-webkit-text-stroke:1px transparent}
+  40%, 70% {transform:translateY(0) rotateY(0);color:inherit;text-shadow:0 0 8px #91eadd99,0 0 18px #56d7cc66;-webkit-text-fill-color:transparent;-webkit-text-stroke:.7px currentColor}
+  79% {transform:translateY(0) rotateY(0);color:inherit;text-shadow:0 0 12px #79e9dc88;-webkit-text-fill-color:currentColor;-webkit-text-stroke:1px transparent}
+}
 @media(prefers-reduced-motion:reduce){.note-letter {animation:none!important}}
