@@ -430,6 +430,10 @@ const coverImages={
  addEventListener('scroll',syncFloatingSphere,{passive:true});addEventListener('resize',syncFloatingSphere);syncFloatingSphere();
  const search=$('search');
  function setFolder(folder, open) {
+  if (open) {
+   const previous=folder.parentElement.querySelector('.media-folder.is-open');
+   if (previous && previous!==folder) setFolder(previous,false);
+  }
   const toggle = folder.querySelector('.folder-toggle');
   toggle.setAttribute('aria-expanded', String(open));
   folder.querySelector('.folder-panel').inert = !open;
@@ -447,10 +451,16 @@ const coverImages={
  function revealFolderAnchor() {
   const target = document.getElementById(location.hash.slice(1));
   const folder = target?.closest('.media-folder');
-  if (folder) setFolder(folder, true);
+  if (folder) {
+   setFolder(folder, true);
+   if (target===folder) folder.querySelector('.folder-toggle').scrollIntoView({block:'center'});
+  }
  }
  window.addEventListener('hashchange', revealFolderAnchor);
- $('experiment-results').addEventListener('click', () => setFolder($('experiments'), true));
+ $('experiment-results').addEventListener('click', () => {
+  setFolder($('experiments'), true);
+  $('experiments').querySelector('.folder-toggle').scrollIntoView({block:'center'});
+ });
  revealFolderAnchor();
  function filter(){const query=search.value.trim().toLocaleLowerCase();let count=0;tracks.forEach(t=>{const card=cards.get(t.id).card;card.hidden=!t.title.toLocaleLowerCase().includes(query);if(!card.hidden){count++;card.classList.remove('waiting');}});$('empty').hidden=count>0;$('experiment-results').hidden=!query || !$('experiments-tracks').querySelector('.track:not([hidden])');}
  search.addEventListener('input',filter);
