@@ -253,3 +253,12 @@ body:not(.is-playing) .sound-core{--star-energy:0}
 /* Keep the original square artwork intact over its extended background. */
 .cover.svet-u-okna { background: #071b23 url('assets/covers/svet-u-okna-extended.webp') center / cover no-repeat; }
 .cover.svet-u-okna .cover-art { object-fit: contain; background-color: transparent !important; }
+
+.cover.ya-tvoya-zarya { background: #071b23 url('assets/covers/ya-tvoya-zarya-wide.webp') center / cover no-repeat; }
+.cover.ya-tvoya-zarya .cover-art { object-fit: contain; background-color: transparent !important; }
+
+.cover.dva-derevyannyh-udara { background: #071b23 url('assets/covers/dva-derevyannyh-udara-wide.webp') center / cover no-repeat; }
+.cover.dva-derevyannyh-udara .cover-art { object-fit: contain; background-color: transparent !important; }
+
+.cover.distant-knocks { background: #071b23 url('assets/covers/distant-knocks-wide.webp') center / cover no-repeat; }
+.cover.distant-knocks .cover-art { object-fit: contain; background-color: transparent !important; }

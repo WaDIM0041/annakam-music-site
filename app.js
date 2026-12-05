@@ -16,6 +16,9 @@
   }
  }
  const tracks=[
+  {id:'distant-knocks',title:'37 - Distant Knocks',file:'audio/distant-knocks.mp3',cover:'distant-knocks',trackNumber:37,word:'',tag:'makanna · TRACK 37 · ОПЕРА ВСЕЛЕННОЙ',description:'Звук далёких ударов в пространстве ночного коридора.',duration:308.573500},
+  {id:'dva-derevyannyh-udara',title:'36 - Два деревянных удара',file:'audio/dva-derevyannyh-udara.mp3',cover:'dva-derevyannyh-udara',trackNumber:36,word:'',tag:'makanna · TRACK 36 · ОПЕРА ВСЕЛЕННОЙ',description:'Два стука в дверь и ожидание встречи в тишине.',duration:223.613500},
+  {id:'ya-tvoya-zarya',title:'35 - Я твоя заря — Тихий берег света',file:'audio/ya-tvoya-zarya.mp3',cover:'ya-tvoya-zarya',trackNumber:35,word:'',tag:'makanna · TRACK 35 · ОПЕРА ВСЕЛЕННОЙ',description:'Рассвет над тихим берегом и свет, отражённый в воде.',duration:253.213500},
   {id:'svet-u-okna',title:'34 - Свет у окна',file:'audio/svet-u-okna.mp3',cover:'svet-u-okna',trackNumber:34,word:'',tag:'makanna · TRACK 34 · ОПЕРА ВСЕЛЕННОЙ',description:'Тёплый свет лампы и звёздное небо над городом. Композиция из проекта «Опера Вселенной».',duration:274.613500},
   {id:'ya-poranshe-ee5ab504',title:'33 - Я пораньше (Progressive Trip-Hop Remix)',file:'audio/ya-poranshe-ee5ab504.mp3',cover:'ya-poranshe',trackNumber:33,word:'',tag:'makanna · TRACK 33 · PROGRESSIVE TRIP-HOP REMIX',description:'Два стука перед рассветом. На пороге стоит Завтра, а за дверью ждёт пустой трамвай. Версия из «Оперы Вселенной».',duration:145.933500},
   {id:'ya-poranshe-e64a3d3d',title:'32 - Я пораньше (Progressive Trip-Hop Mix)',file:'audio/ya-poranshe-e64a3d3d.mp3',cover:'ya-poranshe',trackNumber:32,word:'',tag:'makanna · TRACK 32 · PROGRESSIVE TRIP-HOP',description:'Кофе на тёплой кухне, разные кроссовки у порога и город, который ещё спит. Версия из «Оперы Вселенной».',duration:151.573500},
@@ -67,6 +70,9 @@ function renderQueue(){
   });
 }
 const coverImages={
+  'distant-knocks':'assets/covers/distant-knocks.webp',
+  'dva-derevyannyh-udara':'assets/covers/dva-derevyannyh-udara.webp',
+  'ya-tvoya-zarya':'assets/covers/ya-tvoya-zarya.webp',
   'svet-u-okna':'assets/covers/svet-u-okna.webp',
   'ya-poranshe-ee5ab504':'assets/covers/ya-poranshe-remix-wide.webp',
   'ya-poranshe-e64a3d3d':'assets/covers/ya-poranshe.webp',

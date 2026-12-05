@@ -36,7 +36,7 @@ with tempfile.TemporaryDirectory(dir=OUTPUT) as tmp:
                 frames = pcm.tell() // BYTES_PER_FRAME
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "s16le", "-ar", str(RATE),
                         "-ac", "2", "-i", str(work / "queue.pcm"), "-c:a", "aac", "-b:a",
-                        "128k", "-movflags", "+faststart", str(work / filename)], check=True)
+                        "112k", "-movflags", "+faststart", str(work / filename)], check=True)
 
         digest = hashlib.sha256((work / filename).read_bytes()).hexdigest()[:12]
         queues[group] = {"file": f"audio/queues/{filename}?v={digest}", "duration": frames / RATE, "chapters": chapters}
