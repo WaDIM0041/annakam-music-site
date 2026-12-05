@@ -100,7 +100,7 @@ const coverImages={
  };
  const sessionArtwork={ '23-side-window':'assets/covers/brand-23-side-window.svg', '21-the-mark-remains':'assets/covers/brand-21-the-mark-remains.svg', '20-quiet-gratitude':'assets/covers/brand-20-quiet-gratitude.svg', 'long-winter-remix':'assets/covers/media-session/long-winter-remix.webp', '01-winter-evening-light':'assets/covers/media-session/24-winter-evening-light.webp', 'winter-evening-vocal-trance':'assets/covers/brand-winter-evening-vocal-trance.svg','servants-of-earth':'assets/covers/brand-servants-of-earth.svg','this-quiet-hour-deep-slap-house-mix':'assets/covers/media-session/this-quiet-hour-deep-slap-house-mix.webp','measured-groove':'assets/covers/brand-measured-groove.svg','silent-house-trance':'assets/covers/media-session/silent-house-trance.webp','wake-thanks-violin':'assets/covers/brand-wake-thanks-violin.svg','wake-thanks-ru-1':'assets/covers/media-session/wake-thanks-ru-1.webp','own-wave-trance-v9':'assets/covers/media-session/own-wave-trance-v9.webp','quiet-hour':'assets/covers/media-session/quiet-hour.webp',pulse:'assets/covers/media-session/explorations.webp',chrono:'assets/covers/media-session/explorations.webp' };
  const $=id=>document.getElementById(id),audio=$('audio'),list=$('tracks'),toggle=$('toggle'),seek=$('seek'),queue=$('queue-panel');
- let current=0,requestId=0,buffering=false,failed=false,sunoActive=false,activeLikedPlayer=null;
+ let current=0,requestId=0,buffering=false,failed=false,sunoActive=false;
  let playbackState='idle',playIntent=false,recoveryAttempts=0,recoveryTimer=0,pendingSeek=null,repeatMode='all';
  const format=n=>Number.isFinite(n)?Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0'):'—:—';
  const icon=name=>'<svg aria-hidden="true"><use href="#i-'+name+'"/></svg>';
@@ -202,7 +202,7 @@ const coverImages={
  function closeVkRadio(){radioMount.replaceChildren();radioMount.hidden=true;radioButton.setAttribute('aria-expanded','false');radioButton.textContent='Открыть радио VK';$('vk-radio-status').textContent='';}
  radioButton.addEventListener('click',()=>{
   if(!radioMount.hidden){closeVkRadio();return;}
-  stopLikedPlayer();pauseLocalForSuno();
+  pauseLocalForSuno();
   radioMount.hidden=false;radioButton.setAttribute('aria-expanded','true');radioButton.textContent='Закрыть радио VK';
   const frame=document.createElement('iframe');frame.title='Радио makanna ВКонтакте';frame.loading='lazy';frame.allow='autoplay; encrypted-media';
   frame.srcdoc='<!doctype html><html lang="ru"><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0;background:transparent}</style></head><body><div id="vk_playlist_6028933_4"></div><script src="https://vk.ru/js/api/openapi.js"><\/script><script>try{VK.Widgets.Playlist("vk_playlist_6028933_4",6028933,4,"",{})}catch(e){document.body.textContent="Не удалось открыть радио VK"}<\/script></body></html>';
@@ -253,14 +253,7 @@ const coverImages={
   }
  }
  function pauseLocalForSuno(){sunoActive=true;playIntent=false;requestId++;clearRecovery();playbackState='paused';audio.pause();setBuffer(false);message('Локальный MP3 приостановлен перед открытием внешнего плеера.');update();}
- function stopLikedPlayer(){
-  if(!activeLikedPlayer)return;
-  activeLikedPlayer.frame.remove();
-  activeLikedPlayer.card.classList.remove('is-active');
-  activeLikedPlayer.button.textContent='Слушать в Suno';
-  activeLikedPlayer.button.setAttribute('aria-pressed','false');
-  activeLikedPlayer=null;
- }
+
  function updateTime(){
   syncChapter();
   const duration=trackDuration(),elapsed=elapsedInTrack();
@@ -280,7 +273,7 @@ const coverImages={
  async function playTrack(index,{automatic=false}={}){
   if(index<0||index>=tracks.length)return;
   pendingBackgroundTrack=null;
-  stopLikedPlayer();closeVkRadio();clearRecovery();
+  closeVkRadio();clearRecovery();
   const id=++requestId;failed=false;sunoActive=false;playIntent=true;recoveryAttempts=0;pendingSeek=null;playbackState='loading';message('');setBuffer(true);
   const src=new URL(fileFor(index),document.baseURI).href;
   const changedSource=audio.src!==src;
@@ -493,47 +486,7 @@ const coverImages={
  search.addEventListener('input',filter);
  $('clear-search').addEventListener('click',()=>{search.value='';filter();search.focus();});
  function showQueue(open){queue.hidden=!open;$('queue').setAttribute('aria-expanded',String(open));$('queue').setAttribute('aria-label',open?'Закрыть очередь треков':'Открыть очередь треков');}
- async function renderLiked(){
-  const target=$('liked-grid');
-  try{
-   const response=await fetch('liked-tracks.json');if(!response.ok)throw new Error('HTTP '+response.status);
-   const data=await response.json();const items=Array.isArray(data.tracks)?data.tracks:[];
-   $('liked-note').textContent='Локальная очередь охватывает MP3. Встроенные плееры Suno и VK работают отдельно.';
-   $('liked-count').textContent=String(items.length).padStart(2,'0');
-   $('liked-count').setAttribute('aria-label',items.length+' композиций');
-   $('liked-nav-count').textContent=String(items.length).padStart(2,'0');
-   target.replaceChildren();
-   for(const item of items){
-    if(!/^[0-9a-f-]{36}$/i.test(item.id)||!item.embedUrl?.startsWith('https://suno.com/embed/'))continue;
-    const card=document.createElement('article');card.className='liked-card reveal';card.id='liked-track-'+item.id;
-    const head=document.createElement('div');head.className='liked-track-head';
-    const preview=document.createElement('img');
-    preview.className='liked-cover';
-    preview.alt='Обложка: '+item.title;
-    preview.decoding='async';
-    preview.loading='lazy';preview.width=180;preview.height=180;
-    preview.fetchPriority='low';
-    preview.src=item.cover;
-    const info=document.createElement('div'),tag=document.createElement('p'),title=document.createElement('h3'),artist=document.createElement('span');
-    tag.className='eyebrow';tag.textContent='SUNO · ВСТРОЕННЫЙ ПЛЕЕР';title.textContent=item.title;artist.textContent=item.artist||'makanna';info.append(tag,title,artist);
-    const actions=document.createElement('div');actions.className='liked-actions';
-    const listen=document.createElement('button');listen.className='liked-play';listen.type='button';listen.textContent='Слушать в Suno';listen.setAttribute('aria-pressed','false');listen.setAttribute('aria-label','Открыть плеер: '+item.title);
-    const link=document.createElement('a');link.href=item.sourceUrl;link.target='_blank';link.rel='noopener noreferrer';link.textContent='↗';link.setAttribute('aria-label','Открыть '+item.title+' на Suno');link.addEventListener('click',()=>{stopLikedPlayer();pauseLocalForSuno();closeVkRadio();});const shareButton=document.createElement('button');shareButton.type='button';shareButton.className='share-track liked-share';shareButton.textContent='Поделиться';shareButton.setAttribute('aria-label','Поделиться: '+item.title);shareButton.addEventListener('click',()=>share(item.title,shareUrl('liked-'+item.id)));actions.append(listen,link,shareButton);head.append(info,actions);
-    const mount=document.createElement('div');mount.className='liked-player';
-    listen.addEventListener('click',()=>{
-     if(activeLikedPlayer?.id===item.id){stopLikedPlayer();return;}
-     stopLikedPlayer();pauseLocalForSuno();closeVkRadio();
-     const frame=document.createElement('iframe');frame.title=item.title+' — плеер Suno';frame.src=item.embedUrl;frame.loading='lazy';frame.allow='autoplay; encrypted-media';frame.referrerPolicy='strict-origin-when-cross-origin';
-     mount.append(frame);card.classList.add('is-active');listen.textContent='Закрыть плеер';listen.setAttribute('aria-pressed','true');activeLikedPlayer={id:item.id,card,button:listen,frame};
-    });
-    const source=document.createElement('p');source.className='liked-source';source.textContent='Источник: Suno. Воспроизведение и доступность контролирует Suno.';
-    head.prepend(preview);card.append(head,mount,source);target.append(card);
-   }
-   const likedId=new URL(location.href).searchParams.get('track');
-   if(likedId&&likedId.startsWith('liked-'))document.getElementById('liked-track-'+likedId.slice(6))?.scrollIntoView({block:'center'});
-   window.AnnaAtmosphere?.observe();
-  }catch(error){$('liked-note').textContent='Не удалось загрузить избранное. Обновите страницу или откройте треки в Suno.';}
- }
+
  $('queue').addEventListener('click',()=>showQueue(queue.hidden));
  $('close-queue').addEventListener('click',()=>{showQueue(false);$('queue').focus();});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!queue.hidden){showQueue(false);$('queue').focus();}});
@@ -556,5 +509,5 @@ const coverImages={
  }
  audio.src=fileFor(current);
  if(chapterFor(current)){audio.loop=repeatMode==='all';audio.currentTime=chapterFor(current).start;}
- renderLiked();update();updateTime();updateMedia();document.body.classList.add('enhanced');
+ update();updateTime();updateMedia();document.body.classList.add('enhanced');
 })();
