@@ -249,3 +249,7 @@ body:not(.is-playing) .sound-core{--star-energy:0}
 
 /* Keep the background visible through the music collection. */
 .catalog { background: #071c244d; backdrop-filter: none; -webkit-backdrop-filter: none; }
+
+/* Keep the original square artwork intact over its extended background. */
+.cover.svet-u-okna { background: #071b23 url('assets/covers/svet-u-okna-wide.webp') center / cover no-repeat; }
+.cover.svet-u-okna .cover-art { object-fit: contain; background-color: transparent !important; }

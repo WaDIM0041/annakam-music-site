@@ -67,7 +67,7 @@ function renderQueue(){
   });
 }
 const coverImages={
-  'svet-u-okna':'assets/covers/svet-u-okna-wide.webp',
+  'svet-u-okna':'assets/covers/svet-u-okna.webp',
   'ya-poranshe-ee5ab504':'assets/covers/ya-poranshe-remix-wide.webp',
   'ya-poranshe-e64a3d3d':'assets/covers/ya-poranshe.webp',
   'unfamiliar-window-progressive-mix':'assets/covers/unfamiliar-window-progressive-mix.webp',
