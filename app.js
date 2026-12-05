@@ -16,8 +16,8 @@
   }
  }
  const tracks=[
-  {id:'ya-poranshe-ee5ab504',title:'33 - Я пораньше (Progressive Trip-Hop Mix) — версия 2:26',file:'audio/ya-poranshe-ee5ab504.mp3',cover:'ya-poranshe',trackNumber:33,word:'',tag:'makanna · TRACK 33 · PROGRESSIVE TRIP-HOP',description:'Два стука перед рассветом. На пороге стоит Завтра, а за дверью ждёт пустой трамвай. Версия из «Оперы Вселенной».',duration:145.933500},
-  {id:'ya-poranshe-e64a3d3d',title:'32 - Я пораньше (Progressive Trip-Hop Mix) — версия 2:32',file:'audio/ya-poranshe-e64a3d3d.mp3',cover:'ya-poranshe',trackNumber:32,word:'',tag:'makanna · TRACK 32 · PROGRESSIVE TRIP-HOP',description:'Кофе на тёплой кухне, разные кроссовки у порога и город, который ещё спит. Версия из «Оперы Вселенной».',duration:151.573500},
+  {id:'ya-poranshe-ee5ab504',title:'33 - Я пораньше (Progressive Trip-Hop Remix)',file:'audio/ya-poranshe-ee5ab504.mp3',cover:'ya-poranshe',trackNumber:33,word:'',tag:'makanna · TRACK 33 · PROGRESSIVE TRIP-HOP REMIX',description:'Два стука перед рассветом. На пороге стоит Завтра, а за дверью ждёт пустой трамвай. Версия из «Оперы Вселенной».',duration:145.933500},
+  {id:'ya-poranshe-e64a3d3d',title:'32 - Я пораньше (Progressive Trip-Hop Mix)',file:'audio/ya-poranshe-e64a3d3d.mp3',cover:'ya-poranshe',trackNumber:32,word:'',tag:'makanna · TRACK 32 · PROGRESSIVE TRIP-HOP',description:'Кофе на тёплой кухне, разные кроссовки у порога и город, который ещё спит. Версия из «Оперы Вселенной».',duration:151.573500},
   {id:'unfamiliar-window-progressive-mix',title:'31 - Незнакомое окно — Progressive Mix',file:'audio/unfamiliar-window-progressive-mix.mp3',cover:'unfamiliar-window-progressive-mix',trackNumber:31,word:'',tag:'makanna · TRACK 31 · PROGRESSIVE MIX',description:'Ночной двор, мокрая мостовая и тёплый свет в незнакомом окне. Композиция из проекта «Опера Вселенной».',duration:248.640000},
   {id:'december-enters-home',title:'30 - Декабрь входит в дом — Дар зимы (Winter Trance 108 BPM)',file:'audio/december-enters-home.mp3',cover:'december-enters-home',trackNumber:30,word:'',tag:'makanna · TRACK 30 · WINTER TRANCE · 108 BPM',description:'Зимний транс с атмосферой праздничного города и тёплого света в окнах.',duration:227.973500,sourceUrl:'https://suno.com/s/XtdKSfHopuKkmszt'},
   {id:'december-warm-lights',title:'29 - Декабрь (женский вокал)',file:'audio/december-warm-lights.mp3',cover:'december-warm-lights',trackNumber:29,word:'',tag:'makanna · TRACK 29 · WINTER TRANCE · 108 BPM',description:'Зимняя композиция о декабре, тёплом свете окон и вечернем Петербурге.',duration:247.013500},
@@ -66,7 +66,7 @@ function renderQueue(){
   });
 }
 const coverImages={
-  'ya-poranshe-ee5ab504':'assets/covers/ya-poranshe.webp',
+  'ya-poranshe-ee5ab504':'assets/covers/ya-poranshe-remix.webp',
   'ya-poranshe-e64a3d3d':'assets/covers/ya-poranshe.webp',
   'unfamiliar-window-progressive-mix':'assets/covers/unfamiliar-window-progressive-mix.webp',
   'december-enters-home':'assets/covers/december-enters-home-wide.webp',
