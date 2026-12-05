@@ -48,18 +48,27 @@
  ];
  function trackGroup(t){return t&&t.group==='experiments'?'experiments':'main';}
 function groupIndexes(index){const g=trackGroup(tracks[index]);const out=[];tracks.forEach((t,i)=>{if(trackGroup(t)===g)out.push(i)});return out;}
-function stepInGroup(index,dir,wrap){const idx=groupIndexes(index);const pos=idx.indexOf(index);if(pos<0)return index;if(!wrap&&pos===idx.length-1)return -1;return idx[(pos+dir+idx.length)%idx.length];}
+function stepInGroup(index,dir,wrap){const idx=shuffleOrder||groupIndexes(index);const pos=idx.indexOf(index);if(pos<0)return index;if(!wrap&&pos===idx.length-1)return -1;return idx[(pos+dir+idx.length)%idx.length];}
 let queueGroup='';
+let shuffleOrder=null;
+function shuffledIndexes(){
+  const order=tracks.map((_,index)=>index);
+  for(let i=order.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [order[i],order[j]]=[order[j],order[i]];
+  }
+  return order;
+}
 function renderQueue(){
-  const g=trackGroup(tracks[current]);
+  const g=shuffleOrder||trackGroup(tracks[current]);
   if(g===queueGroup)return;
   queueGroup=g;
   const host=$('queue-tracks');
   if(!host)return;
   host.replaceChildren();
   let n=0;
-  tracks.forEach(t=>{
-    if(trackGroup(t)!==g)return;
+  (shuffleOrder||groupIndexes(current)).forEach(index=>{
+    const t=tracks[index];
     n++;
     const q=document.createElement('button');
     q.className='queue-track';
@@ -108,7 +117,7 @@ const coverImages={
    }));
   }
  }
- function chapterFor(index) { return chaptersById.get(tracks[index].id); }
+ function chapterFor(index) { return shuffleOrder?undefined:chaptersById.get(tracks[index].id); }
  function fileFor(index) { return chapterFor(index)?.queue.file || tracks[index].file; }
  function elapsedInTrack() { return Math.max(0, audio.currentTime - (chapterFor(current)?.start || 0)); }
  function trackDuration() {
@@ -220,7 +229,7 @@ const coverImages={
    const download=document.createElement('a');download.className='download';download.href=t.file;download.download=t.title+'.mp3';download.setAttribute('aria-label','Скачать '+t.title+' в MP3');download.title='Скачать MP3';download.innerHTML=icon('down');const shareButton=document.createElement('button');shareButton.type='button';shareButton.className='share-track';shareButton.textContent='Поделиться';shareButton.setAttribute('aria-label','Поделиться: '+t.title);shareButton.addEventListener('click',()=>share(t.title,shareUrl(t.id)));tail.append(duration,download,shareButton);if(t.sourceUrl){const sourceLink=document.createElement('a');sourceLink.href=t.sourceUrl;sourceLink.target='_blank';sourceLink.rel='noopener noreferrer';sourceLink.className='share-track';sourceLink.textContent='Слушать в Suno';sourceLink.setAttribute('aria-label','Открыть '+t.title+' в Suno');tail.append(sourceLink);}
    info.append(names,tail);card.append(cover,info);(t.group==='experiments'?$('experiments-tracks'):list).append(card);cards.set(t.id,{card,play,eq});
   });
-  $('track-count').textContent=$('nav-count').textContent=String(list.childElementCount).padStart(2,'0');$('experiments-count').textContent=String($('experiments-tracks').childElementCount).padStart(2,'0');
+  $('collection-count').textContent=$('track-count').textContent=$('nav-count').textContent=String(list.childElementCount).padStart(2,'0');$('experiments-count').textContent=String($('experiments-tracks').childElementCount).padStart(2,'0');
   window.AnnaAtmosphere?.observe();
  }
  function update(){
@@ -232,7 +241,7 @@ const coverImages={
   $('player-cover').className='mini-cover '+t.cover;
   $('player-cover').style.backgroundImage=coverImages[t.id]?'url("'+coverImages[t.id]+'")':'';
   $('object-state').textContent=playing?'ВЫ НА СВОЕЙ ВОЛНЕ':pending?'ТРЕК ЗАГРУЖАЕТСЯ':'ВАША ВОЛНА ЖДЁТ';
-  document.querySelector('.sound-button').dataset.play=t.id;document.querySelector('.sound-button').setAttribute('aria-label',(playing||pending?'Пауза: ':'Слушать: ')+t.title);
+  document.querySelector('.sound-button').setAttribute('aria-label',playing||pending?'Пауза: '+t.title:'Слушать песни в случайном порядке');
   document.querySelector('.core-play-icon').innerHTML=icon(playing||pending?'pause':'play');
   document.querySelector('.core-play-label').textContent=playing||pending?'Пауза':'Слушать';
   for(const track of tracks){const c=cards.get(track.id),active=track===t;c.card.classList.toggle('active',active);c.play.innerHTML=icon(active&&(playing||pending)?'pause':'play');c.play.setAttribute('aria-label',(active&&(playing||pending)?'Пауза: ':'Слушать: ')+track.title);c.eq.hidden=!active;}
@@ -335,7 +344,20 @@ const coverImages={
  audio.addEventListener('play',()=>{[winterClip,darClip].forEach(clip=>{if(clip&&!clip.paused)clip.pause();});});
  function togglePlay(){if(playbackState==='blocked'){playTrack(current);return;}if(playIntent||!audio.paused&&!audio.ended)pausePlayback();else playTrack(current);}
  $('repeat').addEventListener('click',()=>setRepeatMode(repeatMode==='all'?'off':'all'));$('error-next').addEventListener('click',()=>playTrack(stepInGroup(current,1,true)));
- document.addEventListener('click',event=>{const button=event.target.closest('[data-play]');if(!button)return;const index=tracks.findIndex(t=>t.id===button.dataset.play);if(index===current&&!audio.paused){togglePlay();}else{playTrack(index);}});
+ document.querySelector('.sound-button').addEventListener('click',()=>{
+  if(playIntent||!audio.paused){pausePlayback();return;}
+  if(shuffleOrder&&playbackState!=='ended'){playTrack(current);return;}
+  shuffleOrder=shuffledIndexes();
+  playTrack(shuffleOrder[0]);
+ });
+ document.addEventListener('click',event=>{
+  const button=event.target.closest('[data-play]');
+  if(!button)return;
+  const index=tracks.findIndex(t=>t.id===button.dataset.play);
+  if(index===current&&!audio.paused){togglePlay();return;}
+  if(!button.classList.contains('queue-track'))shuffleOrder=null;
+  playTrack(index);
+ });
  toggle.addEventListener('click',togglePlay);
  $('prev').addEventListener('click',()=>{if(elapsedInTrack()>3){seekTrack(0);updateTime();}else{playTrack(stepInGroup(current,-1,true));}});
  $('next').addEventListener('click',()=>playTrack(stepInGroup(current,1,true)));
@@ -457,6 +479,11 @@ const coverImages={
   }
  }
  window.addEventListener('hashchange', revealFolderAnchor);
+ document.querySelectorAll('a[href="#catalog"]').forEach(link=>link.addEventListener('click',()=>{
+  const folder=$('catalog');
+  setFolder(folder,true);
+  folder.querySelector('.folder-toggle').scrollIntoView({block:'center'});
+ }));
  $('experiment-results').addEventListener('click', () => {
   setFolder($('experiments'), true);
   $('experiments').querySelector('.folder-toggle').scrollIntoView({block:'center'});
@@ -519,14 +546,13 @@ const coverImages={
  if(sharedIndex>=0){
   current=sharedIndex;
   const card=cards.get(tracks[current].id).card;
-  if(trackGroup(tracks[current])==='experiments'){
-   const folder=$('experiments');
-   setFolder(folder,true);
-   // Resolve the shared card position after its folder has reached full height.
-   folder.querySelector('.folder-panel').getBoundingClientRect();
-   Promise.allSettled(folder.querySelector('.folder-panel').getAnimations().map(a=>a.finished))
-    .then(()=>card.scrollIntoView({block:'center'}));
-  }else card.scrollIntoView({block:'center'});
+  const folder=$(trackGroup(tracks[current])==='experiments'?'experiments':'catalog');
+  setFolder(folder,true);
+  // Measure the shared track once the folder has finished expanding.
+  const panel=folder.querySelector('.folder-panel');
+  panel.getBoundingClientRect();
+  Promise.allSettled(panel.getAnimations().map(animation=>animation.finished))
+   .then(()=>card.scrollIntoView({block:'center'}));
  }
  audio.src=fileFor(current);
  if(chapterFor(current)){audio.loop=repeatMode==='all';audio.currentTime=chapterFor(current).start;}
