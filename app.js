@@ -17,8 +17,8 @@
  }
  const tracks=[
   {id:'distant-knocks',title:'37 - Distant Knocks',file:'audio/distant-knocks.mp3',cover:'distant-knocks',trackNumber:37,word:'',tag:'makanna · TRACK 37 · ОПЕРА ВСЕЛЕННОЙ',description:'Звук далёких ударов в пространстве ночного коридора.',duration:308.573500},
-  {id:'dva-derevyannyh-udara',title:'36 - Два деревянных удара',file:'audio/dva-derevyannyh-udara.mp3',cover:'dva-derevyannyh-udara',trackNumber:36,word:'',tag:'makanna · TRACK 36 · ОПЕРА ВСЕЛЕННОЙ',description:'Два стука в дверь и ожидание встречи в тишине.',duration:223.613500},
-  {id:'ya-tvoya-zarya',title:'35 - Я твоя заря — Тихий берег света',file:'audio/ya-tvoya-zarya.mp3',cover:'ya-tvoya-zarya',trackNumber:35,word:'',tag:'makanna · TRACK 35 · ОПЕРА ВСЕЛЕННОЙ',description:'Рассвет над тихим берегом и свет, отражённый в воде.',duration:253.213500},
+  {id:'dva-derevyannyh-udara',title:'36 - Два деревянных удара',file:'audio/dva-derevyannyh-udara.mp3',cover:'dva-derevyannyh-udara',trackNumber:36,group:'experiments',word:'',tag:'makanna · TRACK 36 · ОПЕРА ВСЕЛЕННОЙ',description:'Два стука в дверь и ожидание встречи в тишине.',duration:223.613500},
+  {id:'ya-tvoya-zarya',title:'35 - Я твоя заря — Тихий берег света',file:'audio/ya-tvoya-zarya.mp3',cover:'ya-tvoya-zarya',trackNumber:35,group:'experiments',word:'',tag:'makanna · TRACK 35 · ОПЕРА ВСЕЛЕННОЙ',description:'Рассвет над тихим берегом и свет, отражённый в воде.',duration:253.213500},
   {id:'svet-u-okna',title:'34 - Свет у окна',file:'audio/svet-u-okna.mp3',cover:'svet-u-okna',trackNumber:34,word:'',tag:'makanna · TRACK 34 · ОПЕРА ВСЕЛЕННОЙ',description:'Тёплый свет лампы и звёздное небо над городом. Композиция из проекта «Опера Вселенной».',duration:274.613500},
   {id:'ya-poranshe-ee5ab504',title:'33 - Я пораньше (Progressive Trip-Hop Remix)',file:'audio/ya-poranshe-ee5ab504.mp3',cover:'ya-poranshe',trackNumber:33,word:'',tag:'makanna · TRACK 33 · PROGRESSIVE TRIP-HOP REMIX',description:'Два стука перед рассветом. На пороге стоит Завтра, а за дверью ждёт пустой трамвай. Версия из «Оперы Вселенной».',duration:145.933500},
   {id:'ya-poranshe-e64a3d3d',title:'32 - Я пораньше (Progressive Trip-Hop Mix)',file:'audio/ya-poranshe-e64a3d3d.mp3',cover:'ya-poranshe',trackNumber:32,word:'',tag:'makanna · TRACK 32 · PROGRESSIVE TRIP-HOP',description:'Кофе на тёплой кухне, разные кроссовки у порога и город, который ещё спит. Версия из «Оперы Вселенной».',duration:151.573500},
@@ -429,7 +429,30 @@ const coverImages={
  }
  addEventListener('scroll',syncFloatingSphere,{passive:true});addEventListener('resize',syncFloatingSphere);syncFloatingSphere();
  const search=$('search');
- function filter(){const query=search.value.trim().toLocaleLowerCase();let count=0;tracks.forEach(t=>{const card=cards.get(t.id).card;card.hidden=!t.title.toLocaleLowerCase().includes(query);if(!card.hidden){count++;card.classList.remove('waiting');}});$('empty').hidden=count>0;$('experiments').hidden=!$('experiments-tracks').querySelector('.track:not([hidden])');}
+ function setFolder(folder, open) {
+  const toggle = folder.querySelector('.folder-toggle');
+  toggle.setAttribute('aria-expanded', String(open));
+  folder.querySelector('.folder-panel').inert = !open;
+  folder.classList.toggle('is-open', open);
+ }
+ document.querySelectorAll('.media-folder').forEach(folder => {
+  const toggle = folder.querySelector('.folder-toggle');
+  toggle.addEventListener('click', () => setFolder(folder, !folder.classList.contains('is-open')));
+  folder.querySelector('.folder-close').addEventListener('click', () => {
+   toggle.focus({preventScroll:true});
+   setFolder(folder, false);
+   toggle.scrollIntoView({block:'center', behavior:'instant'});
+  });
+ });
+ function revealFolderAnchor() {
+  const target = document.getElementById(location.hash.slice(1));
+  const folder = target?.closest('.media-folder');
+  if (folder) setFolder(folder, true);
+ }
+ window.addEventListener('hashchange', revealFolderAnchor);
+ $('experiment-results').addEventListener('click', () => setFolder($('experiments'), true));
+ revealFolderAnchor();
+ function filter(){const query=search.value.trim().toLocaleLowerCase();let count=0;tracks.forEach(t=>{const card=cards.get(t.id).card;card.hidden=!t.title.toLocaleLowerCase().includes(query);if(!card.hidden){count++;card.classList.remove('waiting');}});$('empty').hidden=count>0;$('experiment-results').hidden=!query || !$('experiments-tracks').querySelector('.track:not([hidden])');}
  search.addEventListener('input',filter);
  $('clear-search').addEventListener('click',()=>{search.value='';filter();search.focus();});
  function showQueue(open){queue.hidden=!open;$('queue').setAttribute('aria-expanded',String(open));$('queue').setAttribute('aria-label',open?'Закрыть очередь треков':'Открыть очередь треков');}
@@ -483,7 +506,18 @@ const coverImages={
  render();
  const sharedTrack=new URL(location.href).searchParams.get('track');
  const sharedIndex=tracks.findIndex(track=>track.id===sharedTrack);
- if(sharedIndex>=0){current=sharedIndex;cards.get(tracks[current].id).card.scrollIntoView({block:'center'});}
+ if(sharedIndex>=0){
+  current=sharedIndex;
+  const card=cards.get(tracks[current].id).card;
+  if(trackGroup(tracks[current])==='experiments'){
+   const folder=$('experiments');
+   setFolder(folder,true);
+   // Resolve the shared card position after its folder has reached full height.
+   folder.querySelector('.folder-panel').getBoundingClientRect();
+   Promise.allSettled(folder.querySelector('.folder-panel').getAnimations().map(a=>a.finished))
+    .then(()=>card.scrollIntoView({block:'center'}));
+  }else card.scrollIntoView({block:'center'});
+ }
  audio.src=fileFor(current);
  if(chapterFor(current)){audio.loop=repeatMode==='all';audio.currentTime=chapterFor(current).start;}
  renderLiked();update();updateTime();updateMedia();document.body.classList.add('enhanced');
