@@ -16,6 +16,7 @@
   }
  }
  const tracks=[
+  {id:'svet-u-okna',title:'34 - Свет у окна',file:'audio/svet-u-okna.mp3',cover:'svet-u-okna',trackNumber:34,word:'',tag:'makanna · TRACK 34 · ОПЕРА ВСЕЛЕННОЙ',description:'Тёплый свет лампы и звёздное небо над городом. Композиция из проекта «Опера Вселенной».',duration:274.613500},
   {id:'ya-poranshe-ee5ab504',title:'33 - Я пораньше (Progressive Trip-Hop Remix)',file:'audio/ya-poranshe-ee5ab504.mp3',cover:'ya-poranshe',trackNumber:33,word:'',tag:'makanna · TRACK 33 · PROGRESSIVE TRIP-HOP REMIX',description:'Два стука перед рассветом. На пороге стоит Завтра, а за дверью ждёт пустой трамвай. Версия из «Оперы Вселенной».',duration:145.933500},
   {id:'ya-poranshe-e64a3d3d',title:'32 - Я пораньше (Progressive Trip-Hop Mix)',file:'audio/ya-poranshe-e64a3d3d.mp3',cover:'ya-poranshe',trackNumber:32,word:'',tag:'makanna · TRACK 32 · PROGRESSIVE TRIP-HOP',description:'Кофе на тёплой кухне, разные кроссовки у порога и город, который ещё спит. Версия из «Оперы Вселенной».',duration:151.573500},
   {id:'unfamiliar-window-progressive-mix',title:'31 - Незнакомое окно — Progressive Mix',file:'audio/unfamiliar-window-progressive-mix.mp3',cover:'unfamiliar-window-progressive-mix',trackNumber:31,word:'',tag:'makanna · TRACK 31 · PROGRESSIVE MIX',description:'Ночной двор, мокрая мостовая и тёплый свет в незнакомом окне. Композиция из проекта «Опера Вселенной».',duration:248.640000},
@@ -66,6 +67,7 @@ function renderQueue(){
   });
 }
 const coverImages={
+  'svet-u-okna':'assets/covers/svet-u-okna.webp',
   'ya-poranshe-ee5ab504':'assets/covers/ya-poranshe-remix.webp',
   'ya-poranshe-e64a3d3d':'assets/covers/ya-poranshe.webp',
   'unfamiliar-window-progressive-mix':'assets/covers/unfamiliar-window-progressive-mix.webp',

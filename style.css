@@ -73,4 +73,4 @@
 
 .repeat-toggle{font-size:19px;line-height:1}.repeat-toggle[aria-pressed="false"]{opacity:.52}.repeat-toggle[aria-pressed="true"]{color:var(--lime)}
 .cover:is(.december-warm-lights,.december-awaits,[class~="30-november-sister"],.happy-birthday-sister,.unfamiliar-window-progressive-mix) .cover-art{object-position:center 12%}
-.ya-poranshe .cover-art{object-position:center 2%}
+.cover:is(.ya-poranshe,.svet-u-okna) .cover-art{object-position:center 2%}
