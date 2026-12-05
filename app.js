@@ -68,7 +68,7 @@ function renderQueue(){
 }
 const coverImages={
   'svet-u-okna':'assets/covers/svet-u-okna.webp',
-  'ya-poranshe-ee5ab504':'assets/covers/ya-poranshe-remix.webp',
+  'ya-poranshe-ee5ab504':'assets/covers/ya-poranshe-remix-wide.webp',
   'ya-poranshe-e64a3d3d':'assets/covers/ya-poranshe.webp',
   'unfamiliar-window-progressive-mix':'assets/covers/unfamiliar-window-progressive-mix.webp',
   'december-enters-home':'assets/covers/december-enters-home-wide.webp',
@@ -199,7 +199,7 @@ const coverImages={
    const card=document.createElement('article');card.className='track reveal';card.dataset.id=t.id;
    const cover=document.createElement('div');cover.className='cover '+t.cover;
    cover.innerHTML='<span class="cover-number" aria-hidden="true">'+String(t.trackNumber||i+1).padStart(2,'0')+'</span><span class="cover-note" aria-hidden="true">makanna / ORIGINAL SOUND</span>'+(['december-enters-home','unfamiliar-window-progressive-mix'].includes(t.id)?'<span class="cover-orbit" aria-hidden="true"></span>':'');
-   const artwork=document.createElement('img');artwork.className='cover-art';artwork.alt='';artwork.setAttribute('aria-hidden','true');artwork.width=1200;artwork.height=686;artwork.loading='lazy';artwork.decoding='async';artwork.fetchPriority='low';artwork.src=coverImages[t.id]||'assets/aurora-coast-mobile.webp';cover.prepend(artwork);const view=document.createElement('button');view.type='button';view.className='cover-view';view.setAttribute('aria-label','Открыть обложку: '+t.title);view.addEventListener('click',()=>openCover(artwork.src,t.title));cover.append(view);
+   const artwork=document.createElement('img');artwork.className='cover-art';artwork.alt='';artwork.setAttribute('aria-hidden','true');artwork.width=1200;artwork.height=686;artwork.loading='lazy';artwork.decoding='async';artwork.fetchPriority='low';artwork.src=coverImages[t.id]||'assets/aurora-coast-mobile.webp';cover.prepend(artwork);const view=document.createElement('button');view.type='button';view.className='cover-view';view.setAttribute('aria-label','Открыть обложку: '+t.title);view.addEventListener('click',()=>openCover(t.id==='ya-poranshe-ee5ab504'?'assets/covers/ya-poranshe-remix.webp':artwork.src,t.title));cover.append(view);
    const word=document.createElement('span');word.className='cover-word';word.textContent=t.word;word.setAttribute('aria-hidden','true');cover.append(word);
    const playingLabel=document.createElement('span');
    playingLabel.className='track-playing-label';
