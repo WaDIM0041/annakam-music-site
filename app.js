@@ -34,25 +34,25 @@
   note.append(group);
  });
  const tracks=[
-  {id:'distant-knocks',title:'37 - Distant Knocks',file:'audio/distant-knocks.mp3',cover:'distant-knocks',trackNumber:37,word:'',tag:'makanna · TRACK 37 · ОПЕРА ВСЕЛЕННОЙ',description:'Звук далёких ударов в пространстве ночного коридора.',duration:308.573500},
-  {id:'dva-derevyannyh-udara',title:'36 - Параллельные миры',file:'audio/dva-derevyannyh-udara.mp3',cover:'dva-derevyannyh-udara',trackNumber:36,group:'experiments',word:'',tag:'makanna · TRACK 36 · ОПЕРА ВСЕЛЕННОЙ',description:'Два стука в дверь и ожидание встречи в тишине.',duration:223.613500},
-  {id:'ya-tvoya-zarya',title:'35 - Я твоя заря — Тихий берег света',file:'audio/ya-tvoya-zarya.mp3',cover:'ya-tvoya-zarya',trackNumber:35,group:'experiments',word:'',tag:'makanna · TRACK 35 · ОПЕРА ВСЕЛЕННОЙ',description:'Рассвет над тихим берегом и свет, отражённый в воде.',duration:253.213500},
-  {id:'svet-u-okna',title:'34 - Свет у окна',file:'audio/svet-u-okna.mp3',cover:'svet-u-okna',trackNumber:34,word:'',tag:'makanna · TRACK 34 · ОПЕРА ВСЕЛЕННОЙ',description:'Тёплый свет лампы и звёздное небо над городом. Композиция из проекта «Опера Вселенной».',duration:274.613500},
   {id:'ya-poranshe-ee5ab504',title:'33 - Я пораньше (Progressive Trip-Hop Remix)',file:'audio/ya-poranshe-ee5ab504.mp3',cover:'ya-poranshe',trackNumber:33,word:'',tag:'makanna · TRACK 33 · PROGRESSIVE TRIP-HOP REMIX',description:'Два стука перед рассветом. На пороге стоит Завтра, а за дверью ждёт пустой трамвай. Версия из «Оперы Вселенной».',duration:145.933500},
-  {id:'ya-poranshe-e64a3d3d',title:'32 - Я пораньше (Progressive Trip-Hop Mix)',file:'audio/ya-poranshe-e64a3d3d.mp3',cover:'ya-poranshe',trackNumber:32,word:'',tag:'makanna · TRACK 32 · PROGRESSIVE TRIP-HOP',description:'Кофе на тёплой кухне, разные кроссовки у порога и город, который ещё спит. Версия из «Оперы Вселенной».',duration:151.573500},
+  {id:'svet-u-okna',title:'34 - Свет у окна',file:'audio/svet-u-okna.mp3',cover:'svet-u-okna',trackNumber:34,word:'',tag:'makanna · TRACK 34 · ОПЕРА ВСЕЛЕННОЙ',description:'Тёплый свет лампы и звёздное небо над городом. Композиция из проекта «Опера Вселенной».',duration:274.613500},
   {id:'unfamiliar-window-progressive-mix',title:'31 - Незнакомое окно — Progressive Mix',file:'audio/unfamiliar-window-progressive-mix.mp3',cover:'unfamiliar-window-progressive-mix',trackNumber:31,word:'',tag:'makanna · TRACK 31 · PROGRESSIVE MIX',description:'Ночной двор, мокрая мостовая и тёплый свет в незнакомом окне. Композиция из проекта «Опера Вселенной».',duration:248.640000},
+  {id:'dva-derevyannyh-udara',title:'36 - Параллельные миры',file:'audio/dva-derevyannyh-udara.mp3',cover:'dva-derevyannyh-udara',trackNumber:36,word:'',tag:'makanna · TRACK 36 · ОПЕРА ВСЕЛЕННОЙ',description:'Два стука в дверь и ожидание встречи в тишине.',duration:223.613500},
+  {id:'ya-tvoya-zarya',title:'35 - Я твоя заря — Тихий берег света',file:'audio/ya-tvoya-zarya.mp3',cover:'ya-tvoya-zarya',trackNumber:35,group:'experiments',word:'',tag:'makanna · TRACK 35 · ОПЕРА ВСЕЛЕННОЙ',description:'Рассвет над тихим берегом и свет, отражённый в воде.',duration:253.213500},
+  {id:'ya-poranshe-e64a3d3d',title:'32 - Я пораньше (Progressive Trip-Hop Mix)',file:'audio/ya-poranshe-e64a3d3d.mp3',cover:'ya-poranshe',trackNumber:32,word:'',tag:'makanna · TRACK 32 · PROGRESSIVE TRIP-HOP',description:'Кофе на тёплой кухне, разные кроссовки у порога и город, который ещё спит. Версия из «Оперы Вселенной».',duration:151.573500},
   {id:'december-enters-home',title:'30 - Декабрь входит в дом — Дар зимы (Winter Trance 108 BPM)',file:'audio/december-enters-home.mp3',cover:'december-enters-home',trackNumber:30,word:'',tag:'makanna · TRACK 30 · WINTER TRANCE · 108 BPM',description:'Зимний транс с атмосферой праздничного города и тёплого света в окнах.',duration:227.973500,sourceUrl:'https://suno.com/s/XtdKSfHopuKkmszt'},
   {id:'december-warm-lights',title:'29 - Декабрь (женский вокал)',file:'audio/december-warm-lights.mp3',cover:'december-warm-lights',trackNumber:29,word:'',tag:'makanna · TRACK 29 · WINTER TRANCE · 108 BPM',description:'Зимняя композиция о декабре, тёплом свете окон и вечернем Петербурге.',duration:247.013500},
   {id:'december-awaits',title:'28 - Декабрь (мужской вокал)',file:'audio/december-awaits.mp3',cover:'december-awaits',trackNumber:28,group:'experiments',word:'',tag:'makanna · TRACK 28 · WINTER TRANCE · 108 BPM',description:'Зимний транс с настроением ожидания декабря, светом окон и атмосферой вечернего города.',duration:244.213500},
-  {id:'30-november-sister',title:'27 - С днём рождения, сестрёнка (30 ноября)',file:'audio/30-november-sister.mp3',cover:'30-november-sister',trackNumber:27,word:'',tag:'makanna · TRACK 27 · TRANCE · 110 BPM',description:'Поздравление сестрёнке на русском языке. Вечерний Петербург, снег над Невой и тёплые слова в ритме транса.',duration:338.413500},
   {id:'happy-birthday-sister',title:'26 - Happy Birthday, Sister!',file:'audio/happy-birthday-sister.mp3',cover:'happy-birthday-sister',trackNumber:26,word:'',tag:'makanna · TRACK 26',description:'Поздравление сестре на английском языке. За окном снежный Петербург, а дома горят свечи на праздничном торте.',duration:297.773500},
   {id:'long-winter-remix',title:'25 - Эта долгая зима (Зимний вечер) — Vocal Trance Remix · 108 BPM',file:'audio/long-winter-remix-108.mp3',cover:'long-winter-remix',trackNumber:25,word:'',tag:'makanna · TRACK 25 · VOCAL TRANCE · 108 BPM',description:'Ритмичный ремикс «Зимнего вечера» из альбома «Опера Вселенной»: атмосферные синтезаторы, глубокий бас и мужской вокал.',duration:294.49},
   {id:'01-winter-evening-light',title:'24 - COVER По мотивам — «Зимний вечер» Vocal Trance 13 — ОПЕРА ВСЕЛЕННОЙ ЛАЙТ',file:'audio/01-winter-evening-light.mp3',cover:'01-winter-evening-light',trackNumber:24,group:'experiments',word:'',tag:'makanna · TRACK 24 · VOCAL TRANCE',description:'Лёгкая версия песни «Зимний вечер» — зимняя атмосфера и мелодия в новом звучании.',duration:389.61},
+  {id:'distant-knocks',title:'37 - Distant Knocks',file:'audio/distant-knocks.mp3',cover:'distant-knocks',trackNumber:37,word:'',tag:'makanna · TRACK 37 · ОПЕРА ВСЕЛЕННОЙ',description:'Звук далёких ударов в пространстве ночного коридора.',duration:308.573500},
   {id:'23-side-window',title:'23 - side Window 1 Thank You, Universe',file:'audio/23-side-window-thank-you-universe.mp3',cover:'23-side-window',trackNumber:23,word:'',tag:'makanna · TRACK 23',description:'Композиция из проекта «Опера Вселенной» — музыкальное размышление о благодарности.',duration:339.85},
   {id:'21-the-mark-remains',title:'21 - The Mark Remains My ideas',file:'audio/21-the-mark-remains.mp3',cover:'21-the-mark-remains',trackNumber:21,word:'',tag:'makanna · TRACK 21',description:'Музыкальная история о следе, который остаётся с нами.',duration:217.61},
   {id:'20-quiet-gratitude',title:'20 - Тихая благодарность медляк',file:'audio/20-quiet-gratitude.mp3',cover:'20-quiet-gratitude',trackNumber:20,word:'',tag:'makanna · TRACK 20',description:'Тихая мелодия благодарности для спокойного вечера и неспешного танца.',duration:219.17},
   {"id":"winter-evening-vocal-trance","title":"Зимний вечер (Vocal Trance)","file":"audio/winter-evening-vocal-trance.mp3","cover":"winter-evening-vocal-trance","word":"Зимний вечер.","tag":"VOCAL TRANCE · ELECTRONIC","description":"Вокальный транс с зимним настроением и мелодичным электронным звучанием.","duration":387.21},
   {"id":"servants-of-earth","title":"Слуги Земли","file":"audio/servants-of-earth.mp3","cover":"servants-of-earth","word":"Слуги Земли","tag":"makanna · ORIGINAL SOUND","description":"Композиция из проекта «Опера Вселенной», посвящённая Земле и природе.","duration":356.37},
+  {id:'30-november-sister',title:'27 - С днём рождения, сестрёнка (30 ноября)',file:'audio/30-november-sister.mp3',cover:'30-november-sister',trackNumber:27,word:'',tag:'makanna · TRACK 27 · TRANCE · 110 BPM',description:'Поздравление сестрёнке на русском языке. Вечерний Петербург, снег над Невой и тёплые слова в ритме транса.',duration:338.413500},
   {"id":"this-quiet-hour-deep-slap-house-mix","title":"This Quiet Hour (Deep Slap House Mix)","file":"audio/this-quiet-hour-deep-slap-house-mix.mp3","cover":"this-quiet-hour-deep-slap-house-mix","word":"Quiet hour.","tag":"DEEP SLAP HOUSE · VOCAL","description":"Новая глубокая slap house-версия тихого часа: упругий бас, ночной ритм и вокальная атмосфера.","duration":266.48},
   {"id": "measured-groove", "title": "Measured Groove", "file": "audio/measured-groove.mp3", "cover": "measured-groove", "word": "Groove.", "tag": "MINIMAL GROOVE · ELECTRONIC", "description":"Ровный электронный грув для движения в собственном темпе.", "duration": 227.24},
   {"id":"silent-house-trance","title":"Тихий Дом — Trance of the Instruments (Trance RU)","file":"audio/silent-house-trance.mp3","cover":"silent-house-trance","word":"Сирени.","tag":"PROGRESSIVE TRANCE · DARK R&B · DUET","description":"Тёмный утренний дуэт: тишина дома, сирень и свет после ночи.","duration":343.76},
@@ -66,26 +66,18 @@
  ];
  function trackGroup(t){return t&&t.group==='experiments'?'experiments':'main';}
 function groupIndexes(index){const g=trackGroup(tracks[index]);const out=[];tracks.forEach((t,i)=>{if(trackGroup(t)===g)out.push(i)});return out;}
-function stepInGroup(index,dir,wrap){const idx=shuffleOrder||groupIndexes(index);const pos=idx.indexOf(index);if(pos<0)return index;if(!wrap&&pos===idx.length-1)return -1;return idx[(pos+dir+idx.length)%idx.length];}
+function stepInGroup(index,dir,wrap){const idx=groupIndexes(index);const pos=idx.indexOf(index);if(pos<0)return index;if(!wrap&&pos===idx.length-1)return -1;return idx[(pos+dir+idx.length)%idx.length];}
 let queueGroup='';
-let shuffleOrder=null;
-function shuffledIndexes(){
-  const order=tracks.map((_,index)=>index);
-  for(let i=order.length-1;i>0;i--){
-    const j=Math.floor(Math.random()*(i+1));
-    [order[i],order[j]]=[order[j],order[i]];
-  }
-  return order;
-}
+
 function renderQueue(){
-  const g=shuffleOrder||trackGroup(tracks[current]);
+  const g=trackGroup(tracks[current]);
   if(g===queueGroup)return;
   queueGroup=g;
   const host=$('queue-tracks');
   if(!host)return;
   host.replaceChildren();
   let n=0;
-  (shuffleOrder||groupIndexes(current)).forEach(index=>{
+  groupIndexes(current).forEach(index=>{
     const t=tracks[index];
     n++;
     const q=document.createElement('button');
@@ -135,7 +127,7 @@ const coverImages={
    }));
   }
  }
- function chapterFor(index) { return shuffleOrder?undefined:chaptersById.get(tracks[index].id); }
+ function chapterFor(index) { return chaptersById.get(tracks[index].id); }
  function fileFor(index) { return chapterFor(index)?.queue.file || tracks[index].file; }
  function elapsedInTrack() { return Math.max(0, audio.currentTime - (chapterFor(current)?.start || 0)); }
  function trackDuration() {
@@ -259,7 +251,7 @@ const coverImages={
   $('player-cover').className='mini-cover '+t.cover;
   $('player-cover').style.backgroundImage=coverImages[t.id]?'url("'+coverImages[t.id]+'")':'';
   $('object-state').textContent=playing?'ВЫ НА СВОЕЙ ВОЛНЕ':pending?'ТРЕК ЗАГРУЖАЕТСЯ':'ВАША ВОЛНА ЖДЁТ';
-  document.querySelector('.sound-button').setAttribute('aria-label',playing||pending?'Пауза: '+t.title:'Слушать песни в случайном порядке');
+  document.querySelector('.sound-button').setAttribute('aria-label',playing||pending?'Пауза: '+t.title:'Слушать песни');
   document.querySelector('.core-play-icon').innerHTML=icon(playing||pending?'pause':'play');
   document.querySelector('.core-play-label').textContent=playing||pending?'Пауза':'Слушать';
   for(const track of tracks){const c=cards.get(track.id),active=track===t;c.card.classList.toggle('active',active);c.play.innerHTML=icon(active&&(playing||pending)?'pause':'play');c.play.setAttribute('aria-label',(active&&(playing||pending)?'Пауза: ':'Слушать: ')+track.title);c.eq.hidden=!active;}
@@ -357,16 +349,13 @@ const coverImages={
  $('repeat').addEventListener('click',()=>setRepeatMode(repeatMode==='all'?'off':'all'));$('error-next').addEventListener('click',()=>playTrack(stepInGroup(current,1,true)));
  document.querySelector('.sound-button').addEventListener('click',()=>{
   if(playIntent||!audio.paused){pausePlayback();return;}
-  if(shuffleOrder&&playbackState!=='ended'){playTrack(current);return;}
-  shuffleOrder=shuffledIndexes();
-  playTrack(shuffleOrder[0]);
+  playTrack(current);
  });
  document.addEventListener('click',event=>{
   const button=event.target.closest('[data-play]');
   if(!button)return;
   const index=tracks.findIndex(t=>t.id===button.dataset.play);
   if(index===current&&!audio.paused){togglePlay();return;}
-  if(!button.classList.contains('queue-track'))shuffleOrder=null;
   playTrack(index);
  });
  toggle.addEventListener('click',togglePlay);
