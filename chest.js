@@ -62,8 +62,19 @@
   });
  });
  chest.setAttribute('aria-label', folder.classList.contains('is-open')?'Закрыть ларец звука':'Открыть ларец звука');
+
  const loader=document.querySelector('.chest-loader');
- Promise.race([Promise.allSettled(chips.map(c=>c.firstElementChild.decode())),new Promise(resolve=>setTimeout(resolve,2500))]).then(()=>{
-  loader.classList.add('ready');setTimeout(()=>loader.remove(),320);
+ const assetsReady=Promise.race([
+  Promise.allSettled(chips.map(chip=>chip.firstElementChild.decode())),
+  new Promise(resolve=>setTimeout(resolve,2500))
+ ]);
+ const minimumDisplay=new Promise(resolve=>setTimeout(resolve,reduced.matches?0:1500));
+ Promise.all([assetsReady,minimumDisplay]).then(()=>{
+  if(reduced.matches){loader.remove();return}
+  loader.classList.add('flashing');
+  setTimeout(()=>{
+   loader.classList.add('ready');
+   setTimeout(()=>loader.remove(),550);
+  },580);
  });
 })();

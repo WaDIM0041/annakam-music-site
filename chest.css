@@ -15,10 +15,31 @@
 .chest-return {position:absolute;inset:40% 0 auto;color:#edfae8;font:500 14px Manrope,sans-serif;opacity:0}
 #catalog.is-open .chest-return {opacity:1}
 .chest-ghost {position:fixed;pointer-events:none;z-index:80;border-radius:5px;object-fit:cover;transform-origin:top left}
-.chest-loader {position:fixed;inset:0;z-index:9999;display:grid;place-content:center;justify-items:center;gap:15px;background:#08191e;color:#e1e9d8;font:500 16px Manrope,sans-serif;transition:opacity .3s}
-.chest-loader::before {content:'';width:50px;height:24px;border:1px solid #acc6b4;border-radius:5px;background:linear-gradient(105deg,transparent,#afdec880,transparent) -55px 0/55px 100% no-repeat;animation:chest-load 1.2s linear infinite}
-@keyframes chest-load {to{background-position:55px 0}}
+
+.chest-loader {
+ position:fixed;inset:0;z-index:9999;display:grid;align-content:center;justify-items:center;gap:30px;
+ background:radial-gradient(ellipse at 50% 47%,#123b40 0,#081c23 35%,#020d12 75%);
+ color:#cce7d7;transition:opacity .55s ease;
+}
+.chest-loader::before {content:none}
+.loading-star {
+ position:relative;width:clamp(90px,16vw,150px);aspect-ratio:1;
+ filter:drop-shadow(0 0 8px #85f8e64d);
+}
+.loading-star::before,.loading-star-fill {
+ content:'';position:absolute;inset:0;
+ clip-path:polygon(50% 0%,56% 41%,100% 50%,56% 59%,50% 100%,44% 59%,0% 50%,44% 41%);
+}
+.loading-star::before {background:#8dd8c359;transform:scale(1.05)}
+.loading-star-fill {background:linear-gradient(0deg,#a4ffe8,#effff2 70%,#fff);transform-origin:center bottom;animation:star-fill 1.5s cubic-bezier(.25,.5,.2,1) both}
+.loading-caption {font:600 10px/1.3 Manrope,sans-serif;letter-spacing:.25em;text-transform:uppercase;opacity:.76}
+.loading-caption span {color:#c9edab}
+@keyframes star-fill {from{clip-path:polygon(50% 100%,56% 100%,100% 100%,56% 100%,50% 100%,44% 100%,0% 100%,44% 100%);opacity:.3}to{clip-path:polygon(50% 0%,56% 41%,100% 50%,56% 59%,50% 100%,44% 59%,0% 50%,44% 41%);opacity:1}}
+.chest-loader.flashing .loading-star {animation:star-flash .58s ease-out both}
+@keyframes star-flash {0%{filter:drop-shadow(0 0 8px #bffff8);transform:scale(1)}38%{filter:drop-shadow(0 0 28px #bfffff) drop-shadow(0 0 55px #92ffe5);transform:scale(1.18)}100%{filter:drop-shadow(0 0 22px #bfffff);transform:scale(1.06)}}
 .chest-loader.ready {opacity:0;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.chest *, .chest-loader,.loading-star,.loading-star-fill{animation:none!important;transition:none!important}}
+.motion-off .chest * {animation:none;transition:none}
 @media(max-width:650px){#catalog .chest{min-height:116px}.chest-action{padding:4px}.chest-title{font-size:16px}.chest-lid{gap:5px}}
 @media(prefers-reduced-motion:reduce){.chest *, .chest-loader,.chest-loader::before{animation:none!important;transition:none!important}}
 .motion-off .chest * {animation:none;transition:none}
@@ -28,18 +49,22 @@
 .media-folders.chest-layout {
   display: grid;
   --folder-gutter: clamp(14px, 5vw, 94px);
-  grid-template-columns: var(--folder-gutter) minmax(0, 1fr) minmax(0, 1fr) var(--folder-gutter);
+  width: 100%;
+  max-width: 1560px;
+  margin-inline: auto;
+  padding-inline: 6%;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 }
 .chest-layout #catalog > :is(h2, .folder-panel) {
   grid-column: 1 / -1;
 }
 .chest-layout #catalog > h2 { order: -1; }
 .chest-layout #catalog > .folder-panel { order: 0; }
-.chest-layout #videos > h2 { grid-column: 2; }
-.chest-layout #experiments > h2 { grid-column: 3; }
+.chest-layout #videos > h2 { grid-column: 1; }
+.chest-layout #experiments > h2 { grid-column: 2; }
 .chest-layout :is(#videos, #experiments) > h2 { margin-top: clamp(18px, 3vw, 38px); }
-.chest-layout :is(#videos, #experiments) > .folder-panel { grid-column: 2 / 4; }
-.chest-layout #catalog .catalog { padding-inline: var(--folder-gutter); }
+.chest-layout :is(#videos, #experiments) > .folder-panel { grid-column: 1 / -1; }
+.chest-layout #catalog .catalog { padding-inline: clamp(12px, 2vw, 30px); }
 #catalog .chest { min-height: clamp(150px, 21vw, 285px); }
 #catalog .chest-chip { width: min(23%, 220px); }
 
@@ -104,3 +129,5 @@
   opacity:.68;
 }
 #catalog.chest-closing .chest-chip img {animation-play-state:paused}
+
+@media (min-width:1560px) {.media-folders.chest-layout {padding-inline:94px}}
