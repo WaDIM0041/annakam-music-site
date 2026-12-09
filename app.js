@@ -35,6 +35,7 @@
  });
  const tracks=[
   {id:'ya-poranshe-ee5ab504',title:'33 - Я пораньше (Progressive Trip-Hop Remix)',file:'audio/ya-poranshe-ee5ab504.mp3',cover:'ya-poranshe',trackNumber:33,word:'',tag:'makanna · TRACK 33 · PROGRESSIVE TRIP-HOP REMIX',description:'Два стука перед рассветом. На пороге стоит Завтра, а за дверью ждёт пустой трамвай. Версия из «Оперы Вселенной».',duration:145.933500},
+  {id:'skolko-mirov',title:'38 - Сколько миров-Столько вселенных',file:'audio/skolko-mirov.mp3',cover:'skolko-mirov',trackNumber:38,word:'',tag:'makanna · TRACK 38 · ОПЕРА ВСЕЛЕННОЙ',description:'Кто-то торопится к любимым, кто-то звонит родителям, кто-то молча смотрит в окно трамвая.',duration:368.56},
   {id:'svet-u-okna',title:'34 - Свет у окна',file:'audio/svet-u-okna.mp3',cover:'svet-u-okna',trackNumber:34,word:'',tag:'makanna · TRACK 34 · ОПЕРА ВСЕЛЕННОЙ',description:'Тёплый свет лампы и звёздное небо над городом. Композиция из проекта «Опера Вселенной».',duration:274.613500},
   {id:'unfamiliar-window-progressive-mix',title:'31 - Незнакомое окно — Progressive Mix',file:'audio/unfamiliar-window-progressive-mix.mp3',cover:'unfamiliar-window-progressive-mix',trackNumber:31,word:'',tag:'makanna · TRACK 31 · PROGRESSIVE MIX',description:'Ночной двор, мокрая мостовая и тёплый свет в незнакомом окне. Композиция из проекта «Опера Вселенной».',duration:248.640000},
   {id:'dva-derevyannyh-udara',title:'36 - Параллельные миры',file:'audio/dva-derevyannyh-udara.mp3',cover:'dva-derevyannyh-udara',trackNumber:36,word:'',tag:'makanna · TRACK 36 · ОПЕРА ВСЕЛЕННОЙ',description:'Два стука в дверь и ожидание встречи в тишине.',duration:223.613500},
@@ -89,6 +90,7 @@ function renderQueue(){
   });
 }
 const coverImages={
+  'skolko-mirov':'assets/covers/skolko-mirov-wide.webp',
   'distant-knocks':'assets/covers/distant-knocks.webp',
   'dva-derevyannyh-udara':'assets/covers/dva-derevyannyh-udara.webp',
   'ya-tvoya-zarya':'assets/covers/ya-tvoya-zarya.webp',
@@ -224,7 +226,7 @@ const coverImages={
    const card=document.createElement('article');card.className='track reveal';card.dataset.id=t.id;
    const cover=document.createElement('div');cover.className='cover '+t.cover;
    cover.innerHTML='<span class="cover-number" aria-hidden="true">'+String(t.trackNumber||i+1).padStart(2,'0')+'</span><span class="cover-note" aria-hidden="true">makanna / ORIGINAL SOUND</span>'+(['december-enters-home','unfamiliar-window-progressive-mix'].includes(t.id)?'<span class="cover-orbit" aria-hidden="true"></span>':'');
-   const artwork=document.createElement('img');artwork.className='cover-art';artwork.alt='';artwork.setAttribute('aria-hidden','true');artwork.width=1200;artwork.height=686;artwork.loading='lazy';artwork.decoding='async';artwork.fetchPriority='low';artwork.src=coverImages[t.id]||'assets/aurora-coast-mobile.webp';cover.prepend(artwork);const view=document.createElement('button');view.type='button';view.className='cover-view';view.setAttribute('aria-label','Открыть обложку: '+t.title);view.addEventListener('click',()=>openCover(t.id==='svet-u-okna'?'assets/covers/svet-u-okna.webp':t.id==='ya-poranshe-ee5ab504'?'assets/covers/ya-poranshe-remix.webp':artwork.src,t.title));cover.append(view);
+   const artwork=document.createElement('img');artwork.className='cover-art';artwork.alt='';artwork.setAttribute('aria-hidden','true');artwork.width=1200;artwork.height=686;artwork.loading='lazy';artwork.decoding='async';artwork.fetchPriority='low';artwork.src=coverImages[t.id]||'assets/aurora-coast-mobile.webp';cover.prepend(artwork);const view=document.createElement('button');view.type='button';view.className='cover-view';view.setAttribute('aria-label','Открыть обложку: '+t.title);view.addEventListener('click',()=>openCover(t.id==='skolko-mirov'?'assets/covers/skolko-mirov.webp':t.id==='svet-u-okna'?'assets/covers/svet-u-okna.webp':t.id==='ya-poranshe-ee5ab504'?'assets/covers/ya-poranshe-remix.webp':artwork.src,t.title));cover.append(view);
    const word=document.createElement('span');word.className='cover-word';word.textContent=t.word;word.setAttribute('aria-hidden','true');cover.append(word);
    const playingLabel=document.createElement('span');
    playingLabel.className='track-playing-label';

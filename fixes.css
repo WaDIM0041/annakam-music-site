@@ -338,3 +338,5 @@ body:not(.is-playing) .sound-core{--star-energy:0}
   79% {transform:translateY(0) rotateY(0);color:inherit;text-shadow:0 0 12px #79e9dc88;-webkit-text-fill-color:currentColor;-webkit-text-stroke:1px transparent}
 }
 @media(prefers-reduced-motion:reduce){.note-letter {animation:none!important}}
+
+.cover.skolko-mirov .cover-art {object-fit:contain;background-color:transparent!important}
