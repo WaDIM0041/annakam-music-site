@@ -112,7 +112,7 @@ const coverImages={
  };
  const sessionArtwork={ '23-side-window':'assets/covers/brand-23-side-window.svg', '21-the-mark-remains':'assets/covers/brand-21-the-mark-remains.svg', '20-quiet-gratitude':'assets/covers/brand-20-quiet-gratitude.svg', 'long-winter-remix':'assets/covers/media-session/long-winter-remix.webp', '01-winter-evening-light':'assets/covers/media-session/24-winter-evening-light.webp', 'winter-evening-vocal-trance':'assets/covers/brand-winter-evening-vocal-trance.svg','servants-of-earth':'assets/covers/brand-servants-of-earth.svg','this-quiet-hour-deep-slap-house-mix':'assets/covers/media-session/this-quiet-hour-deep-slap-house-mix.webp','measured-groove':'assets/covers/brand-measured-groove.svg','silent-house-trance':'assets/covers/media-session/silent-house-trance.webp','wake-thanks-violin':'assets/covers/brand-wake-thanks-violin.svg','wake-thanks-ru-1':'assets/covers/media-session/wake-thanks-ru-1.webp','own-wave-trance-v9':'assets/covers/media-session/own-wave-trance-v9.webp','quiet-hour':'assets/covers/media-session/quiet-hour.webp',pulse:'assets/covers/media-session/explorations.webp',chrono:'assets/covers/media-session/explorations.webp' };
  const $=id=>document.getElementById(id),audio=$('audio'),list=$('tracks'),toggle=$('toggle'),seek=$('seek'),queue=$('queue-panel');
- let current=0,requestId=0,buffering=false,failed=false,sunoActive=false;
+ let current=0,requestId=0,buffering=false,failed=false;
  let playbackState='idle',playIntent=false,recoveryAttempts=0,recoveryTimer=0,pendingSeek=null,repeatMode='all';
  const format=n=>Number.isFinite(n)?Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0'):'—:—';
  const icon=name=>'<svg aria-hidden="true"><use href="#i-'+name+'"/></svg>';
@@ -210,16 +210,6 @@ const coverImages={
   clearTimeout(announceShare.timer);
   announceShare.timer=setTimeout(()=>{if(note)note.textContent='';if(toast)toast.classList.remove('is-visible');},3000);
  } $('share-site').addEventListener('click',()=>share('makanna Music Studio',shareUrl()));
- const radioMount=$('vk-radio-mount'),radioButton=$('vk-radio-toggle');
- function closeVkRadio(){radioMount.replaceChildren();radioMount.hidden=true;radioButton.setAttribute('aria-expanded','false');radioButton.textContent='Открыть радио VK';$('vk-radio-status').textContent='';}
- radioButton.addEventListener('click',()=>{
-  if(!radioMount.hidden){closeVkRadio();return;}
-  pauseLocalForSuno();
-  radioMount.hidden=false;radioButton.setAttribute('aria-expanded','true');radioButton.textContent='Закрыть радио VK';
-  const frame=document.createElement('iframe');frame.title='Радио makanna ВКонтакте';frame.loading='lazy';frame.allow='autoplay; encrypted-media';
-  frame.srcdoc='<!doctype html><html lang="ru"><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0;background:transparent}</style></head><body><div id="vk_playlist_6028933_4"></div><script src="https://vk.ru/js/api/openapi.js"><\/script><script>try{VK.Widgets.Playlist("vk_playlist_6028933_4",6028933,4,"",{})}catch(e){document.body.textContent="Не удалось открыть радио VK"}<\/script></body></html>';
-  radioMount.append(frame);
- });
  function render(){
   list.replaceChildren();$('experiments-tracks').replaceChildren();$('queue-tracks').replaceChildren();
   tracks.forEach((t,i)=>{
@@ -261,10 +251,9 @@ const coverImages={
   if('mediaSession'in navigator){
    if(playing)navigator.mediaSession.playbackState='playing';
    else if(!playIntent)navigator.mediaSession.playbackState=
-    playbackState==='idle'||playbackState==='ended'||sunoActive?'none':'paused';
+    playbackState==='idle'||playbackState==='ended'?'none':'paused';
   }
  }
- function pauseLocalForSuno(){sunoActive=true;playIntent=false;requestId++;clearRecovery();playbackState='paused';audio.pause();setBuffer(false);message('Локальный MP3 приостановлен перед открытием внешнего плеера.');update();}
 
  function updateTime(){
   syncChapter();
@@ -285,8 +274,8 @@ const coverImages={
  async function playTrack(index,{automatic=false}={}){
   if(index<0||index>=tracks.length)return;
   pendingBackgroundTrack=null;
-  closeVkRadio();clearRecovery();
-  const id=++requestId;failed=false;sunoActive=false;playIntent=true;recoveryAttempts=0;pendingSeek=null;playbackState='loading';message('');setBuffer(true);
+  clearRecovery();
+  const id=++requestId;failed=false;playIntent=true;recoveryAttempts=0;pendingSeek=null;playbackState='loading';message('');setBuffer(true);
   const src=new URL(fileFor(index),document.baseURI).href;
   const changedSource=audio.src!==src;
   const changedTrack=current!==index;
@@ -376,7 +365,7 @@ const coverImages={
  audio.addEventListener('pause',()=>{
   const atTrackEnd=audio.ended||(Number.isFinite(audio.duration)&&audio.duration-audio.currentTime<=.15);
   if(!audio.paused||(playIntent&&atTrackEnd))return;
-  setBuffer(false);if(!failed&&!sunoActive&&playbackState!=='blocked'&&playbackState!=='loading'&&playbackState!=='recovering'){if(playIntent&&!audio.ended){playIntent=false;clearRecovery();message('Воспроизведение приостановлено системой. Нажмите «Воспроизвести», чтобы продолжить.');}else if(!playIntent)message('');playbackState='paused';}else if(!failed&&!sunoActive&&playbackState!=='blocked')message('');window.AnnaAtmosphere?.setAudioPlaying(false);update();});
+  setBuffer(false);if(!failed&&playbackState!=='blocked'&&playbackState!=='loading'&&playbackState!=='recovering'){if(playIntent&&!audio.ended){playIntent=false;clearRecovery();message('Воспроизведение приостановлено системой. Нажмите «Воспроизвести», чтобы продолжить.');}else if(!playIntent)message('');playbackState='paused';}else if(!failed&&playbackState!=='blocked')message('');window.AnnaAtmosphere?.setAudioPlaying(false);update();});
  audio.addEventListener('playing',()=>{if(!playIntent||audio.paused)return;clearRecovery();playbackState='playing';window.AnnaAtmosphere?.setAudioPlaying(true);failed=false;setBuffer(false);message('');update();});
  window.addEventListener('anna-audio-context-state',event=>{if(event.detail?.state!=='running'&&playIntent&&playbackState==='playing'){requestId++;playIntent=false;clearRecovery();audio.pause();playbackState='blocked';setBuffer(false);message('Аудиосистема прервала звук. Нажмите «Воспроизвести», чтобы продолжить.');update();}});
  audio.addEventListener('play',update);
@@ -458,7 +447,9 @@ const coverImages={
   const toggle = folder.querySelector('.folder-toggle');
   toggle.setAttribute('aria-expanded', String(open));
   folder.querySelector('.folder-panel').inert = !open;
+  if(folder.id==='catalog' && !open && folder.classList.contains('is-open'))folder.classList.add('chest-closing');
   folder.classList.toggle('is-open', open);
+  if(folder.id==='catalog')folder.dispatchEvent(new CustomEvent('chest-toggle',{detail:open}));
  }
  document.querySelectorAll('.media-folder').forEach(folder => {
   const toggle = folder.querySelector('.folder-toggle');

@@ -1,0 +1,106 @@
+
+#catalog .chest {display:block;position:relative;isolation:isolate;perspective:800px;min-height:148px;padding:0;border-radius:18px;border:1px solid #8b9b93;background:linear-gradient(145deg,#405456,#102429 12%,#061013 76%,#475855);box-shadow:inset 0 -8px 0 #192c2e,inset 0 -10px 1px #7c8b78,0 6px 14px #010b1190;animation:none}
+.chest-well,.chest-lid {position:absolute;inset:6px 6px 15px;border-radius:12px}
+.chest-well {overflow:hidden;background:radial-gradient(ellipse at 52% 76%,#346361,#0b2229 73%);box-shadow:inset 0 5px 16px #010607}
+.chest-chip {position:absolute;width:23%;height:62%;left:var(--x);top:var(--y);transform:translate(var(--pull-x,0px),var(--pull-y,0px)) rotate(var(--r));transition:transform .34s ease-out,opacity .45s;pointer-events:none}
+.chest-chip img {width:100%;height:100%;object-fit:cover;border:1px solid #cad4bd90;border-radius:4px;box-shadow:0 3px 6px #0009;animation:chest-stir 4s ease-in-out infinite alternate;animation-delay:var(--delay);animation-play-state:paused}
+.chest-awake .chest-chip img {animation-play-state:running}
+@keyframes chest-stir {from{transform:translateY(2px) rotate(-3deg)}to{transform:translateY(-5px) rotate(3deg)}}
+.chest-lid {display:grid;align-content:center;justify-items:center;gap:4px;border:1px solid #d8fff09c;background:linear-gradient(117deg,#a4ebde30 0 13%,#e5ffef3a 13.3%,#a4ebde10 32%,transparent 33% 68%,#defff325 69%,#84d3c117),linear-gradient(#04212822,#06191dde);box-shadow:inset 0 0 0 2px #e1f7db16;transform-origin:center top;transition:transform .85s cubic-bezier(.24,.68,.2,1),opacity .8s;pointer-events:none}
+.chest-title {font:italic clamp(17px,2.3vw,32px)/1.03 Georgia,serif;color:#fffae6;text-shadow:0 2px 5px #001419}
+.chest-action {font:600 clamp(10px,1vw,13px)/1.2 Manrope,sans-serif;background:#0a2022e8;border:1px solid #c4ddba84;border-radius:18px;padding:5px 10px;color:#eef7dd}
+.chest-latch {position:absolute;bottom:5px;left:42%;width:16%;height:5px;border-radius:3px;background:linear-gradient(90deg,#687f75,#dbddc6,#667e72)}
+#catalog.is-open .chest-lid {transform:rotateX(77deg);opacity:.68}
+#catalog.is-open .chest-chip {opacity:0}
+.chest-return {position:absolute;inset:40% 0 auto;color:#edfae8;font:500 14px Manrope,sans-serif;opacity:0}
+#catalog.is-open .chest-return {opacity:1}
+.chest-ghost {position:fixed;pointer-events:none;z-index:80;border-radius:5px;object-fit:cover;transform-origin:top left}
+.chest-loader {position:fixed;inset:0;z-index:9999;display:grid;place-content:center;justify-items:center;gap:15px;background:#08191e;color:#e1e9d8;font:500 16px Manrope,sans-serif;transition:opacity .3s}
+.chest-loader::before {content:'';width:50px;height:24px;border:1px solid #acc6b4;border-radius:5px;background:linear-gradient(105deg,transparent,#afdec880,transparent) -55px 0/55px 100% no-repeat;animation:chest-load 1.2s linear infinite}
+@keyframes chest-load {to{background-position:55px 0}}
+.chest-loader.ready {opacity:0;pointer-events:none}
+@media(max-width:650px){#catalog .chest{min-height:116px}.chest-action{padding:4px}.chest-title{font-size:16px}.chest-lid{gap:5px}}
+@media(prefers-reduced-motion:reduce){.chest *, .chest-loader,.chest-loader::before{animation:none!important;transition:none!important}}
+.motion-off .chest * {animation:none;transition:none}
+
+
+/* The chest spans the page; the remaining folders form their own row. */
+.media-folders.chest-layout {
+  display: grid;
+  --folder-gutter: clamp(14px, 5vw, 94px);
+  grid-template-columns: var(--folder-gutter) minmax(0, 1fr) minmax(0, 1fr) var(--folder-gutter);
+}
+.chest-layout #catalog > :is(h2, .folder-panel) {
+  grid-column: 1 / -1;
+}
+.chest-layout #catalog > h2 { order: -1; }
+.chest-layout #catalog > .folder-panel { order: 0; }
+.chest-layout #videos > h2 { grid-column: 2; }
+.chest-layout #experiments > h2 { grid-column: 3; }
+.chest-layout :is(#videos, #experiments) > h2 { margin-top: clamp(18px, 3vw, 38px); }
+.chest-layout :is(#videos, #experiments) > .folder-panel { grid-column: 2 / 4; }
+.chest-layout #catalog .catalog { padding-inline: var(--folder-gutter); }
+#catalog .chest { min-height: clamp(150px, 21vw, 285px); }
+#catalog .chest-chip { width: min(23%, 220px); }
+
+#catalog .chest-chip {width: min(9%, 88px); height: 38%;}
+@media(max-width:650px){#catalog .chest-chip {width: 11%; height: 35%;}}
+
+/* The open chest offers a visible, keyboard-accessible close control. */
+.chest-return {
+  inset: 50% auto auto 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 11px 22px;
+  border: 1px solid #c7e8c8a8;
+  border-radius: 999px;
+  background: linear-gradient(125deg,#173d40f5,#0c222af5);
+  color: #f4f9e7;
+  font: 600 14px/1.2 Manrope, sans-serif;
+  box-shadow: 0 5px 20px #0008, inset 0 1px #e3fff42e;
+  transform: translate(-50%, -38%) scale(.94);
+  transition: opacity .45s ease, transform .55s cubic-bezier(.2,.75,.25,1), border-color .25s, box-shadow .25s;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.chest-return::after {
+  content: '⌃';
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: 1px solid #d6efd4a8;
+  border-radius: 50%;
+  font-size: 16px;
+  transition: transform .3s ease;
+}
+#catalog.is-open .chest-return {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+  animation: chest-close-glow 3s ease-in-out infinite alternate;
+}
+#catalog.is-open .chest:is(:hover,:focus-visible) .chest-return {
+  border-color: #f1ffe9;
+  box-shadow: 0 5px 24px #7ee9ca55, inset 0 1px #e3fff44a;
+}
+#catalog.is-open .chest:is(:hover,:focus-visible) .chest-return::after {
+  transform: translateY(-3px);
+}
+@keyframes chest-close-glow {
+  from {box-shadow: 0 5px 18px #0008, 0 0 10px #65c9b322, inset 0 1px #e3fff42e}
+  to {box-shadow: 0 5px 22px #0008, 0 0 22px #65c9b366, inset 0 1px #e3fff450}
+}
+@media (prefers-reduced-motion: reduce) {
+  #catalog.is-open .chest-return {animation:none}
+}
+
+/* Return the covers first, then lower the lid, then reveal the covers inside. */
+#catalog.chest-closing .chest-chip {opacity:0}
+#catalog.chest-closing:not(.chest-lowering) .chest-lid {
+  transform:rotateX(77deg);
+  opacity:.68;
+}
+#catalog.chest-closing .chest-chip img {animation-play-state:paused}
