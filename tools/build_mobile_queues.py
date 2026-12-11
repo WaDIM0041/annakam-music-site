@@ -27,7 +27,8 @@ with tempfile.TemporaryDirectory(dir=OUTPUT) as tmp:
         filename = f"{group}.m4a"
         with (work / "queue.pcm").open("wb") as pcm:
             for track in tracks:
-                if track.get("group", "main") != group:
+                # A standalone MP3 does not alter the continuous mobile queue.
+                if track.get("standalone") or track.get("group", "main") != group:
                     continue
                 chapters.append({"id": track["id"], "start": frames / RATE})
                 subprocess.run(["ffmpeg", "-v", "error", "-i", str(ROOT / track["file"]),

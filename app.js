@@ -34,6 +34,7 @@
   note.append(group);
  });
  const tracks=[
+  {"id":"chashka-u-okna","title":"40 - Чашка у окна","file":"audio/chashka-u-okna.mp3","cover":"chashka-u-okna","fullCover":"assets/covers/chashka-u-okna.webp","trackNumber":40,"word":"","tag":"makanna · TRACK 40","description":"«Чашка у окна» — камерная песня с мягкой электроникой, глубоким басом и близким мужским голосом. Оставленная у окна чашка и засохший листок сирени в тетради становятся памятью о человеке, для которого всё ещё хочется оставить свет.","duration":213.984,"sourceUrl":"https://suno.com/s/zbxRvFMy7K4syKS9","standalone":true},
   {id:'navsegda-bass-wave',title:'39 - Навсегда — Басовая волна Транс',file:'audio/navsegda-bass-wave.mp3',cover:'navsegda-bass-wave',trackNumber:39,word:'',tag:'makanna · TRACK 39 · ТРАНС',description:'Песня по мотивам стихотворения Зельвина Горна «Как хорошо быть чьей-то навсегда». Авторство части строк оспаривается.',lyricsUrl:'https://stihi.ru/2009/11/29/1873',disputeUrl:'https://stihi.ru/avtor/helgashar',duration:223.76},
   {id:'ya-poranshe-ee5ab504',title:'33 - Я пораньше (Progressive Trip-Hop Remix)',file:'audio/ya-poranshe-ee5ab504.mp3',cover:'ya-poranshe',trackNumber:33,word:'',tag:'makanna · TRACK 33 · PROGRESSIVE TRIP-HOP REMIX',description:'Два стука перед рассветом. На пороге стоит Завтра, а за дверью ждёт пустой трамвай. Версия из «Оперы Вселенной».',duration:145.933500},
   {id:'skolko-mirov',title:'38 - Сколько миров-Столько вселенных',file:'audio/skolko-mirov.mp3',cover:'skolko-mirov',trackNumber:38,word:'',tag:'makanna · TRACK 38 · ОПЕРА ВСЕЛЕННОЙ',description:'Кто-то торопится к любимым, кто-то звонит родителям, кто-то молча смотрит в окно трамвая.',duration:368.56},
@@ -91,6 +92,7 @@ function renderQueue(){
   });
 }
 const coverImages={
+  'chashka-u-okna':'assets/covers/chashka-u-okna-wide.webp',
   'navsegda-bass-wave':'assets/covers/navsegda-bass-wave-wide.webp',
   'skolko-mirov':'assets/covers/skolko-mirov-wide.webp',
   'distant-knocks':'assets/covers/distant-knocks.webp',
@@ -114,7 +116,7 @@ const coverImages={
  };
  const sessionArtwork={ '23-side-window':'assets/covers/brand-23-side-window.svg', '21-the-mark-remains':'assets/covers/brand-21-the-mark-remains.svg', '20-quiet-gratitude':'assets/covers/brand-20-quiet-gratitude.svg', 'long-winter-remix':'assets/covers/media-session/long-winter-remix.webp', '01-winter-evening-light':'assets/covers/media-session/24-winter-evening-light.webp', 'winter-evening-vocal-trance':'assets/covers/brand-winter-evening-vocal-trance.svg','servants-of-earth':'assets/covers/brand-servants-of-earth.svg','this-quiet-hour-deep-slap-house-mix':'assets/covers/media-session/this-quiet-hour-deep-slap-house-mix.webp','measured-groove':'assets/covers/brand-measured-groove.svg','silent-house-trance':'assets/covers/media-session/silent-house-trance.webp','wake-thanks-violin':'assets/covers/brand-wake-thanks-violin.svg','wake-thanks-ru-1':'assets/covers/media-session/wake-thanks-ru-1.webp','own-wave-trance-v9':'assets/covers/media-session/own-wave-trance-v9.webp','quiet-hour':'assets/covers/media-session/quiet-hour.webp',pulse:'assets/covers/media-session/explorations.webp',chrono:'assets/covers/media-session/explorations.webp' };
  const $=id=>document.getElementById(id),audio=$('audio'),list=$('tracks'),toggle=$('toggle'),seek=$('seek'),queue=$('queue-panel');
- let current=0,requestId=0,buffering=false,failed=false;
+ let current=Math.max(0,tracks.findIndex(track=>!track.standalone)),requestId=0,buffering=false,failed=false;
  let playbackState='idle',playIntent=false,recoveryAttempts=0,recoveryTimer=0,pendingSeek=null,repeatMode='all';
  const format=n=>Number.isFinite(n)?Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0'):'—:—';
  const icon=name=>'<svg aria-hidden="true"><use href="#i-'+name+'"/></svg>';
@@ -123,7 +125,7 @@ const coverImages={
  const touchPlayer = navigator.maxTouchPoints > 0 || matchMedia('(pointer: coarse)').matches;
  if (touchPlayer && audio.canPlayType('audio/mp4')) {
   for (const [group, queue] of Object.entries(window.mobileQueues || {})) {
-   const members = tracks.filter(track => trackGroup(track) === group);
+   const members = tracks.filter(track => trackGroup(track) === group && !track.standalone);
    if (members.length !== queue.chapters.length ||
        !members.every((track, i) => track.id === queue.chapters[i].id)) continue;
    queue.chapters.forEach((chapter, i) => chaptersById.set(chapter.id, {
@@ -218,7 +220,7 @@ const coverImages={
    const card=document.createElement('article');card.className='track reveal';card.dataset.id=t.id;
    const cover=document.createElement('div');cover.className='cover '+t.cover;
    cover.innerHTML='<span class="cover-number" aria-hidden="true">'+String(t.trackNumber||i+1).padStart(2,'0')+'</span><span class="cover-note" aria-hidden="true">makanna / ORIGINAL SOUND</span>'+(['december-enters-home','unfamiliar-window-progressive-mix'].includes(t.id)?'<span class="cover-orbit" aria-hidden="true"></span>':'');
-   const artwork=document.createElement('img');artwork.className='cover-art';artwork.alt='';artwork.setAttribute('aria-hidden','true');artwork.width=1200;artwork.height=686;artwork.loading='lazy';artwork.decoding='async';artwork.fetchPriority='low';artwork.src=coverImages[t.id]||'assets/aurora-coast-mobile.webp';cover.prepend(artwork);const view=document.createElement('button');view.type='button';view.className='cover-view';view.setAttribute('aria-label','Открыть обложку: '+t.title);view.addEventListener('click',()=>openCover(t.id==='navsegda-bass-wave'?'assets/covers/navsegda-bass-wave.webp':t.id==='skolko-mirov'?'assets/covers/skolko-mirov.webp':t.id==='svet-u-okna'?'assets/covers/svet-u-okna.webp':t.id==='ya-poranshe-ee5ab504'?'assets/covers/ya-poranshe-remix.webp':artwork.src,t.title));cover.append(view);
+   const artwork=document.createElement('img');artwork.className='cover-art';artwork.alt='';artwork.setAttribute('aria-hidden','true');artwork.width=1200;artwork.height=686;artwork.loading='lazy';artwork.decoding='async';artwork.fetchPriority='low';artwork.src=coverImages[t.id]||'assets/aurora-coast-mobile.webp';cover.prepend(artwork);const view=document.createElement('button');view.type='button';view.className='cover-view';view.setAttribute('aria-label','Открыть обложку: '+t.title);view.addEventListener('click',()=>openCover(t.fullCover||(t.id==='navsegda-bass-wave'?'assets/covers/navsegda-bass-wave.webp':t.id==='skolko-mirov'?'assets/covers/skolko-mirov.webp':t.id==='svet-u-okna'?'assets/covers/svet-u-okna.webp':t.id==='ya-poranshe-ee5ab504'?'assets/covers/ya-poranshe-remix.webp':artwork.src),t.title));cover.append(view);
    const word=document.createElement('span');word.className='cover-word';word.textContent=t.word;word.setAttribute('aria-hidden','true');cover.append(word);
    const playingLabel=document.createElement('span');
    playingLabel.className='track-playing-label';
