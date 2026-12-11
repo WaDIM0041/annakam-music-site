@@ -34,6 +34,7 @@
   note.append(group);
  });
  const tracks=[
+  {id:'navsegda-bass-wave',title:'39 - Навсегда — Басовая волна Транс',file:'audio/navsegda-bass-wave.mp3',cover:'navsegda-bass-wave',trackNumber:39,word:'',tag:'makanna · TRACK 39 · ТРАНС',description:'Песня по мотивам стихотворения Зельвина Горна «Как хорошо быть чьей-то навсегда». Авторство части строк оспаривается.',lyricsUrl:'https://stihi.ru/2009/11/29/1873',disputeUrl:'https://stihi.ru/avtor/helgashar',duration:223.76},
   {id:'ya-poranshe-ee5ab504',title:'33 - Я пораньше (Progressive Trip-Hop Remix)',file:'audio/ya-poranshe-ee5ab504.mp3',cover:'ya-poranshe',trackNumber:33,word:'',tag:'makanna · TRACK 33 · PROGRESSIVE TRIP-HOP REMIX',description:'Два стука перед рассветом. На пороге стоит Завтра, а за дверью ждёт пустой трамвай. Версия из «Оперы Вселенной».',duration:145.933500},
   {id:'skolko-mirov',title:'38 - Сколько миров-Столько вселенных',file:'audio/skolko-mirov.mp3',cover:'skolko-mirov',trackNumber:38,word:'',tag:'makanna · TRACK 38 · ОПЕРА ВСЕЛЕННОЙ',description:'Кто-то торопится к любимым, кто-то звонит родителям, кто-то молча смотрит в окно трамвая.',duration:368.56},
   {id:'svet-u-okna',title:'34 - Свет у окна',file:'audio/svet-u-okna.mp3',cover:'svet-u-okna',trackNumber:34,word:'',tag:'makanna · TRACK 34 · ОПЕРА ВСЕЛЕННОЙ',description:'Тёплый свет лампы и звёздное небо над городом. Композиция из проекта «Опера Вселенной».',duration:274.613500},
@@ -90,6 +91,7 @@ function renderQueue(){
   });
 }
 const coverImages={
+  'navsegda-bass-wave':'assets/covers/navsegda-bass-wave-wide.webp',
   'skolko-mirov':'assets/covers/skolko-mirov-wide.webp',
   'distant-knocks':'assets/covers/distant-knocks.webp',
   'dva-derevyannyh-udara':'assets/covers/dva-derevyannyh-udara.webp',
@@ -216,7 +218,7 @@ const coverImages={
    const card=document.createElement('article');card.className='track reveal';card.dataset.id=t.id;
    const cover=document.createElement('div');cover.className='cover '+t.cover;
    cover.innerHTML='<span class="cover-number" aria-hidden="true">'+String(t.trackNumber||i+1).padStart(2,'0')+'</span><span class="cover-note" aria-hidden="true">makanna / ORIGINAL SOUND</span>'+(['december-enters-home','unfamiliar-window-progressive-mix'].includes(t.id)?'<span class="cover-orbit" aria-hidden="true"></span>':'');
-   const artwork=document.createElement('img');artwork.className='cover-art';artwork.alt='';artwork.setAttribute('aria-hidden','true');artwork.width=1200;artwork.height=686;artwork.loading='lazy';artwork.decoding='async';artwork.fetchPriority='low';artwork.src=coverImages[t.id]||'assets/aurora-coast-mobile.webp';cover.prepend(artwork);const view=document.createElement('button');view.type='button';view.className='cover-view';view.setAttribute('aria-label','Открыть обложку: '+t.title);view.addEventListener('click',()=>openCover(t.id==='skolko-mirov'?'assets/covers/skolko-mirov.webp':t.id==='svet-u-okna'?'assets/covers/svet-u-okna.webp':t.id==='ya-poranshe-ee5ab504'?'assets/covers/ya-poranshe-remix.webp':artwork.src,t.title));cover.append(view);
+   const artwork=document.createElement('img');artwork.className='cover-art';artwork.alt='';artwork.setAttribute('aria-hidden','true');artwork.width=1200;artwork.height=686;artwork.loading='lazy';artwork.decoding='async';artwork.fetchPriority='low';artwork.src=coverImages[t.id]||'assets/aurora-coast-mobile.webp';cover.prepend(artwork);const view=document.createElement('button');view.type='button';view.className='cover-view';view.setAttribute('aria-label','Открыть обложку: '+t.title);view.addEventListener('click',()=>openCover(t.id==='navsegda-bass-wave'?'assets/covers/navsegda-bass-wave.webp':t.id==='skolko-mirov'?'assets/covers/skolko-mirov.webp':t.id==='svet-u-okna'?'assets/covers/svet-u-okna.webp':t.id==='ya-poranshe-ee5ab504'?'assets/covers/ya-poranshe-remix.webp':artwork.src,t.title));cover.append(view);
    const word=document.createElement('span');word.className='cover-word';word.textContent=t.word;word.setAttribute('aria-hidden','true');cover.append(word);
    const playingLabel=document.createElement('span');
    playingLabel.className='track-playing-label';
@@ -225,7 +227,16 @@ const coverImages={
    const play=document.createElement('button');play.className='cover-play';play.dataset.play=t.id;cover.append(play);
    const info=document.createElement('div');info.className='track-info';
    const names=document.createElement('div'),tag=document.createElement('p'),title=document.createElement('h3'),description=document.createElement('p'),artist=document.createElement('p');
-   tag.className='eyebrow';tag.textContent=t.tag;title.textContent=t.title;description.className='track-description';description.textContent=t.description;artist.className='track-artist';artist.textContent='makanna';
+   tag.className='eyebrow';tag.textContent=t.tag;title.textContent=t.title;description.className='track-description';description.textContent=t.description;
+   if(t.lyricsUrl){
+    const links=document.createElement('span');
+    links.className='lyrics-links';
+    for(const [label,url] of [['Стихотворение на Стихи.ру',t.lyricsUrl],['Об авторстве строк',t.disputeUrl]]){
+     const link=document.createElement('a');link.href=url;link.target='_blank';link.rel='noopener noreferrer';link.textContent=label;links.append(link);
+    }
+    description.append(' ',links);
+   }
+   artist.className='track-artist';artist.textContent='makanna';
    const eq=document.createElement('span');eq.className='track-equalizer';eq.setAttribute('aria-hidden','true');eq.innerHTML='<i></i><i></i><i></i>';eq.hidden=true;artist.append(eq);names.append(tag,title,playingLabel,description,artist);
    const tail=document.createElement('div');tail.className='track-tail';const duration=document.createElement('span');duration.className='track-duration';duration.textContent=format(t.duration)+' / MP3';
    const download=document.createElement('a');download.className='download';download.href=t.file;download.download=t.title+'.mp3';download.setAttribute('aria-label','Скачать '+t.title+' в MP3');download.title='Скачать MP3';download.innerHTML=icon('down');const shareButton=document.createElement('button');shareButton.type='button';shareButton.className='share-track';shareButton.textContent='Поделиться';shareButton.setAttribute('aria-label','Поделиться: '+t.title);shareButton.addEventListener('click',()=>share(t.title,shareUrl(t.id)));tail.append(duration,download,shareButton);if(t.sourceUrl){const sourceLink=document.createElement('a');sourceLink.href=t.sourceUrl;sourceLink.target='_blank';sourceLink.rel='noopener noreferrer';sourceLink.className='share-track';sourceLink.textContent='Слушать в Suno';sourceLink.setAttribute('aria-label','Открыть '+t.title+' в Suno');tail.append(sourceLink);}

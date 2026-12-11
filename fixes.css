@@ -339,3 +339,6 @@ body:not(.is-playing) .sound-core{--star-energy:0}
 @media(prefers-reduced-motion:reduce){.note-letter {animation:none!important}}
 
 .cover.skolko-mirov .cover-art {object-fit:contain;background-color:transparent!important}
+
+.cover.navsegda-bass-wave .cover-art {object-fit:contain;background-color:transparent!important}
+.lyrics-links {display:block;margin-top:8px}.lyrics-links a {display:inline-block;margin-right:12px;color:#b5e2df;text-decoration:underline;text-underline-offset:3px}
