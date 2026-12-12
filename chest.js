@@ -5,7 +5,11 @@
  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
  const animated = () => !reduced.matches && !document.body.classList.contains('motion-off');
  let visible = false, frame = 0, pointer = null;
- function wake() {chest.classList.toggle('chest-awake', visible && !document.hidden && !folder.classList.contains('is-open'))}
+ function wake() {
+  const awake = visible && !document.hidden;
+  chest.classList.toggle('sky-awake', awake);
+  chest.classList.toggle('chest-awake', awake && !folder.classList.contains('is-open'));
+ }
  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;wake()}).observe(chest);
  document.addEventListener('visibilitychange',wake);
  function attract() {
