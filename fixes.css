@@ -347,3 +347,7 @@ body:not(.is-playing) .sound-core{--star-energy:0}
 .cover.chashka-u-okna .cover-art {object-fit:contain;background-color:transparent!important}
 .cover.chashka-u-okna .cover-note,.cover.chashka-u-okna .cover-number {display:none}
 .cover.chashka-u-okna .cover-play {top:12px;right:12px;bottom:auto}
+
+.cover.mezhdu-strok .cover-art {object-fit:contain;background-color:transparent!important}
+
+.cover.mezhdu-strok-dozhdus .cover-art {object-fit:contain;background-color:transparent!important}
