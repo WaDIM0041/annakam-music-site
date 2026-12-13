@@ -199,24 +199,34 @@
 }
 .sky-awake .chest-stars::before,.sky-awake .chest-stars::after,
 .sky-awake .chest-stars i,.sky-awake .chest-stars i::before {animation-play-state:running}
-#catalog .catalog {position:relative;isolation:isolate;overflow:hidden;background:#071521}
+#catalog .catalog {position:relative;isolation:isolate;overflow:hidden;background:transparent}
 #catalog .catalog::before {
   content:"";
   position:absolute;
   inset:0 0 auto;
   height:min(95svh,920px);
   z-index:-1;
-  background:linear-gradient(#06132655,#071521),url('assets/chest/milky-way.webp') center / cover;
+  background:url('assets/chest/milky-way.webp') center / cover;
+  mask-image:linear-gradient(#000,transparent 80%);
   transform-origin:top;
   transform:translateY(-45%) scaleY(.36);
   opacity:0;
   transition:transform 1.25s cubic-bezier(.2,.65,.25,1),opacity .8s ease;
 }
-#catalog.is-open .catalog::before {transform:none;opacity:1}
+#catalog.is-open .catalog::before {transform:none;opacity:.24}
 .motion-off .chest-stars,.motion-off #catalog .catalog::before {transition:none}
 .motion-off .chest-stars::before,.motion-off .chest-stars::after,
 .motion-off .chest-stars i,.motion-off .chest-stars i::before {animation:none}
 @media(prefers-reduced-motion:reduce) {
   .chest-stars::before,.chest-stars::after,.chest-stars i,.chest-stars i::before {animation:none!important}
   #catalog .catalog::before {transition:none}
+}
+
+/* Opening the catalog leaves the chest and its sky above the foldout. */
+.chest-layout #catalog.is-open > h2,
+#catalog.is-open > h2 > .chest,
+#catalog.is-open .chest-well {
+  display:block;
+  visibility:visible;
+  opacity:1;
 }
