@@ -195,7 +195,7 @@
   body.classList.toggle('motion-on',enabled);body.classList.toggle('motion-off',!enabled);
   button.setAttribute('aria-pressed',String(enabled));button.title=reduce.matches?'Движение отключено в настройках устройства':enabled?'Отключить визуальные эффекты':'Включить визуальные эффекты';
   button.setAttribute('aria-label',button.title);
-  if(!enabled){target={x:0,y:0};pointer={x:0,y:0};root.style.setProperty('--px',0);root.style.setProperty('--py',0);document.querySelectorAll('.magnetic,.track').forEach(n=>n.style.removeProperty('transform'));}
+  if(!enabled){target={x:0,y:0};pointer={x:0,y:0};root.style.setProperty('--px',0);root.style.setProperty('--py',0);document.querySelectorAll('.magnetic').forEach(n=>n.style.removeProperty('transform'));}
   schedule();
  }
  button.addEventListener('click',()=>{if(reduce.matches)return;preference=!preference;try{localStorage.setItem('annakam-effects',preference?'on':'off');}catch{}update();});
@@ -203,15 +203,16 @@
  lightLayout.addEventListener('change',()=>{initGL();resize();observe();});
  document.addEventListener('visibilitychange',()=>{body.classList.toggle('tab-hidden',document.hidden);schedule();});
  let resizeTimer;addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(resize,150);});
- addEventListener('pointermove',e=>{if(!enabled||coarse.matches||lowPower)return;target.x=(e.clientX/innerWidth-.5)*2;target.y=(e.clientY/innerHeight-.5)*2;},{passive:true});
+ addEventListener('pointermove',e=>{if(!enabled||coarse.matches||lowPower||e.target.closest?.('.tracks'))return;target.x=(e.clientX/innerWidth-.5)*2;target.y=(e.clientY/innerHeight-.5)*2;},{passive:true});
  document.addEventListener('pointermove',e=>{
   if(!enabled||coarse.matches||lowPower)return;
   const magnetic=e.target.closest('.magnetic');
   if(magnetic){const box=magnetic.getBoundingClientRect();const x=(e.clientX-box.left-box.width/2)*.065,y=(e.clientY-box.top-box.height/2)*.065;magnetic.style.transform='translate('+x+'px,'+y+'px)';}
-  const card=e.target.closest('.track');
-  if(card){const box=card.getBoundingClientRect();card.style.setProperty('--mx',(e.clientX-box.left)+'px');card.style.setProperty('--my',(e.clientY-box.top)+'px');const x=(e.clientX-box.left)/box.width-.5,y=(e.clientY-box.top)/box.height-.5;card.style.transform='perspective(900px) rotateX('+(-y*2)+'deg) rotateY('+(x*2)+'deg) translateY(-3px)';}
  },{passive:true});
- document.addEventListener('pointerout',e=>{const magnetic=e.target.closest('.magnetic'),card=e.target.closest('.track');if(magnetic&&!magnetic.contains(e.relatedTarget))magnetic.style.removeProperty('transform');if(card&&!card.contains(e.relatedTarget))card.style.removeProperty('transform');});
+ document.addEventListener('pointerout', event => {
+  const magnetic = event.target.closest('.magnetic');
+  if (magnetic && !magnetic.contains(event.relatedTarget)) magnetic.style.removeProperty('transform');
+ });
  const observer='IntersectionObserver'in window?new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('waiting');observer.unobserve(e.target);}});},{threshold:.08}):null;
  if('ResizeObserver'in window){let previousSpectrumWidth=0,previousSpectrumHeight=0;new ResizeObserver(entries=>{const rect=entries[0].contentRect;if(rect.width===previousSpectrumWidth&&rect.height===previousSpectrumHeight)return;previousSpectrumWidth=rect.width;previousSpectrumHeight=rect.height;resize();}).observe(spectrum);}
  const visualizerObserver='IntersectionObserver'in window?new IntersectionObserver(entries=>{for(const entry of entries){visualizerVisible=entry.isIntersecting;schedule();}},{threshold:.05}):null;if(visualizerObserver)visualizerObserver.observe(spectrum);

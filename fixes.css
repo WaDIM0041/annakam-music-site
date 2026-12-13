@@ -351,3 +351,17 @@ body:not(.is-playing) .sound-core{--star-energy:0}
 .cover.mezhdu-strok .cover-art {object-fit:contain;background-color:transparent!important}
 
 .cover.mezhdu-strok-dozhdus .cover-art {object-fit:contain;background-color:transparent!important}
+
+/* Keep previews on a stable plane above the animated landscape. */
+.tracks .track:hover .cover-art { transform: none !important; }
+.tracks .track .cover-play {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background: linear-gradient(155deg, #365159ed, #10252bea);
+}
+.tracks .track .cover-play:hover { background: #36545b; }
+@media (hover: hover) and (pointer: fine) {
+  .tracks .track { transform: none !important; }
+  .tracks .track:not(.active)::before { background: none; }
+  .is-open .folder-items .track { translate: none; }
+}
