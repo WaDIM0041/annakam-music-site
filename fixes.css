@@ -368,3 +368,9 @@ body:not(.is-playing) .sound-core{--star-energy:0}
 
 .cover.dobroe-utro-moya-zvezda .cover-art {object-fit:contain;background-color:transparent!important}
 .cover.dobroe-utro-moya-zvezda {background: #071c24 url("assets/covers/dobroe-utro-moya-zvezda-wide.webp") center / cover no-repeat}
+
+.cover.radio-rassvet-ya-tvoya-zarya {background:#071c24 url("assets/covers/radio-rassvet-ya-tvoya-zarya-wide.webp") center / cover no-repeat}
+.cover.radio-rassvet-ya-tvoya-zarya .cover-art {object-fit:contain;background-color:transparent!important}
+
+.cover.radio-rassvet-ya-poranshe {background:#071c24 url("assets/covers/radio-rassvet-ya-poranshe-wide.webp") center / cover no-repeat}
+.cover.radio-rassvet-ya-poranshe .cover-art {object-fit:contain;background-color:transparent!important}

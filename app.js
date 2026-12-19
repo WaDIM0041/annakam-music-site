@@ -34,6 +34,8 @@
   note.append(group);
  });
  const tracks=[
+  {"id":"radio-rassvet-ya-poranshe","title":"45 - Радио Рассвет — Я пораньше","file":"audio/radio-rassvet-ya-poranshe.mp3","cover":"radio-rassvet-ya-poranshe","fullCover":"assets/covers/radio-rassvet-ya-poranshe.svg","trackNumber":45,"word":"","tag":"makanna · TRACK 45 · ОПЕРА ВСЕЛЕННОЙ","description":"Трамвай встречает рассвет на пустых улицах Петербурга. Новая версия «Я пораньше» в эфире «Радио Рассвет».","duration":259.9335,"sourceUrl":"https://suno.com/song/e2e878e8-479a-4647-bbb9-4ba94a72d291"},
+  {"id":"radio-rassvet-ya-tvoya-zarya","title":"44 - Радио Рассвет — Я твоя заря","file":"audio/radio-rassvet-ya-tvoya-zarya.mp3","cover":"radio-rassvet-ya-tvoya-zarya","fullCover":"assets/covers/radio-rassvet-ya-tvoya-zarya.svg","trackNumber":44,"word":"","tag":"makanna · TRACK 44 · ОПЕРА ВСЕЛЕННОЙ","description":"Рассвет над Невой, огни просыпающегося города и музыкальная волна «Радио Рассвет».","duration":242.6935,"sourceUrl":"https://suno.com/song/2811d0c8-acc7-4037-acdd-cba84648b976"},
   {"id":"dobroe-utro-moya-zvezda","title":"43 - С добрым утром, моя звезда","file":"audio/dobroe-utro-moya-zvezda.mp3","cover":"dobroe-utro-moya-zvezda","fullCover":"assets/covers/dobroe-utro-moya-zvezda.webp","trackNumber":43,"word":"","tag":"makanna · TRACK 43 · ОПЕРА ВСЕЛЕННОЙ","description":"Зимнее утро, солнце и снежинка на ресницах любимой. В «С добрым утром, моя звезда» тихому мужскому голосу отвечает озорная мелодия саксофона. Ближе к финалу танцевальный ритм на мгновение стихает, и почти шёпотом звучит обещание обнять её сегодня.","duration":199.2135,"sourceUrl":"https://suno.com/s/ISjZSXp1XcMetcb6"},
   {id:'skolko-mirov',title:'38 - Сколько миров-Столько вселенных',file:'audio/skolko-mirov.mp3',cover:'skolko-mirov',trackNumber:38,word:'',tag:'makanna · TRACK 38 · ОПЕРА ВСЕЛЕННОЙ',description:'Кто-то торопится к любимым, кто-то звонит родителям, кто-то молча смотрит в окно трамвая.',duration:368.56},
   {"id":"mezhdu-strok","title":"41 - Между строк секунда времени зависла","file":"audio/mezhdu-strok.mp3","cover":"mezhdu-strok","fullCover":"assets/covers/mezhdu-strok.webp","trackNumber":41,"word":"","tag":"makanna · TRACK 41 · ОПЕРА ВСЕЛЕННОЙ","description":"Чашка с трещинкой на подоконнике, раскрытая тетрадь и свет, оставленный до утра.","duration":217.4935},
@@ -95,6 +97,8 @@ function renderQueue(){
   });
 }
 const coverImages={
+  'radio-rassvet-ya-poranshe':'assets/covers/radio-rassvet-ya-poranshe.svg',
+  'radio-rassvet-ya-tvoya-zarya':'assets/covers/radio-rassvet-ya-tvoya-zarya.svg',
   'dobroe-utro-moya-zvezda':'assets/covers/dobroe-utro-moya-zvezda.webp',
   'mezhdu-strok-dozhdus':'assets/covers/mezhdu-strok-dozhdus-wide.webp',
   'mezhdu-strok':'assets/covers/mezhdu-strok-wide.webp',
