@@ -1,119 +1,123 @@
 window.mobileQueues = {
   "main": {
-    "file": "audio/queues/main.m4a?v=5df2c1e89dab",
-    "duration": 7558.096235827665,
+    "file": "audio/queues/main.m4a?v=0318e3bf7085",
+    "duration": 7757.309750566894,
     "chapters": [
       {
-        "id": "skolko-mirov",
+        "id": "dobroe-utro-moya-zvezda",
         "start": 0.0
       },
       {
+        "id": "skolko-mirov",
+        "start": 199.21351473922903
+      },
+      {
         "id": "mezhdu-strok",
-        "start": 368.56
+        "start": 567.773514739229
       },
       {
         "id": "mezhdu-strok-dozhdus",
-        "start": 586.0535147392291
+        "start": 785.2670294784581
       },
       {
         "id": "navsegda-bass-wave",
-        "start": 857.6270294784581
+        "start": 1056.840544217687
       },
       {
         "id": "ya-poranshe-ee5ab504",
-        "start": 1081.387029478458
+        "start": 1280.600544217687
       },
       {
         "id": "svet-u-okna",
-        "start": 1227.320544217687
+        "start": 1426.5340589569162
       },
       {
         "id": "long-winter-remix",
-        "start": 1501.934058956916
+        "start": 1701.1475736961452
       },
       {
         "id": "unfamiliar-window-progressive-mix",
-        "start": 1796.4275736961451
+        "start": 1995.641088435374
       },
       {
         "id": "dva-derevyannyh-udara",
-        "start": 2045.067573696145
+        "start": 2244.281088435374
       },
       {
         "id": "december-enters-home",
-        "start": 2268.681088435374
+        "start": 2467.894603174603
       },
       {
         "id": "december-warm-lights",
-        "start": 2496.6546031746034
+        "start": 2695.868117913832
       },
       {
         "id": "happy-birthday-sister",
-        "start": 2743.6681179138322
+        "start": 2942.8816326530614
       },
       {
         "id": "distant-knocks",
-        "start": 3041.4416326530613
+        "start": 3240.6551473922905
       },
       {
         "id": "23-side-window",
-        "start": 3350.01514739229
+        "start": 3549.2286621315193
       },
       {
         "id": "21-the-mark-remains",
-        "start": 3689.868662131519
+        "start": 3889.0821768707483
       },
       {
         "id": "20-quiet-gratitude",
-        "start": 3907.4821768707484
+        "start": 4106.695691609977
       },
       {
         "id": "winter-evening-vocal-trance",
-        "start": 4126.655691609977
+        "start": 4325.869206349206
       },
       {
         "id": "servants-of-earth",
-        "start": 4513.869206349206
+        "start": 4713.082721088435
       },
       {
         "id": "30-november-sister",
-        "start": 4870.242721088435
+        "start": 5069.456235827664
       },
       {
         "id": "this-quiet-hour-deep-slap-house-mix",
-        "start": 5208.656235827664
+        "start": 5407.869750566893
       },
       {
         "id": "measured-groove",
-        "start": 5475.136235827665
+        "start": 5674.349750566894
       },
       {
         "id": "silent-house-trance",
-        "start": 5702.3762358276645
+        "start": 5901.589750566894
       },
       {
         "id": "wake-thanks-violin",
-        "start": 6046.136235827665
+        "start": 6245.349750566894
       },
       {
         "id": "wake-thanks-ru-1",
-        "start": 6379.736235827664
+        "start": 6578.949750566893
       },
       {
         "id": "own-wave-trance-v9",
-        "start": 6669.3362358276645
+        "start": 6868.549750566894
       },
       {
         "id": "quiet-hour",
-        "start": 6983.3362358276645
+        "start": 7182.549750566894
       },
       {
         "id": "pulse",
-        "start": 7217.176235827665
+        "start": 7416.389750566894
       },
       {
         "id": "chrono",
-        "start": 7435.056235827665
+        "start": 7634.269750566893
       }
     ]
   },

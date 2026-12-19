@@ -365,3 +365,6 @@ body:not(.is-playing) .sound-core{--star-energy:0}
   .tracks .track:not(.active)::before { background: none; }
   .is-open .folder-items .track { translate: none; }
 }
+
+.cover.dobroe-utro-moya-zvezda .cover-art {object-fit:contain;background-color:transparent!important}
+.cover.dobroe-utro-moya-zvezda {background: #071c24 url("assets/covers/dobroe-utro-moya-zvezda-wide.webp") center / cover no-repeat}

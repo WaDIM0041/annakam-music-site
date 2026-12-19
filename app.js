@@ -34,6 +34,7 @@
   note.append(group);
  });
  const tracks=[
+  {"id":"dobroe-utro-moya-zvezda","title":"43 - С добрым утром, моя звезда","file":"audio/dobroe-utro-moya-zvezda.mp3","cover":"dobroe-utro-moya-zvezda","fullCover":"assets/covers/dobroe-utro-moya-zvezda.webp","trackNumber":43,"word":"","tag":"makanna · TRACK 43 · ОПЕРА ВСЕЛЕННОЙ","description":"Зимнее утро, солнце и снежинка на ресницах любимой. В «С добрым утром, моя звезда» тихому мужскому голосу отвечает озорная мелодия саксофона. Ближе к финалу танцевальный ритм на мгновение стихает, и почти шёпотом звучит обещание обнять её сегодня.","duration":199.2135,"sourceUrl":"https://suno.com/s/ISjZSXp1XcMetcb6"},
   {id:'skolko-mirov',title:'38 - Сколько миров-Столько вселенных',file:'audio/skolko-mirov.mp3',cover:'skolko-mirov',trackNumber:38,word:'',tag:'makanna · TRACK 38 · ОПЕРА ВСЕЛЕННОЙ',description:'Кто-то торопится к любимым, кто-то звонит родителям, кто-то молча смотрит в окно трамвая.',duration:368.56},
   {"id":"mezhdu-strok","title":"41 - Между строк секунда времени зависла","file":"audio/mezhdu-strok.mp3","cover":"mezhdu-strok","fullCover":"assets/covers/mezhdu-strok.webp","trackNumber":41,"word":"","tag":"makanna · TRACK 41 · ОПЕРА ВСЕЛЕННОЙ","description":"Чашка с трещинкой на подоконнике, раскрытая тетрадь и свет, оставленный до утра.","duration":217.4935},
   {"id":"mezhdu-strok-dozhdus","title":"42 - Между строк — Дождусь тебя","file":"audio/mezhdu-strok-dozhdus.mp3","cover":"mezhdu-strok-dozhdus","fullCover":"assets/covers/mezhdu-strok-dozhdus.webp","trackNumber":42,"word":"","tag":"makanna · TRACK 42 · ОПЕРА ВСЕЛЕННОЙ","description":"Ночной перрон, два человека по разные стороны путей и свет, оставленный в ожидании встречи.","duration":271.5735},
@@ -94,6 +95,7 @@ function renderQueue(){
   });
 }
 const coverImages={
+  'dobroe-utro-moya-zvezda':'assets/covers/dobroe-utro-moya-zvezda.webp',
   'mezhdu-strok-dozhdus':'assets/covers/mezhdu-strok-dozhdus-wide.webp',
   'mezhdu-strok':'assets/covers/mezhdu-strok-wide.webp',
   'chashka-u-okna':'assets/covers/chashka-u-okna-wide.webp?v=d41ce93b',
