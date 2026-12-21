@@ -34,6 +34,7 @@
   note.append(group);
  });
  const tracks=[
+  {"id":"ty-vselennaya-moy-mir","title":"47 - Ты вселенная ты мой мир","file":"audio/ty-vselennaya-moy-mir.mp3","cover":"ty-vselennaya-moy-mir","fullCover":"assets/covers/ty-vselennaya-moy-mir.svg","trackNumber":47,"word":"","tag":"makanna · TRACK 47 · ОПЕРА ВСЕЛЕННОЙ","description":"Утреннее признание любимому человеку — о свете, голосе и близости, которые становятся целым миром.","duration":219.0535},
   {"id":"s-dobrym-utrom-luchik","title":"46 - С добрым утром, мой светлый лучик","file":"audio/s-dobrym-utrom-luchik.mp3","cover":"s-dobrym-utrom-luchik","fullCover":"assets/covers/s-dobrym-utrom-luchik.webp","trackNumber":46,"word":"","tag":"makanna · TRACK 46 · ОПЕРА ВСЕЛЕННОЙ","description":"Вчера они прощались до завтра. Сегодня среди сотен лиц он узнаёт её глаза и замечает, как на ресницах замерла снежинка. Утренняя песня makanna о том, как два слова «до завтра» наконец превращаются в объятие.","duration":305.2935},
   {"id":"radio-rassvet-ya-tvoya-zarya","title":"44 - Радио Рассвет — Я твоя заря","file":"audio/radio-rassvet-ya-tvoya-zarya.mp3","cover":"radio-rassvet-ya-tvoya-zarya","fullCover":"assets/covers/radio-rassvet-ya-tvoya-zarya.svg","trackNumber":44,"word":"","tag":"makanna · TRACK 44 · ОПЕРА ВСЕЛЕННОЙ","description":"Рассвет над Невой, огни просыпающегося города и музыкальная волна «Радио Рассвет».","duration":242.6935,"sourceUrl":"https://suno.com/song/2811d0c8-acc7-4037-acdd-cba84648b976"},
   {"id":"dobroe-utro-moya-zvezda","title":"43 - С добрым утром, моя звезда","file":"audio/dobroe-utro-moya-zvezda.mp3","cover":"dobroe-utro-moya-zvezda","fullCover":"assets/covers/dobroe-utro-moya-zvezda.webp","trackNumber":43,"word":"","tag":"makanna · TRACK 43 · ОПЕРА ВСЕЛЕННОЙ","description":"Зимнее утро, солнце и снежинка на ресницах любимой. В «С добрым утром, моя звезда» тихому мужскому голосу отвечает озорная мелодия саксофона. Ближе к финалу танцевальный ритм на мгновение стихает, и почти шёпотом звучит обещание обнять её сегодня.","duration":199.2135,"sourceUrl":"https://suno.com/s/ISjZSXp1XcMetcb6"},
@@ -98,6 +99,7 @@ function renderQueue(){
   });
 }
 const coverImages={
+  'ty-vselennaya-moy-mir':'assets/covers/ty-vselennaya-moy-mir.svg',
   's-dobrym-utrom-luchik':'assets/covers/s-dobrym-utrom-luchik-wide.webp',
   'radio-rassvet-ya-poranshe':'assets/covers/radio-rassvet-ya-poranshe.svg',
   'radio-rassvet-ya-tvoya-zarya':'assets/covers/radio-rassvet-ya-tvoya-zarya.svg',
