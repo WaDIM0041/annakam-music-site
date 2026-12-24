@@ -379,3 +379,5 @@ body:not(.is-playing) .sound-core{--star-energy:0}
 
 .cover.ty-vselennaya-moy-mir {background:#071c24 url("assets/covers/ty-vselennaya-moy-mir-wide.webp") center / cover no-repeat}
 .cover.ty-vselennaya-moy-mir .cover-art {object-fit:contain;background-color:transparent!important}
+
+.cover.moya-vselennaya-moya-dusha-remix .cover-art,.cover.novyy-god-idet-remix .cover-art {object-fit:contain;background-color:transparent!important}
