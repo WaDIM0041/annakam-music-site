@@ -1,0 +1,16 @@
+
+/audio/
+*.mp3
+*.m4a
+*.wav
+*.flac
+*.aac
+*.ogg
+*.opus
+*.pcm
+*.aiff
+*.wma
+/Релизы/
+/hosting-style-release-*/
+*.tmp
+*-check.png

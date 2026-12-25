@@ -381,3 +381,11 @@ body:not(.is-playing) .sound-core{--star-energy:0}
 .cover.ty-vselennaya-moy-mir .cover-art {object-fit:contain;background-color:transparent!important}
 
 .cover.moya-vselennaya-moya-dusha-remix .cover-art,.cover.novyy-god-idet-remix .cover-art {object-fit:contain;background-color:transparent!important}
+
+.cover.novyy-god-vot-vot-ot-vadima .cover-art {object-fit:contain}
+#listen-on-site {width:min(92vw,420px);padding:32px;border:1px solid #afdbce70;border-radius:20px;background:#0b232b;color:#eff8ed}
+#listen-on-site::backdrop {background:#020c11c9}
+#listen-on-site h2 {margin:8px 20px 16px 0;font-size:21px}
+#listen-on-site p {color:#ceddd9;line-height:1.55}
+#listen-link {display:inline-block;padding:12px 18px;border-radius:24px;background:#d8edb6;color:#10271e}
+.listen-close {position:absolute;right:5px;top:5px;width:44px;height:44px;font-size:25px}

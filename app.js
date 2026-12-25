@@ -34,6 +34,8 @@
   note.append(group);
  });
  const tracks=[
+  {"id":"novyy-god-v-oknakh-vadim-remix","title":"50 - Новый год. Вот-вот… от Вадима","file":"audio/novyy-god-v-oknakh-vadim-remix.mp3","cover":"novyy-god-vot-vot-ot-vadima","fullCover":"assets/covers/novyy-god-vot-vot-ot-vadima.webp","trackNumber":50,"word":"","tag":"makanna · TRACK 50 · ОПЕРА ВСЕЛЕННОЙ","description":"Друзья, поздравляю всех с наступающим Новым годом! 🎄✨ Желаю всем здоровья и любви ❤️ Это самое главное, а всё остальное придёт. Давайте верить, как в детстве, в чудо и Деда Мороза 🎅, загадывать желания в новогоднюю ночь 🌟 И всё у нас будет отлично и хорошо! С праздником! 🎉 Вадим","duration":280.0135},
+  {"id":"novyy-god-vot-vot-ot-vadima","title":"50 - Новый год. Вот-вот… от Вадима","file":"audio/novyy-god-vot-vot-ot-vadima.mp3","cover":"novyy-god-vot-vot-ot-vadima","fullCover":"assets/covers/novyy-god-vot-vot-ot-vadima.webp","trackNumber":50,"group":"experiments","word":"","tag":"makanna · TRACK 50 · ОПЕРА ВСЕЛЕННОЙ","description":"Друзья, поздравляю всех с наступающим Новым годом! 🎄✨ Желаю всем здоровья и любви ❤️ Это самое главное, а всё остальное придёт. Давайте верить, как в детстве, в чудо и Деда Мороза 🎅, загадывать желания в новогоднюю ночь 🌟 И всё у нас будет отлично и хорошо! С праздником! 🎉 Вадим","duration":216.3335},
   {"id":"novyy-god-idet-remix","title":"49 - Новый год идет (Remix)","file":"audio/novyy-god-idet-remix.mp3","cover":"novyy-god-idet-remix","fullCover":"assets/covers/novyy-god-idet-remix.webp","trackNumber":49,"word":"","tag":"makanna · TRACK 49 · ОПЕРА ВСЕЛЕННОЙ","description":"За ночь снег укрыл наш двор, в витринах блестят следы, под пальто — свёрток в ленте. Праздничная песня makanna о даре зимы, тёплом свете в окнах и ожидании Нового года.","duration":254.4135},
   {"id":"moya-vselennaya-moya-dusha-remix","title":"48 - Моя вселенная, моя душа — С добрым утром (Remix)","file":"audio/moya-vselennaya-moya-dusha-remix.mp3","cover":"moya-vselennaya-moya-dusha-remix","fullCover":"assets/covers/moya-vselennaya-moya-dusha-remix.webp","trackNumber":48,"word":"","tag":"makanna · TRACK 48 · ОПЕРА ВСЕЛЕННОЙ","description":"✨ С добрым утром, моя звезда…\n\nВсе с наступающим Новым Годом!!!\n\n🌌\nГде-то среди миллионов людей живёт та, с которой нам ещё только предстоит встретиться.\n\n❤ С добрым утром, моя звезда.\nЯ дождусь тебя…\n\n🎧\n\n🌠 Альбом «Опера Вселенной»","duration":293.0135},
   {"id":"radio-rassvet-ya-tvoya-zarya","title":"44 - Радио Рассвет — Я твоя заря","file":"audio/radio-rassvet-ya-tvoya-zarya.mp3","cover":"radio-rassvet-ya-tvoya-zarya","fullCover":"assets/covers/radio-rassvet-ya-tvoya-zarya.svg","trackNumber":44,"group":"experiments","word":"","tag":"makanna · TRACK 44 · ОПЕРА ВСЕЛЕННОЙ","description":"Рассвет над Невой, огни просыпающегося города и музыкальная волна «Радио Рассвет».","duration":242.6935,"sourceUrl":"https://suno.com/song/2811d0c8-acc7-4037-acdd-cba84648b976"},
@@ -100,6 +102,9 @@ function renderQueue(){
   });
 }
 const coverImages={
+  'novyy-god-v-oknakh-vadim-remix':'assets/covers/novyy-god-vot-vot-ot-vadima.webp',
+  'novyy-god-vot-vot-ot-vadima':'assets/covers/novyy-god-vot-vot-ot-vadima.webp',
+
   'moya-vselennaya-moya-dusha-remix':'assets/covers/moya-vselennaya-moya-dusha-remix-wide.webp',
   'novyy-god-idet-remix':'assets/covers/novyy-god-idet-remix-wide.webp',
   'ty-vselennaya-moy-mir':'assets/covers/ty-vselennaya-moy-mir.svg',
@@ -138,9 +143,11 @@ const coverImages={
  const format=n=>Number.isFinite(n)?Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0'):'—:—';
  const icon=name=>'<svg aria-hidden="true"><use href="#i-'+name+'"/></svg>';
  // A native audio resource spans each mobile queue. Track boundaries require no JS.
+ const audioEnabled = location.hostname === 'music.annakam.ru' ||
+  (['localhost','127.0.0.1'].includes(location.hostname) && new URLSearchParams(location.search).get('audio') === 'local');
  const chaptersById = new Map();
  const touchPlayer = navigator.maxTouchPoints > 0 || matchMedia('(pointer: coarse)').matches;
- if (touchPlayer && audio.canPlayType('audio/mp4')) {
+ if (audioEnabled && touchPlayer && audio.canPlayType('audio/mp4')) {
   for (const [group, queue] of Object.entries(window.mobileQueues || {})) {
    const members = tracks.filter(track => trackGroup(track) === group && !track.standalone);
    if (members.length !== queue.chapters.length ||
@@ -215,7 +222,7 @@ const coverImages={
  function setRepeatMode(mode){repeatMode=mode;audio.loop=Boolean(chapterFor(current))&&mode==='all';$('repeat').setAttribute('aria-pressed',String(mode==='all'));$('repeat').setAttribute('aria-label',mode==='all'?'Выключить повтор плейлиста':'Включить повтор плейлиста');$('repeat').title=mode==='all'?'Повтор плейлиста включён':'Повтор плейлиста выключен';}
  function setBuffer(value){buffering=value;document.querySelector('.player').classList.toggle('is-buffering',value);toggle.setAttribute('aria-busy',String(value));}
  function shareUrl(trackId){
-  const url=new URL(location.pathname,location.origin);
+  const url=new URL('https://music.annakam.ru/');
   if(trackId)url.searchParams.set('track',trackId);
   return url.href;
  }
@@ -258,7 +265,7 @@ const coverImages={
    artist.className='track-artist';artist.textContent='makanna';
    const eq=document.createElement('span');eq.className='track-equalizer';eq.setAttribute('aria-hidden','true');eq.innerHTML='<i></i><i></i><i></i>';eq.hidden=true;artist.append(eq);names.append(tag,title,playingLabel,description,artist);
    const tail=document.createElement('div');tail.className='track-tail';const duration=document.createElement('span');duration.className='track-duration';duration.textContent=format(t.duration)+' / MP3';
-   const download=document.createElement('a');download.className='download';download.href=t.file;download.download=t.title+'.mp3';download.setAttribute('aria-label','Скачать '+t.title+' в MP3');download.title='Скачать MP3';download.innerHTML=icon('down');const shareButton=document.createElement('button');shareButton.type='button';shareButton.className='share-track';shareButton.textContent='Поделиться';shareButton.setAttribute('aria-label','Поделиться: '+t.title);shareButton.addEventListener('click',()=>share(t.title,shareUrl(t.id)));tail.append(duration,download,shareButton);if(t.sourceUrl){const sourceLink=document.createElement('a');sourceLink.href=t.sourceUrl;sourceLink.target='_blank';sourceLink.rel='noopener noreferrer';sourceLink.className='share-track';sourceLink.textContent='Слушать в Suno';sourceLink.setAttribute('aria-label','Открыть '+t.title+' в Suno');tail.append(sourceLink);}
+   const download=document.createElement('a');download.className='download';download.href=t.file;download.download=t.title+'.mp3';download.setAttribute('aria-label','Скачать '+t.title+' в MP3');download.title='Скачать MP3';download.innerHTML=icon('down');const shareButton=document.createElement('button');shareButton.type='button';shareButton.className='share-track';shareButton.textContent='Поделиться';shareButton.setAttribute('aria-label','Поделиться: '+t.title);shareButton.addEventListener('click',()=>share(t.title,shareUrl(t.id)));tail.append(duration);if(audioEnabled)tail.append(download);tail.append(shareButton);if(t.sourceUrl){const sourceLink=document.createElement('a');sourceLink.href=t.sourceUrl;sourceLink.target='_blank';sourceLink.rel='noopener noreferrer';sourceLink.className='share-track';sourceLink.textContent='Слушать в Suno';sourceLink.setAttribute('aria-label','Открыть '+t.title+' в Suno');tail.append(sourceLink);}
    info.append(names,tail);card.append(cover,info);(t.group==='experiments'?$('experiments-tracks'):list).append(card);cards.set(t.id,{card,play,eq});
   });
   $('collection-count').textContent=$('track-count').textContent=$('nav-count').textContent=String(list.childElementCount).padStart(2,'0');$('experiments-count').textContent=String($('experiments-tracks').childElementCount).padStart(2,'0');
@@ -303,6 +310,13 @@ const coverImages={
  }
  async function playTrack(index,{automatic=false}={}){
   if(index<0||index>=tracks.length)return;
+  if (!audioEnabled) {
+   const dialog = $('listen-on-site');
+   $('listen-title').textContent = tracks[index].title;
+   $('listen-link').href = 'https://music.annakam.ru/?track=' + encodeURIComponent(tracks[index].id);
+   if (!dialog.open) dialog.showModal();
+   return;
+  }
   pendingBackgroundTrack=null;
   clearRecovery();
   const id=++requestId;failed=false;playIntent=true;recoveryAttempts=0;pendingSeek=null;playbackState='loading';message('');setBuffer(true);
@@ -534,7 +548,7 @@ const coverImages={
   Promise.allSettled(panel.getAnimations().map(animation=>animation.finished))
    .then(()=>card.scrollIntoView({block:'center'}));
  }
- audio.src=fileFor(current);
+ if (audioEnabled) audio.src=fileFor(current);
  if(chapterFor(current)){audio.loop=repeatMode==='all';audio.currentTime=chapterFor(current).start;}
  update();updateTime();updateMedia();document.body.classList.add('enhanced');
 })();
