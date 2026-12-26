@@ -392,7 +392,12 @@ body:not(.is-playing) .sound-core{--star-energy:0}
  box-shadow:0 0 0 1px #ffffff8c inset,0 12px 30px #0010168a,0 0 26px #9deacb8f,0 0 52px #5fd5ca5c;
  transition:transform .25s cubic-bezier(.22,1,.36,1),box-shadow .25s ease,filter .25s ease,opacity .28s ease,visibility .28s ease;
  animation:floating-player-glow 2.6s ease-in-out infinite;
+ opacity:0;
+ visibility:hidden;
+ pointer-events:none;
+ transform:translateY(10px) scale(.9);
 }
+.floating-player.is-visible {opacity:1;visibility:visible;pointer-events:auto;transform:none;}
 .floating-player::after {
  content:'';
  position:absolute;

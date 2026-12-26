@@ -491,6 +491,7 @@ const coverImages={
   const floating=heroSphere.classList.contains('sphere-floating');
   const anchor=floating?sphereSlot:heroSphere;
   const shouldFloat=anchor.getBoundingClientRect().top<=16;
+  playerShortcut.classList.toggle('is-visible',shouldFloat);
   if(floating===shouldFloat)return;
   const before=heroSphere.getBoundingClientRect();
   if(shouldFloat){
