@@ -230,3 +230,97 @@
   visibility:visible;
   opacity:1;
 }
+
+/* Ларец — облако созвездий без рамки и углов. */
+#catalog .chest {
+  min-height: clamp(172px, 22vw, 292px);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  background-image: none;
+  box-shadow: none;
+  overflow: visible;
+}
+#catalog .chest::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 6% 0 9%;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse 36% 64% at 26% 54%, #4aa99b66 0%, transparent 72%),
+    radial-gradient(ellipse 34% 58% at 68% 44%, #6e84ea5c 0%, transparent 74%),
+    radial-gradient(ellipse 46% 56% at 50% 57%, #123b4952 0%, #07181f33 58%, transparent 80%);
+  filter: blur(26px);
+  opacity: .9;
+  transition: opacity .35s ease, transform .45s ease;
+  pointer-events: none;
+}
+#catalog .chest:hover::before {
+  opacity: 1;
+  transform: scale(1.04, 1.08);
+}
+#catalog .chest-well {
+  inset: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 30% 44%, #1d5f5d66 0%, transparent 42%),
+    radial-gradient(ellipse at 72% 36%, #485cb852 0%, transparent 44%),
+    radial-gradient(ellipse at 52% 66%, #0a26314d 0%, transparent 64%);
+  box-shadow: none;
+  -webkit-mask-image: radial-gradient(ellipse 49% 46% at 50% 50%, #000 42%, rgba(0,0,0,.86) 70%, transparent 100%);
+  mask-image: radial-gradient(ellipse 49% 46% at 50% 50%, #000 42%, rgba(0,0,0,.86) 70%, transparent 100%);
+}
+#catalog .chest-stars {
+  background: transparent;
+}
+#catalog .chest-stars::before,
+#catalog .chest-stars::after {
+  inset: -26% -14%;
+}
+#catalog .chest-chip img {
+  border-color: #d6ecdf80;
+  border-radius: 5px;
+  box-shadow: 0 4px 14px #00101699, 0 0 18px #8fe9d233;
+}
+#catalog .chest-lid {
+  inset: 0;
+  padding: 0 8%;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  align-content: center;
+  justify-items: center;
+  gap: 0;
+}
+#catalog .chest-title {
+  max-width: 100%;
+  font: italic 500 clamp(23px, 3.15vw, 44px)/1.06 'Cormorant Garamond', Georgia, serif;
+  letter-spacing: .01em;
+  text-align: center;
+  color: #fff8e6;
+  text-shadow: 0 2px 16px #00121b, 0 0 28px #9ef3df59, 0 0 48px #69c5d13d;
+}
+#catalog .chest-action,
+#catalog .chest-latch {
+  display: none;
+}
+#catalog .chest .chest-return {
+  border-color: #d7f0e666;
+  background: linear-gradient(125deg, #10323bd9, #081b23d9);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 8px 26px #00111880, inset 0 1px #e6fff12b;
+}
+@media (max-width: 650px) {
+  #catalog .chest { min-height: 140px; }
+  #catalog .chest-title { font-size: clamp(20px, 5.8vw, 32px); padding: 0 4%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #catalog .chest::before { transition: none; }
+}

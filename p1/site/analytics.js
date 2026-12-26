@@ -94,6 +94,13 @@
     return ms < 60000 ? Math.ceil(ms / 2) : 30000;
   };
 
+  const finishSession = () => {
+    const s = state.session;
+    if (!s || s.finished || !s.sent) return;
+    s.finished = true;
+    event('track_end', s.trackId);
+  };
+
   const startSession = t => {
     state.session = { trackId: t.id, track: t, played: 0, sent: false, uuid: uuid() };
     state.lastTime = 0;
@@ -121,6 +128,7 @@
       state.lastTime = now;
       return;
     }
+    if (Number.isFinite(audio.duration) && audio.duration > 5 && now >= audio.duration - 2) finishSession();
     const delta = now - state.lastTime;
     state.lastTime = now;
     if (!state.session) {
@@ -146,7 +154,7 @@
     audio.addEventListener('timeupdate', onTimeUpdate);
     audio.addEventListener('pause', () => { state.lastTime = audio.currentTime; });
     audio.addEventListener('seeking', () => { state.lastTime = audio.currentTime; });
-    audio.addEventListener('ended', () => { state.session = null; });
+    audio.addEventListener('ended', () => { finishSession(); state.session = null; });
     audio.addEventListener('emptied', () => { state.session = null; });
   };
 

@@ -47,7 +47,7 @@
    },1250);
   }else folder.classList.remove('chest-closing','chest-lowering');
   wake();
-  chest.setAttribute('aria-label',open?'Закрыть ларец звука':'Открыть ларец звука');
+  chest.setAttribute('aria-label',open?'Закрыть Вселенную Звука':'Открыть Вселенную Звука');
   if(!animated())return;
   const cards=[...folder.querySelectorAll('#tracks .track:not([hidden]) .cover-art')];
   chips.forEach((chip,i)=>{
@@ -65,7 +65,7 @@
    flight.finished.catch(()=>{}).finally(()=>{ghost.remove();flights.delete(flight)});
   });
  });
- chest.setAttribute('aria-label', folder.classList.contains('is-open')?'Закрыть ларец звука':'Открыть ларец звука');
+ chest.setAttribute('aria-label', folder.classList.contains('is-open')?'Закрыть Вселенную Звука':'Открыть Вселенную Звука');
 
  const loader=document.querySelector('.chest-loader');
  const assetsReady=Promise.race([
