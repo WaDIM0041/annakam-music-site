@@ -468,6 +468,7 @@ const coverImages={
   if(player.classList.contains('player-hidden'))showPlayer();
   else hidePlayer();
  });
+ $('player-collapse').addEventListener('click',()=>{hidePlayer();playerShortcut.focus({preventScroll:true});});
  hidePlayer();
 
  const homeShortcut=document.querySelector('.floating-home');function syncHomeShortcut(){homeShortcut.classList.toggle('is-visible',document.querySelector('.hero').getBoundingClientRect().bottom<=0);}addEventListener('scroll',syncHomeShortcut,{passive:true});addEventListener('resize',syncHomeShortcut);syncHomeShortcut();
