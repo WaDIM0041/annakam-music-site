@@ -453,6 +453,15 @@ body:not(.is-playing) .sound-core{--star-energy:0}
  0%,100% {box-shadow:0 0 0 1px #ffffff59 inset,0 0 0 5px #c7f2d236,0 10px 26px #001016a6,0 0 26px #9deacb9c,0 0 54px #5fd5ca61;}
  50% {box-shadow:0 0 0 1px #ffffff85 inset,0 0 0 7px #d3f8dd52,0 12px 30px #001016b8,0 0 34px #aef4d9bd,0 0 76px #65ded587;}
 }
+.player-collapse {display:inline-flex;align-items:center;justify-content:center;gap:5px;height:38px;padding:0 13px;border:1px solid #ffd879a6;border-radius:999px;background:#ffd87924;color:#ffe9b0;font:inherit;font-size:10px;font-weight:800;letter-spacing:.08em;line-height:1;text-transform:uppercase;white-space:nowrap;cursor:pointer;flex:none;transition:background .2s ease,color .2s ease,transform .2s ease;}
+.player-collapse svg {width:15px;height:15px;stroke-width:2;}
+.player-collapse:hover {background:#ffd87940;color:#fff4d2;}
+.player-collapse:active {transform:scale(.96);}
+.player-collapse:focus-visible {outline:2px solid #ffd879;outline-offset:3px;}
+.player .mini-cover,.player .now,.player .timeline>span,.player .status {touch-action:none;}
+@media(max-width:600px){
+ .player-collapse {order:-1;margin-right:auto;height:40px;padding:0 12px;font-size:9px;}
+}
 .motion-off .floating-player,
 .motion-off .floating-player::after,
 .motion-off .floating-player-bars i {animation:none;}

@@ -469,6 +469,18 @@ const coverImages={
   else hidePlayer();
  });
  $('player-collapse').addEventListener('click',()=>{hidePlayer();playerShortcut.focus({preventScroll:true});});
+ let playerSwipe=null;
+ player.addEventListener('pointerdown',event=>{
+  if(event.pointerType==='mouse'&&event.button!==0)return;
+  if(event.target.closest('button,a,input,select,textarea,.queue-panel'))return;
+  playerSwipe={id:event.pointerId,y:event.clientY};
+ });
+ addEventListener('pointermove',event=>{
+  if(!playerSwipe||event.pointerId!==playerSwipe.id)return;
+  if(event.clientY-playerSwipe.y>=64){playerSwipe=null;hidePlayer();}
+ },{passive:true});
+ addEventListener('pointerup',()=>{playerSwipe=null;});
+ addEventListener('pointercancel',()=>{playerSwipe=null;});
  hidePlayer();
 
  const homeShortcut=document.querySelector('.floating-home');function syncHomeShortcut(){homeShortcut.classList.toggle('is-visible',document.querySelector('.hero').getBoundingClientRect().bottom<=0);}addEventListener('scroll',syncHomeShortcut,{passive:true});addEventListener('resize',syncHomeShortcut);syncHomeShortcut();
