@@ -656,3 +656,7 @@ body.is-playing .track.active .cover-play:hover{background:linear-gradient(160de
 
 
 .offline-album-actions a.offline-download{text-decoration:none;justify-content:center;text-align:center}
+
+/* Fade out the title before the lid turns edge-on. */
+#catalog .chest-title{transition:opacity .12s ease}
+#catalog:is(.is-open,.chest-closing) .chest-title{opacity:0}
