@@ -8,6 +8,16 @@
   const button = document.getElementById('download-album');
   const fileLink = document.getElementById('download-album-file');
   const note = document.getElementById('download-album-note');
+  if (location.hostname !== 'music.annakam.ru') {
+    note.textContent = 'На основном сайте нажмите «Скачать альбом». Дождитесь сохранения, и песни можно будет слушать без интернета.';
+    const albumLink = document.createElement('a');
+    albumLink.href = 'https://music.annakam.ru/#offline-album';
+    albumLink.className = 'offline-download';
+    albumLink.textContent = 'Перейти к скачиванию ↗';
+    button.replaceWith(albumLink);
+    fileLink.remove();
+    return;
+  }
   const progress = document.getElementById('download-album-progress');
   const progressFill = document.getElementById('download-album-progress-fill');
   const status = document.getElementById('download-album-status');

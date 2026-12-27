@@ -1,0 +1,19 @@
+{
+  "mode": "visual-only",
+  "allowlist": [
+    "heart.js",
+    "heart.css",
+    "assets/song-by-the-window.webp",
+    "fixes.css",
+    "index.html"
+  ],
+  "delete": false,
+  "compareAudio": false,
+  "syncAudio": false,
+  "rebuildQueues": false,
+  "source": "https://music.annakam.ru/",
+  "baseSha256": {
+    "index.html": "d156eaf9667d6687d8673d2f5ceb3a8d53e68ce4a1ce101068b02e8f28c2ba63",
+    "fixes.css": "ae7124ee1549d565763f9c1e0e544f82a8aa28e742e5aeff4800b18f57d6d510"
+  }
+}

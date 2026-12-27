@@ -152,7 +152,8 @@ const coverImages={
  // A native audio resource spans each mobile queue. Track boundaries require no JS.
  const chaptersById = new Map();
  const touchPlayer = navigator.maxTouchPoints > 0 || matchMedia('(pointer: coarse)').matches;
- if (touchPlayer && audio.canPlayType('audio/mp4')) {
+ const audioEnabled = location.hostname === 'music.annakam.ru';
+ if (audioEnabled && touchPlayer && audio.canPlayType('audio/mp4')) {
   for (const [group, queue] of Object.entries(window.mobileQueues || {})) {
    const members = tracks.filter(track => trackGroup(track) === group && !track.standalone);
    if (members.length !== queue.chapters.length ||
@@ -279,7 +280,7 @@ const coverImages={
    artist.className='track-artist';artist.textContent='makanna';
    const eq=document.createElement('span');eq.className='track-equalizer';eq.setAttribute('aria-hidden','true');eq.innerHTML='<i></i><i></i><i></i>';eq.hidden=true;artist.append(eq);names.append(tag,title,playingLabel,description,descMore,artist);
    const tail=document.createElement('div');tail.className='track-tail';const duration=document.createElement('span');duration.className='track-duration';duration.textContent=format(t.duration)+' / MP3';
-   const download=document.createElement('a');download.className='download';download.href=t.file;download.download=t.title+'.mp3';download.setAttribute('aria-label','Скачать '+t.title+' в MP3');download.title='Скачать MP3';download.innerHTML=icon('down');const shareButton=document.createElement('button');shareButton.type='button';shareButton.className='share-track';shareButton.textContent='Поделиться';shareButton.setAttribute('aria-label','Поделиться: '+t.title);shareButton.addEventListener('click',()=>share(t.title,shareUrl(t.id)));tail.append(duration,shareButton,download);
+   const download=document.createElement('a');download.className='download';download.href=t.file;download.download=t.title+'.mp3';download.setAttribute('aria-label','Скачать '+t.title+' в MP3');download.title='Скачать MP3';download.innerHTML=icon('down');const shareButton=document.createElement('button');shareButton.type='button';shareButton.className='share-track';shareButton.textContent='Поделиться';shareButton.setAttribute('aria-label','Поделиться: '+t.title);shareButton.addEventListener('click',()=>share(t.title,shareUrl(t.id)));tail.append(duration,shareButton);if(audioEnabled)tail.append(download);
    info.append(names,tail);card.append(cover,info);(t.group==='experiments'?$('experiments-tracks'):list).append(card);cards.set(t.id,{card,play,eq});
   });
   $('collection-count').textContent=$('track-count').textContent=$('nav-count').textContent=String(list.childElementCount).padStart(2,'0');$('experiments-count').textContent=String($('experiments-tracks').childElementCount).padStart(2,'0');
@@ -327,6 +328,13 @@ const coverImages={
  }
  async function playTrack(index,{automatic=false}={}){
   if(index<0||index>=tracks.length)return;
+  if (!audioEnabled) {
+   const dialog = $('listen-on-site');
+   $('listen-title').textContent = tracks[index].title;
+   $('listen-link').href = 'https://music.annakam.ru/?track=' + encodeURIComponent(tracks[index].id);
+   if (!dialog.open) dialog.showModal();
+   return;
+  }
   pendingBackgroundTrack=null;
   clearRecovery();
   const id=++requestId;failed=false;playIntent=true;recoveryAttempts=0;pendingSeek=null;playbackState='loading';message('');setBuffer(true);
@@ -616,7 +624,7 @@ const coverImages={
   Promise.allSettled(panel.getAnimations().map(animation=>animation.finished))
    .then(()=>card.scrollIntoView({block:'center'}));
  }
- audio.src=fileFor(current);
+ if(audioEnabled) audio.src=fileFor(current);
  if(chapterFor(current)){audio.loop=repeatMode==='all';audio.currentTime=chapterFor(current).start;}
  update();updateTime();updateMedia();document.body.classList.add('enhanced');
 })();
