@@ -1,5 +1,22 @@
 (()=>{
 const box=document.querySelector('#catalog'),gate=box.querySelector('.chest'),dialog=document.querySelector('#universe'),button=dialog.querySelector('button'),canvas=dialog.querySelector('canvas'),ctx=canvas.getContext('2d'),cards=[...box.querySelectorAll('#tracks .track')];
+const footer=document.querySelector('.site-footer');
+const footerAnchor=document.createComment('site footer');
+footer.before(footerAnchor);
+const scene=document.createElement('div');
+scene.className='universe-scene';
+scene.append(canvas,button);
+dialog.prepend(scene);
+function openUniverse(){
+ dialog.append(footer);
+ dialog.showModal();
+ button.focus({preventScroll:true});
+}
+footer.querySelector('.footer-home').addEventListener('click',event=>{
+ if(!dialog.open)return;
+ event.preventDefault();
+ button.focus({preventScroll:true});
+});
 const tau=2*Math.PI,reduce=matchMedia('(prefers-reduced-motion: reduce)'),quiet=()=>reduce.matches||document.body.classList.contains('motion-off');
 const n=cards.length;
 dialog.querySelector('.tally').textContent=n+' '+(n%100>=11&&n%100<=14?'треков':n%10===1?'трек':n%10>=2&&n%10<=4?'трека':'треков');
@@ -22,7 +39,7 @@ function flare(c,x,y,r,gold){
 const rings=[[1,.28,-.26],[.84,.39,.39],[.68,.46,-.62],[.48,.61,.2]];
 function orbit(i,t){let [r,b,a]=rings[i],x=r*Math.cos(t),y=r*b*Math.sin(t);return [x*Math.cos(a)-y*Math.sin(a),x*Math.sin(a)+y*Math.cos(a)]}
 function resize(){
- seed=15;W=innerWidth;H=innerHeight;X=W/2;Y=H*(W<600?.515:.494);R=Math.min(W*.46,H*.49);
+ seed=15;W=scene.clientWidth;H=scene.clientHeight;X=W/2;Y=H*(W<600?.515:.494);R=Math.min(W*.46,H*.49);
  const d=Math.min(devicePixelRatio,1.7);canvas.width=W*d;canvas.height=H*d;ctx.setTransform(d,0,0,d,0,0);
  sky=layer(W,H);let c=sky.getContext('2d');
  for(let i=0;i<W*H/600;i++){let x=W*rand(),y=H*rand();c.fillStyle='rgba(200,232,255,'+(.15+rand()*.65)+')';let s=rand()**3*1.6+.45;c.fillRect(x,y,s,s)}
@@ -98,7 +115,7 @@ function gather(event){
  gathering=!instant;
  start=instant?null:performance.now();
  dialog.classList.remove('depart','revealing');
- dialog.showModal();
+ openUniverse();
  resize();
  // Close the original folder behind the modal, without its scroll-to-toggle.
  if(fromBottom)gate.click();
@@ -133,7 +150,7 @@ function enter(){
   window.scrollTo({top:0,behavior:'instant'});
  };
  if(quiet()){reveal();dialog.close();start=null;return}
- dialog.animate([{opacity:1},{offset:.46,opacity:1},{opacity:0}],{duration:1480});
+ scene.animate([{opacity:1},{offset:.46,opacity:1},{opacity:0}],{duration:1480});
  setTimeout(reveal,650);draw(start)
 }
 button.addEventListener('click',enter);
@@ -141,6 +158,7 @@ dialog.addEventListener('cancel',e=>{e.preventDefault();enter()});
 button.addEventListener('pointermove',e=>{tx=e.clientX/W*2-1;ty=e.clientY/H*2-1});
 dialog.addEventListener('close',()=>{
  cancelAnimationFrame(raf);
+ footerAnchor.after(footer);
  if(location.hash==='#about') document.getElementById('about')?.scrollIntoView({behavior:'instant'});
 });
 window.addEventListener('resize',()=>{if(dialog.open)resize()});
@@ -148,7 +166,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&dialog.op
 function showIntro(){
  if(dialog.open || new URLSearchParams(location.search).has('track') || !['', '#about', '#main', '#top'].includes(location.hash))return;
  dialog.classList.remove('depart','revealing');
- dialog.showModal();
+ openUniverse();
  resize();
 }
 window.addEventListener('hashchange',()=>{if(!location.hash)showIntro()});
