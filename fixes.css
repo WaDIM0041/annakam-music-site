@@ -628,7 +628,6 @@ body.is-playing .track.active .cover-play:hover{background:linear-gradient(160de
 .song-origin-link img{display:block;width:100%;height:auto;border-radius:16px;margin-bottom:8px}
 .song-origin-link:hover span,.song-origin-link:focus-visible span{text-decoration:underline;text-underline-offset:4px}
 .about .song-story p{font-size:clamp(15px,1.1vw,17px);line-height:1.6;color:#d4e2df;max-width:60ch;margin-bottom:14px}
-.about .song-story .project-links{border-top:1px solid var(--line);padding-top:12px;font-size:14px;color:#d8edb6;margin-bottom:8px}
 @media(max-width:850px){
   .about.wrap{padding-block:14px 24px}
   .about .about-content{grid-template-columns:1fr;gap:14px;max-width:530px;margin:12px auto 0}
@@ -660,3 +659,15 @@ body.is-playing .track.active .cover-play:hover{background:linear-gradient(160de
 /* Fade out the title before the lid turns edge-on. */
 #catalog .chest-title{transition:opacity .12s ease}
 #catalog:is(.is-open,.chest-closing) .chest-title{opacity:0}
+
+/* Ссылки на проекты рядом с makanna в футере. */
+.site-footer .footer-left{display:flex;align-items:center;gap:14px 22px;flex-wrap:wrap;min-width:0}
+.site-footer .footer-links{display:flex;flex-direction:column;align-items:flex-start;gap:7px}
+.site-footer .footer-links a{color:#ffd879;font-size:10px;font-weight:700;letter-spacing:.05em;line-height:1.25;text-decoration:none;white-space:nowrap;transition:color var(--fast),transform var(--fast)}
+.site-footer .footer-links a:hover{color:#fff2c7;transform:translateX(2px)}
+.site-footer .footer-links a:focus-visible{outline:2px solid #ffd879;outline-offset:4px;border-radius:2px}
+@media(max-width:600px){
+ .site-footer .footer-left{flex-direction:column;align-items:center;gap:10px}
+ .site-footer .footer-links{flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 14px}
+ .site-footer .footer-links a{font-size:9px}
+}
