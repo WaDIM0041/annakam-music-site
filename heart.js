@@ -170,5 +170,8 @@ function showIntro(){
  resize();
 }
 window.addEventListener('hashchange',()=>{if(!location.hash)showIntro()});
-showIntro();
+try{showIntro()}finally{
+ document.documentElement.classList.add('universe-ready');
+ document.documentElement.classList.remove('intro-boot');
+}
 })();
