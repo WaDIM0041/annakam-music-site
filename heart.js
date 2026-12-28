@@ -12,11 +12,17 @@ function openUniverse(){
  dialog.showModal();
  button.focus({preventScroll:true});
 }
-footer.querySelector('.footer-home').addEventListener('click',event=>{
- if(!dialog.open)return;
+document.querySelectorAll('.footer-home,.floating-home,.studio-brand[href="#"]').forEach(link=>link.addEventListener('click',event=>{
+ if(dialog.open){
+  if(!link.closest('#universe'))return;
+  event.preventDefault();
+  button.focus({preventScroll:true});
+  return;
+ }
  event.preventDefault();
- button.focus({preventScroll:true});
-});
+ if(location.hash) history.replaceState(null,'',location.pathname+location.search);
+ window.scrollTo({top:0,behavior:quiet()?'auto':'smooth'});
+}));
 const tau=2*Math.PI,reduce=matchMedia('(prefers-reduced-motion: reduce)'),quiet=()=>reduce.matches||document.body.classList.contains('motion-off');
 const n=cards.length;
 dialog.querySelector('.tally').textContent=n+' '+(n%100>=11&&n%100<=14?'треков':n%10===1?'трек':n%10>=2&&n%10<=4?'трека':'треков');
@@ -169,7 +175,6 @@ function showIntro(){
  openUniverse();
  resize();
 }
-window.addEventListener('hashchange',()=>{if(!location.hash)showIntro()});
 try{showIntro()}finally{
  document.documentElement.classList.add('universe-ready');
  document.documentElement.classList.remove('intro-boot');
