@@ -26,7 +26,7 @@ document.querySelectorAll('.footer-home,.floating-home,.studio-brand[href="#"]')
 const tau=2*Math.PI,reduce=matchMedia('(prefers-reduced-motion: reduce)'),quiet=()=>reduce.matches||document.body.classList.contains('motion-off');
 const n=cards.length;
 dialog.querySelector('.tally').textContent=n+' '+(n%100>=11&&n%100<=14?'треков':n%10===1?'трек':n%10>=2&&n%10<=4?'трека':'треков');
-let W,H,R,RX,X,Y,px=0,py=0,tx=0,ty=0,seed=12,raf,last=0,start=null,sky,galaxy;
+let W,H,R,X,Y,px=0,py=0,tx=0,ty=0,seed=12,raf,last=0,start=null,sky,galaxy;
 const rand=()=>((seed=seed*16807%2147483647)/2147483647);
 function layer(w,h){let c=document.createElement('canvas');c.width=w;c.height=h;return c}
 function glow(c,x,y,r,color,strength=1){
@@ -45,7 +45,7 @@ function flare(c,x,y,r,gold){
 const rings=[[1,.28,-.26],[.84,.39,.39],[.68,.46,-.62],[.48,.61,.2]];
 function orbit(i,t){let [r,b,a]=rings[i],x=r*Math.cos(t),y=r*b*Math.sin(t);return [x*Math.cos(a)-y*Math.sin(a),x*Math.sin(a)+y*Math.cos(a)]}
 function resize(){
- seed=15;W=scene.clientWidth;H=scene.clientHeight;X=W/2;Y=H*(W<600?.515:.494);R=Math.min(W*.46,H*.49);RX=W*.52;
+ seed=15;W=scene.clientWidth;H=scene.clientHeight;X=W/2;Y=H*(W<600?.515:.494);R=Math.min(W*.46,H*.49);
  const d=Math.min(devicePixelRatio,1.7);canvas.width=W*d;canvas.height=H*d;ctx.setTransform(d,0,0,d,0,0);
  sky=layer(W,H);let c=sky.getContext('2d');
  for(let i=0;i<W*H/600;i++){let x=W*rand(),y=H*rand();c.fillStyle='rgba(200,232,255,'+(.15+rand()*.65)+')';let s=rand()**3*1.6+.45;c.fillRect(x,y,s,s)}
@@ -71,19 +71,17 @@ function draw(now){
  ctx.clearRect(0,0,W,H);ctx.drawImage(sky,0,0);
  ctx.save();ctx.translate(X+px*10,Y+py*8);ctx.globalCompositeOperation='lighter';
  ctx.save();ctx.rotate(Math.sin(t*.16)*.09);ctx.scale(k,k);ctx.globalAlpha=1-burst;
- ctx.drawImage(galaxy,-RX*1.2,-R*.8,RX*2.4,R*1.6);
+ ctx.drawImage(galaxy,-R*1.2,-R*.8,R*2.4,R*1.6);
  for(let i=0;i<4;i++){
-  ctx.lineWidth=.85;ctx.strokeStyle=i%2?'#ffcd8299':'#8de6ff88';ctx.beginPath();
-  for(let q=0;q<=96;q++){const [x,y]=orbit(i,q/96*tau);q?ctx.lineTo(x*RX,y*R):ctx.moveTo(x*RX,y*R);}
-  ctx.stroke();
+  let [r,b,a]=rings[i];ctx.lineWidth=.85;ctx.strokeStyle=i%2?'#ffcd8299':'#8de6ff88';ctx.beginPath();ctx.ellipse(0,0,R*r,R*r*b,a,0,tau);ctx.stroke();
  }
  const points=[];
  for(let j=0;j<n;j++){
   const i=j%4,m=Math.ceil((n-i)/4),angle=(Math.floor(j/4)+.19*i)*tau/m+t*(i%2?-.048:.034)*(1+i*.36);
-  const [x,y]=orbit(i,angle);points.push([x*RX,y*R])
+  const [x,y]=orbit(i,angle);points.push([x*R,y*R])
  }
  ctx.strokeStyle='#aeecff38';ctx.lineWidth=.8;
- points.forEach(([x,y],j)=>{if(j%4===3)return;let [u,v]=points[j+1]||[0,0];if(Math.hypot(u-x,v-y)<RX*.53){ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(u,v);ctx.stroke()}});
+ points.forEach(([x,y],j)=>{if(j%4===3)return;let [u,v]=points[j+1]||[0,0];if(Math.hypot(u-x,v-y)<R*.53){ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(u,v);ctx.stroke()}});
  points.forEach(([x,y],j)=>flare(ctx,x,y,(Math.min(R/110,4.6)+1.2)*(.76+.25*Math.sin(j*3.7)+.18*Math.sin(t*1.8+j*4)),j%2));
  ctx.restore();
  let pulse=1+.07*Math.sin(t*2),size=Math.max(36,R*.166)*pulse;
