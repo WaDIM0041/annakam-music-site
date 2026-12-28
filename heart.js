@@ -10,6 +10,8 @@ dialog.prepend(scene);
 function openUniverse(){
  dialog.append(footer);
  dialog.showModal();
+ document.documentElement.classList.add('universe-ready');
+ document.documentElement.classList.remove('intro-boot');
  button.focus({preventScroll:true});
 }
 document.querySelectorAll('.footer-home,.floating-home,.studio-brand[href="#"]').forEach(link=>link.addEventListener('click',event=>{
