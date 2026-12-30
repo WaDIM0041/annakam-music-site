@@ -35,7 +35,7 @@
  });
  const tracks=[
   {"id":"novyy-god-v-oknakh-vadim-remix","title":"50 - Новый год. Вот-вот… от Вадима","file":"audio/novyy-god-v-oknakh-vadim-remix.mp3","cover":"novyy-god-vot-vot-ot-vadima","fullCover":"assets/covers/novyy-god-vot-vot-ot-vadima.webp","trackNumber":50,"word":"","tag":"makanna · TRACK 50 · ОПЕРА ВСЕЛЕННОЙ","description":"Друзья, поздравляю всех с наступающим Новым годом! 🎄✨ Желаю всем здоровья и любви ❤️ Это самое главное, а всё остальное придёт. Давайте верить, как в детстве, в чудо и Деда Мороза 🎅, загадывать желания в новогоднюю ночь 🌟 И всё у нас будет отлично и хорошо! С праздником! 🎉 Вадим","duration":280.0135},
-  {"id":"spoy-ey-ryzhiy-kot-remix","title":"55 - Спой ей, рыжий кот — Remix","file":"audio/spoy-ey-ryzhiy-kot-remix.mp3","cover":"spoy-ey-ryzhiy-kot-remix","fullCover":"assets/covers/spoy-ey-ryzhiy-kot-remix.webp","trackNumber":55,"word":"","tag":"makanna · TRACK 55 · ОПЕРА ВСЕЛЕННОЙ","description":"Альтернативная версия той же зимней истории с более выразительной вокальной подачей. От одиночества и ожидания волшебства к маленькому чуду в канун Нового года.","duration":223.1735},
+  {"id":"spoy-ey-ryzhiy-kot-remix","title":"55 - Спой ей, рыжий кот — Remix","file":"audio/spoy-ey-ryzhiy-kot-remix.mp3","cover":"spoy-ey-ryzhiy-kot-remix","fullCover":"assets/covers/spoy-ey-ryzhiy-kot-remix.webp?v=8960d783","trackNumber":55,"word":"","tag":"makanna · TRACK 55 · ОПЕРА ВСЕЛЕННОЙ","description":"Альтернативная версия той же зимней истории с более выразительной вокальной подачей. От одиночества и ожидания волшебства к маленькому чуду в канун Нового года.","duration":223.1735},
   {"id":"ty-odna-v2","title":"51 - Ты одна во всей вселенной — звезда в2","file":"audio/ty-odna-v2.mp3","cover":"ty-odna-v2","fullCover":"assets/covers/ty-odna-v2.webp","trackNumber":51,"word":"","tag":"makanna · TRACK 51 · ОПЕРА ВСЕЛЕННОЙ","description":"Рассвет скользит по краю одеяла, и город просыпается для нас. Сквозь сотни версий и сотни лет я узнаю твой тихий, лёгкий свет: ты одна во всей Вселенной, звезда, что озаряет путь издалека. Утренняя песня makanna о надежде, поиске и ожидании встречи.","duration":332.3335},
   {"id":"na-dvortsovoy-sneg-idet","title":"56 - На Дворцовой снег идёт — версия 1.1","file":"audio/na-dvortsovoy-sneg-idet.mp3","cover":"na-dvortsovoy-sneg-idet","fullCover":"assets/covers/na-dvortsovoy-sneg-idet.webp","trackNumber":56,"word":"","tag":"makanna · TRACK 56 · ОПЕРА ВСЕЛЕННОЙ","description":"Новогодний электронный вальс о мгновении, когда время замирает. Мелодия баяна, чистая гитара, атмосферные синтезаторы и праздничный финал переносят слушателя на заснеженную Дворцовую площадь.","duration":279.7335},
   {"id":"december-warm-lights","title":"29 - Декабрь (женский вокал)","file":"audio/december-warm-lights.mp3","cover":"december-warm-lights","trackNumber":29,"group":"experiments","word":"","tag":"makanna · TRACK 29 · WINTER TRANCE · 108 BPM","description":"Зимняя композиция о декабре, тёплом свете окон и вечернем Петербурге.","duration":247.0135},
@@ -108,7 +108,7 @@ function renderQueue(){
   });
 }
 const coverImages={
-  'spoy-ey-ryzhiy-kot-remix':'assets/covers/spoy-ey-ryzhiy-kot-remix.webp',
+  'spoy-ey-ryzhiy-kot-remix':'assets/covers/spoy-ey-ryzhiy-kot-remix.webp?v=8960d783',
   'na-dvortsovoy-sneg-idet':'assets/covers/na-dvortsovoy-sneg-idet.webp',
   'teplo-chto-stalo-rodnym':'assets/covers/teplo-chto-stalo-rodnym.webp',
   'na-yavu':'assets/covers/na-yavu.webp',
