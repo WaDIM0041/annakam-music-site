@@ -567,6 +567,12 @@ body:not(.is-playing) .sound-core{--star-energy:0}
 .cover.teplo-chto-stalo-rodnym {background:#071c24 url("assets/covers/teplo-chto-stalo-rodnym-wide.webp") center / cover no-repeat}
 .cover.teplo-chto-stalo-rodnym .cover-art {object-fit:contain;background-color:transparent!important}
 
+.cover.spoy-ey-ryzhiy-kot-remix {background:#071c24 url("assets/covers/spoy-ey-ryzhiy-kot-remix-wide.webp") center / cover no-repeat}
+.cover.spoy-ey-ryzhiy-kot-remix .cover-art {object-fit:contain;background-color:transparent!important}
+
+.cover.na-dvortsovoy-sneg-idet {background:#071c24 url("assets/covers/na-dvortsovoy-sneg-idet-wide.webp") center / cover no-repeat}
+.cover.na-dvortsovoy-sneg-idet .cover-art {object-fit:contain;background-color:transparent!important}
+
 /* Описание: обрезка до 4 строк и «Читать полностью» для длинного текста. */
 .track-description{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;white-space:pre-line}
 .track-description.is-expanded{display:block;overflow:visible;-webkit-line-clamp:unset}
