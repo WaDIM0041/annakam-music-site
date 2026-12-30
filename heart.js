@@ -108,43 +108,9 @@ function draw(now){
 let gathering=false;
 function gather(event){
  if(dialog.open || !box.classList.contains('is-open'))return;
- // Only an explicit close returns to the stars. Switching folders stays inline.
- const fromBottom=event.currentTarget!==gate;
- if(fromBottom)event.stopImmediatePropagation();
- const instant=quiet();
- const covers=instant?[]:cards.flatMap(card=>{
-  if(card.hidden)return [];
-  const img=card.querySelector('.cover-art');
-  if(!img)return [];
-  const rect=img.getBoundingClientRect();
-  return rect.width && rect.bottom>0 && rect.top<innerHeight && img.naturalWidth ? [{img,rect}] : [];
- });
- px=py=tx=ty=0;
- gathering=!instant;
- start=instant?null:performance.now();
- dialog.classList.remove('depart','revealing');
- openUniverse();
- resize();
- // Close the original folder behind the modal, without its scroll-to-toggle.
- if(fromBottom)gate.click();
- window.scrollTo({top:0,behavior:'instant'});
- if(instant)return;
- canvas.animate([{opacity:0},{opacity:1}],{duration:420});
- button.animate([{opacity:0},{offset:.55,opacity:0},{opacity:1}],{duration:1360});
- covers.forEach(({img,rect},i)=>{
-  const ghost=img.cloneNode(false);
-  ghost.className='returning-cover';
-  ghost.loading='eager';
-  Object.assign(ghost.style,{left:rect.left+'px',top:rect.top+'px',width:rect.width+'px',height:rect.height+'px'});
-  dialog.append(ghost);
-  const x=X-rect.left-rect.width/2,y=Y-rect.top-rect.height/2;
-  const flight=ghost.animate([
-   {transform:'none',opacity:1},
-   {offset:.67,transform:'translate('+(x*.73+(i%2?34:-34))+'px,'+y*.73+'px) scale(.24) rotate('+(i%2?14:-14)+'deg)',opacity:.95},
-   {transform:'translate('+x+'px,'+y+'px) scale(.015)',opacity:0}
-  ],{duration:710,delay:Math.min(90,i*35),easing:'cubic-bezier(.36,0,.62,1)',fill:'both'});
-  flight.finished.finally(()=>ghost.remove());
- });
+ event.preventDefault();
+ event.stopImmediatePropagation();
+ location.reload();
 }
 gate.addEventListener('click',gather,true);
 box.querySelector('.folder-close').addEventListener('click',gather,true);

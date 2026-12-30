@@ -36,8 +36,8 @@
  const tracks=[
   {"id":"novyy-god-v-oknakh-vadim-remix","title":"50 - Новый год. Вот-вот… от Вадима","file":"audio/novyy-god-v-oknakh-vadim-remix.mp3","cover":"novyy-god-vot-vot-ot-vadima","fullCover":"assets/covers/novyy-god-vot-vot-ot-vadima.webp","trackNumber":50,"word":"","tag":"makanna · TRACK 50 · ОПЕРА ВСЕЛЕННОЙ","description":"Друзья, поздравляю всех с наступающим Новым годом! 🎄✨ Желаю всем здоровья и любви ❤️ Это самое главное, а всё остальное придёт. Давайте верить, как в детстве, в чудо и Деда Мороза 🎅, загадывать желания в новогоднюю ночь 🌟 И всё у нас будет отлично и хорошо! С праздником! 🎉 Вадим","duration":280.0135},
   {"id":"spoy-ey-ryzhiy-kot-remix","title":"55 - Спой ей, рыжий кот — Remix","file":"audio/spoy-ey-ryzhiy-kot-remix.mp3","cover":"spoy-ey-ryzhiy-kot-remix","fullCover":"assets/covers/spoy-ey-ryzhiy-kot-remix.webp","trackNumber":55,"word":"","tag":"makanna · TRACK 55 · ОПЕРА ВСЕЛЕННОЙ","description":"Альтернативная версия той же зимней истории с более выразительной вокальной подачей. От одиночества и ожидания волшебства к маленькому чуду в канун Нового года.","duration":223.1735},
-  {"id":"na-dvortsovoy-sneg-idet","title":"56 - На Дворцовой снег идёт — версия 1.1","file":"audio/na-dvortsovoy-sneg-idet.mp3","cover":"na-dvortsovoy-sneg-idet","fullCover":"assets/covers/na-dvortsovoy-sneg-idet.webp","trackNumber":56,"word":"","tag":"makanna · TRACK 56 · ОПЕРА ВСЕЛЕННОЙ","description":"Новогодний электронный вальс о мгновении, когда время замирает. Мелодия баяна, чистая гитара, атмосферные синтезаторы и праздничный финал переносят слушателя на заснеженную Дворцовую площадь.","duration":279.7335},
   {"id":"ty-odna-v2","title":"51 - Ты одна во всей вселенной — звезда в2","file":"audio/ty-odna-v2.mp3","cover":"ty-odna-v2","fullCover":"assets/covers/ty-odna-v2.webp","trackNumber":51,"word":"","tag":"makanna · TRACK 51 · ОПЕРА ВСЕЛЕННОЙ","description":"Рассвет скользит по краю одеяла, и город просыпается для нас. Сквозь сотни версий и сотни лет я узнаю твой тихий, лёгкий свет: ты одна во всей Вселенной, звезда, что озаряет путь издалека. Утренняя песня makanna о надежде, поиске и ожидании встречи.","duration":332.3335},
+  {"id":"na-dvortsovoy-sneg-idet","title":"56 - На Дворцовой снег идёт — версия 1.1","file":"audio/na-dvortsovoy-sneg-idet.mp3","cover":"na-dvortsovoy-sneg-idet","fullCover":"assets/covers/na-dvortsovoy-sneg-idet.webp","trackNumber":56,"word":"","tag":"makanna · TRACK 56 · ОПЕРА ВСЕЛЕННОЙ","description":"Новогодний электронный вальс о мгновении, когда время замирает. Мелодия баяна, чистая гитара, атмосферные синтезаторы и праздничный финал переносят слушателя на заснеженную Дворцовую площадь.","duration":279.7335},
   {"id":"december-warm-lights","title":"29 - Декабрь (женский вокал)","file":"audio/december-warm-lights.mp3","cover":"december-warm-lights","trackNumber":29,"group":"experiments","word":"","tag":"makanna · TRACK 29 · WINTER TRANCE · 108 BPM","description":"Зимняя композиция о декабре, тёплом свете окон и вечернем Петербурге.","duration":247.0135},
   {"id":"novyy-god-idet-remix","title":"49 - Новый год идет (Remix)","file":"audio/novyy-god-idet-remix.mp3","cover":"novyy-god-idet-remix","fullCover":"assets/covers/novyy-god-idet-remix.webp","trackNumber":49,"group":"experiments","word":"","tag":"makanna · TRACK 49 · ОПЕРА ВСЕЛЕННОЙ","description":"За ночь снег укрыл наш двор, в витринах блестят следы, под пальто — свёрток в ленте. Праздничная песня makanna о даре зимы, тёплом свете в окнах и ожидании Нового года.","duration":254.4135},
   {"id":"novyy-god-vot-vot-ot-vadima","title":"50 - Новый год. Вот-вот… от Вадима","file":"audio/novyy-god-vot-vot-ot-vadima.mp3","cover":"novyy-god-vot-vot-ot-vadima","fullCover":"assets/covers/novyy-god-vot-vot-ot-vadima.webp","trackNumber":50,"group":"experiments","word":"","tag":"makanna · TRACK 50 · ОПЕРА ВСЕЛЕННОЙ","description":"Друзья, поздравляю всех с наступающим Новым годом! 🎄✨ Желаю всем здоровья и любви ❤️ Это самое главное, а всё остальное придёт. Давайте верить, как в детстве, в чудо и Деда Мороза 🎅, загадывать желания в новогоднюю ночь 🌟 И всё у нас будет отлично и хорошо! С праздником! 🎉 Вадим","duration":216.3335},
@@ -463,23 +463,74 @@ const coverImages={
  window.addEventListener('pageshow',reconcilePlayback);
  const coverDialog=document.createElement('dialog');coverDialog.className='cover-dialog';coverDialog.setAttribute('aria-label','Просмотр обложки');coverDialog.innerHTML='<button type="button" class="cover-close" aria-label="Закрыть">×</button><img alt="">';document.body.append(coverDialog);coverDialog.querySelector('button').addEventListener('click',()=>coverDialog.close());coverDialog.addEventListener('click',e=>{if(e.target===coverDialog)coverDialog.close();});function openCover(src,title){coverDialog.querySelector('img').src=src;coverDialog.querySelector('img').alt='Обложка: '+title;coverDialog.showModal();}
  const player=document.querySelector('.player');
+ function revealCurrentTrack(){
+  const t=tracks[current];if(!t)return;
+  const entry=cards.get(t.id);if(!entry)return;
+  const {card}=entry;
+  if(card.hidden){search.value='';filter();}
+  if(!queue.hidden)showQueue(false);
+  const folder=$(trackGroup(t)==='experiments'?'experiments':'catalog');
+  const scrollToCard=()=>{
+   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+   const playerOpen=!player.classList.contains('player-hidden');
+   const playerTop=playerOpen?player.getBoundingClientRect().top:window.innerHeight;
+   const rect=card.getBoundingClientRect();
+   const usable=Math.max(180,playerTop);
+   const top=Math.max(0,window.scrollY+rect.top-Math.max(16,(usable-rect.height)/2));
+   window.scrollTo({top,behavior:reduce?'auto':'smooth'});
+   card.classList.remove('is-return-target');
+   void card.offsetWidth;
+   card.classList.add('is-return-target');
+   clearTimeout(revealCurrentTrack.timer);
+   revealCurrentTrack.timer=setTimeout(()=>card.classList.remove('is-return-target'),1900);
+  };
+  if(!folder.classList.contains('is-open')){
+   setFolder(folder,true);
+   const panel=folder.querySelector('.folder-panel');
+   if(panel){panel.getBoundingClientRect();Promise.allSettled(panel.getAnimations().map(a=>a.finished)).then(scrollToCard);return;}
+  }
+  scrollToCard();
+ }
 
+ const playerDock=document.querySelector('.floating-player-dock');
  const playerShortcut=document.querySelector('.floating-player');
+ const floatingReturn=document.querySelector('.floating-player-return');
+ function closePlayerMenu(){if(playerDock)playerDock.classList.remove('is-menu-open');}
  function hidePlayer(){
   player.classList.add('player-hidden');
   playerShortcut.setAttribute('aria-expanded','false');
   playerShortcut.setAttribute('aria-label','Открыть плеер');
+  closePlayerMenu();
   if(!queue.hidden)showQueue(false);
  }
  function showPlayer(){
   player.classList.remove('player-hidden');
   playerShortcut.setAttribute('aria-expanded','true');
   playerShortcut.setAttribute('aria-label','Свернуть плеер');
+  closePlayerMenu();
  }
  playerShortcut.addEventListener('click',()=>{
-  if(player.classList.contains('player-hidden'))showPlayer();
-  else hidePlayer();
+  if(player.classList.contains('player-hidden')){
+   if(matchMedia('(hover: none), (pointer: coarse)').matches&&!playerDock.classList.contains('is-menu-open')){playerDock.classList.add('is-menu-open');return;}
+   showPlayer();
+  }else hidePlayer();
  });
+ function clearFloatingAfterAction(){if(playerDock)playerDock.classList.remove('is-after-action');}
+ if(floatingReturn)floatingReturn.addEventListener('click',()=>{
+  closePlayerMenu();
+  if(playerDock)playerDock.classList.add('is-after-action');
+  if(document.activeElement instanceof HTMLElement)document.activeElement.blur();
+  revealCurrentTrack();
+ });
+ playerDock.addEventListener('pointerenter',clearFloatingAfterAction);
+ playerDock.addEventListener('pointerleave',clearFloatingAfterAction);
+ const playerReturn=$('player-return');
+ if(playerReturn)playerReturn.addEventListener('click',revealCurrentTrack);
+ document.addEventListener('click',event=>{
+  if(!playerDock.classList.contains('is-menu-open')||playerDock.contains(event.target))return;
+  closePlayerMenu();
+ });
+ $('player-collapse').addEventListener('click',()=>{hidePlayer();playerDock.classList.add('is-after-action');playerShortcut.focus({preventScroll:true});});
  $('player-collapse').addEventListener('click',()=>{hidePlayer();playerShortcut.focus({preventScroll:true});});
  let playerSwipe=null;
  player.addEventListener('pointerdown',event=>{
@@ -503,7 +554,8 @@ const coverImages={
   const floating=heroSphere.classList.contains('sphere-floating');
   const anchor=floating?sphereSlot:heroSphere;
   const shouldFloat=anchor.getBoundingClientRect().top<=16;
-  playerShortcut.classList.toggle('is-visible',shouldFloat);
+  playerDock.classList.toggle('is-visible',shouldFloat);
+  if(!shouldFloat)closePlayerMenu();
   if(floating===shouldFloat)return;
   const before=heroSphere.getBoundingClientRect();
   if(shouldFloat){
