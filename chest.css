@@ -323,3 +323,76 @@ body:has(#catalog.is-open) .cloud-head .chest-well {
 @media (prefers-reduced-motion: reduce) {
   .cloud-head .chest::before { transition: none; }
 }
+
+
+/* Компактное полупрозрачное облако 2× кнопки и прозрачная контурная кнопка закрытия. */
+.cloud-head { display: flex; justify-content: center; margin-top: 0; }
+.cloud-head h2 { flex: 0 1 auto; }
+.cloud-head .chest {
+  width: min(92vw, 522px);
+  min-height: 96px;
+  margin-inline: auto;
+}
+.cloud-head .chest-well { opacity: .58; }
+.cloud-head .chest::before { opacity: .55; filter: blur(24px); }
+.cloud-head .chest:hover::before { opacity: .74; transform: scale(1.03, 1.06); }
+
+.cloud-head .chest .chest-return {
+  min-height: 0;
+  padding: 0;
+  gap: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 1px rgba(232, 255, 247, .94);
+  text-shadow: 0 0 6px rgba(146, 241, 220, .8), 0 0 16px rgba(90, 215, 198, .5);
+  filter: drop-shadow(0 0 5px rgba(140, 238, 218, .45));
+  font: 600 14px/1.2 Manrope, sans-serif;
+  letter-spacing: .04em;
+  transition: opacity .45s ease, transform .55s cubic-bezier(.2,.75,.25,1), filter .35s ease;
+  animation: none;
+}
+.cloud-head .chest .chest-return::after { display: none; }
+body:has(#catalog.is-open) .cloud-head .chest .chest-return {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+  animation: chest-outline-breathe 3.2s ease-in-out infinite alternate;
+}
+body:has(#catalog.is-open) .cloud-head .chest:is(:hover, :focus-visible) .chest-return {
+  border-color: transparent;
+  box-shadow: none;
+  -webkit-text-stroke-color: #f4fffc;
+  filter: drop-shadow(0 0 9px rgba(190, 255, 241, .88));
+}
+@keyframes chest-outline-breathe {
+  from {
+    filter: drop-shadow(0 0 4px rgba(140, 238, 218, .4));
+    text-shadow: 0 0 5px rgba(146, 241, 220, .65), 0 0 13px rgba(90, 215, 198, .4);
+  }
+  to {
+    filter: drop-shadow(0 0 9px rgba(160, 246, 228, .76));
+    text-shadow: 0 0 8px rgba(190, 255, 241, .92), 0 0 22px rgba(90, 215, 198, .7);
+  }
+}
+@media (max-width: 650px) {
+  .cloud-head { margin-top: 0; }
+  .cloud-head .chest { width: min(92vw, 420px); min-height: 96px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body:has(#catalog.is-open) .cloud-head .chest .chest-return { animation: none; }
+}
+
+/* Мягкое открытие Вселенной: обратный порядок закрытия — сначала облако, затем каталог и обложки. */
+body:has(#catalog.chest-opening.is-open) #catalog > .folder-panel { transition-delay: 460ms; }
+body:has(#catalog.chest-opening.is-open) #catalog .catalog::before { transition-delay: 560ms; }
+body:has(#catalog.chest-opening.is-open) #catalog .folder-items .track { transition-delay: 520ms; }
+body:has(#catalog.chest-opening.is-open) .cloud-head .chest-stars { transition-delay: 460ms; }
+body:has(#catalog.chest-opening.is-open) .cloud-head .chest .chest-return { transition-delay: 1080ms; }

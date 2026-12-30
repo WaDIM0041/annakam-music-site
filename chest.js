@@ -29,23 +29,33 @@
  });
  chest.addEventListener('pointerleave',()=>{pointer=null;if(!frame)frame=requestAnimationFrame(attract)});
  const flights=new Set();
- let closingTimer=0, revealTimer=0;
+ let closingTimer=0, revealTimer=0, openingTimer=0;
  function clearFlights(){for(const flight of flights){flight.cancel()}flights.clear()}
  folder.addEventListener('chest-toggle',e=>{
   clearFlights();
   clearTimeout(closingTimer);
   clearTimeout(revealTimer);
+  clearTimeout(openingTimer);
   const open=e.detail;
-  if(open)folder.classList.remove('chest-closing','chest-lowering');
-  else if(animated()){
-   closingTimer=setTimeout(()=>{
-    folder.classList.add('chest-lowering');
-    revealTimer=setTimeout(()=>{
-     folder.classList.remove('chest-closing','chest-lowering');
-     wake();
-    },850);
-   },1250);
-  }else folder.classList.remove('chest-closing','chest-lowering');
+  if(open){
+   folder.classList.remove('chest-closing','chest-lowering','chest-opening');
+   if(animated()){
+    folder.getBoundingClientRect();
+    folder.classList.add('chest-opening');
+    openingTimer=setTimeout(()=>folder.classList.remove('chest-opening'),2200);
+   }
+  }else{
+   folder.classList.remove('chest-opening');
+   if(animated()){
+    closingTimer=setTimeout(()=>{
+     folder.classList.add('chest-lowering');
+     revealTimer=setTimeout(()=>{
+      folder.classList.remove('chest-closing','chest-lowering');
+      wake();
+     },850);
+    },1250);
+   }else folder.classList.remove('chest-closing','chest-lowering');
+  }
   wake();
   chest.setAttribute('aria-label',open?'Закрыть Вселенную Звука':'Открыть Вселенную Звука');
   if(!animated())return;
@@ -60,7 +70,7 @@
    const path=[{transform:'rotate('+chip.style.getPropertyValue('--r')+')',opacity:0},
     {offset:.18,opacity:.95},
     {transform:'translate('+(dest.left-src.left)+'px,'+(dest.top-src.top)+'px) scale('+dest.width/src.width+','+dest.height/src.height+')',opacity:0}];
-   const flight=ghost.animate(path,{duration:740,delay:i*28,easing:'cubic-bezier(.25,.7,.25,1)',direction:open?'normal':'reverse',fill:'both'});
+   const flight=ghost.animate(path,{duration:open?760:740,delay:open?660+i*24:i*28,easing:'cubic-bezier(.25,.7,.25,1)',direction:open?'normal':'reverse',fill:'both'});
    flights.add(flight);
    flight.finished.catch(()=>{}).finally(()=>{ghost.remove();flights.delete(flight)});
   });
