@@ -1,5 +1,5 @@
 (()=>{
-const box=document.querySelector('#catalog'),gate=box.querySelector('.chest'),dialog=document.querySelector('#universe'),button=dialog.querySelector('button'),canvas=dialog.querySelector('canvas'),ctx=canvas.getContext('2d'),cards=[...box.querySelectorAll('#tracks .track')];
+const box=document.querySelector('#catalog'),gate=document.querySelector('.cloud-head .chest')||box.querySelector('.chest'),dialog=document.querySelector('#universe'),button=dialog.querySelector('button'),canvas=dialog.querySelector('canvas'),ctx=canvas.getContext('2d'),cards=[...box.querySelectorAll('#tracks .track')];
 const footer=document.querySelector('.site-footer');
 const footerAnchor=document.createComment('site footer');
 footer.before(footerAnchor);

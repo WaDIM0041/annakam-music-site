@@ -562,12 +562,13 @@ const coverImages={
   sphereSwipeClickUntil=0;event.preventDefault();event.stopImmediatePropagation();
  },true);
  const search=$('search');
+ const folderToggle=folder=>folder.id==='catalog'?(document.querySelector('.cloud-head .chest')||folder.querySelector('.folder-toggle')):folder.querySelector('.folder-toggle');
  function setFolder(folder, open) {
   if (open) {
    const previous=folder.parentElement.querySelector('.media-folder.is-open');
    if (previous && previous!==folder) setFolder(previous,false);
   }
-  const toggle = folder.querySelector('.folder-toggle');
+  const toggle = folderToggle(folder);
   toggle.setAttribute('aria-expanded', String(open));
   folder.querySelector('.folder-panel').inert = !open;
   if(folder.id==='catalog' && !open && folder.classList.contains('is-open'))folder.classList.add('chest-closing');
@@ -575,7 +576,7 @@ const coverImages={
   if(folder.id==='catalog')folder.dispatchEvent(new CustomEvent('chest-toggle',{detail:open}));
  }
  document.querySelectorAll('.media-folder').forEach(folder => {
-  const toggle = folder.querySelector('.folder-toggle');
+  const toggle = folderToggle(folder);
   toggle.addEventListener('click', () => setFolder(folder, !folder.classList.contains('is-open')));
   folder.querySelector('.folder-close').addEventListener('click', () => {
    toggle.focus({preventScroll:true});
@@ -588,14 +589,14 @@ const coverImages={
   const folder = target?.closest('.media-folder');
   if (folder) {
    setFolder(folder, true);
-   if (target===folder) folder.querySelector('.folder-toggle').scrollIntoView({block:'center'});
+   if (target===folder) folderToggle(folder).scrollIntoView({block:'center'});
   }
  }
  window.addEventListener('hashchange', revealFolderAnchor);
  document.querySelectorAll('a[href="#catalog"]').forEach(link=>link.addEventListener('click',()=>{
   const folder=$('catalog');
   setFolder(folder,true);
-  folder.querySelector('.folder-toggle').scrollIntoView({block:'center'});
+  folderToggle(folder).scrollIntoView({block:'center'});
  }));
  $('experiment-results').addEventListener('click', () => {
   setFolder($('experiments'), true);

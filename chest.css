@@ -1,5 +1,5 @@
 
-#catalog .chest {display:block;position:relative;isolation:isolate;perspective:800px;min-height:148px;padding:0;border-radius:18px;border:1px solid #8b9b93;background:linear-gradient(145deg,#405456,#102429 12%,#061013 76%,#475855);box-shadow:inset 0 -8px 0 #192c2e,inset 0 -10px 1px #7c8b78,0 6px 14px #010b1190;animation:none}
+.cloud-head .chest {display:block;position:relative;isolation:isolate;perspective:800px;min-height:148px;padding:0;border-radius:18px;border:1px solid #8b9b93;background:linear-gradient(145deg,#405456,#102429 12%,#061013 76%,#475855);box-shadow:inset 0 -8px 0 #192c2e,inset 0 -10px 1px #7c8b78,0 6px 14px #010b1190;animation:none}
 .chest-well,.chest-lid {position:absolute;inset:6px 6px 15px;border-radius:12px}
 .chest-well {overflow:hidden;background:radial-gradient(ellipse at 52% 76%,#346361,#0b2229 73%);box-shadow:inset 0 5px 16px #010607}
 .chest-chip {position:absolute;width:23%;height:62%;left:var(--x);top:var(--y);transform:translate(var(--pull-x,0px),var(--pull-y,0px)) rotate(var(--r));transition:transform .34s ease-out,opacity .45s;pointer-events:none}
@@ -10,10 +10,10 @@
 .chest-title {font:italic clamp(17px,2.3vw,32px)/1.03 Georgia,serif;color:#fffae6;text-shadow:0 2px 5px #001419}
 .chest-action {font:600 clamp(10px,1vw,13px)/1.2 Manrope,sans-serif;background:#0a2022e8;border:1px solid #c4ddba84;border-radius:18px;padding:5px 10px;color:#eef7dd}
 .chest-latch {position:absolute;bottom:5px;left:42%;width:16%;height:5px;border-radius:3px;background:linear-gradient(90deg,#687f75,#dbddc6,#667e72)}
-#catalog.is-open .chest-lid {transform:rotateX(77deg);opacity:.68}
-#catalog.is-open .chest-chip {opacity:0}
+body:has(#catalog.is-open) .chest-lid {transform:rotateX(77deg);opacity:.68}
+body:has(#catalog.is-open) .chest-chip {opacity:0}
 .chest-return {position:absolute;inset:40% 0 auto;color:#edfae8;font:500 14px Manrope,sans-serif;opacity:0}
-#catalog.is-open .chest-return {opacity:1}
+body:has(#catalog.is-open) .chest-return {opacity:1}
 .chest-ghost {position:fixed;pointer-events:none;z-index:80;border-radius:5px;object-fit:cover;transform-origin:top left}
 
 .chest-loader {
@@ -40,7 +40,7 @@
 .chest-loader.ready {opacity:0;pointer-events:none}
 @media(prefers-reduced-motion:reduce){.chest *, .chest-loader,.loading-star,.loading-star-fill{animation:none!important;transition:none!important}}
 .motion-off .chest * {animation:none;transition:none}
-@media(max-width:650px){#catalog .chest{min-height:116px}.chest-action{padding:4px}.chest-title{font-size:16px}.chest-lid{gap:5px}}
+@media(max-width:650px){.cloud-head .chest{min-height:116px}.chest-action{padding:4px}.chest-title{font-size:16px}.chest-lid{gap:5px}}
 @media(prefers-reduced-motion:reduce){.chest *, .chest-loader,.chest-loader::before{animation:none!important;transition:none!important}}
 .motion-off .chest * {animation:none;transition:none}
 
@@ -65,11 +65,11 @@
 .chest-layout :is(#videos, #experiments) > h2 { margin-top: clamp(18px, 3vw, 38px); }
 .chest-layout :is(#videos, #experiments) > .folder-panel { grid-column: 1 / -1; }
 .chest-layout #catalog .catalog { padding-inline: clamp(12px, 2vw, 30px); }
-#catalog .chest { min-height: clamp(150px, 21vw, 285px); }
-#catalog .chest-chip { width: min(23%, 220px); }
+.cloud-head .chest { min-height: clamp(150px, 21vw, 285px); }
+.cloud-head .chest-chip { width: min(23%, 220px); }
 
-#catalog .chest-chip {width: min(9%, 88px); height: 38%;}
-@media(max-width:650px){#catalog .chest-chip {width: 11%; height: 35%;}}
+.cloud-head .chest-chip {width: min(9%, 88px); height: 38%;}
+@media(max-width:650px){.cloud-head .chest-chip {width: 11%; height: 35%;}}
 
 /* The open chest offers a visible, keyboard-accessible close control. */
 .chest-return {
@@ -102,16 +102,16 @@
   font-size: 16px;
   transition: transform .3s ease;
 }
-#catalog.is-open .chest-return {
+body:has(#catalog.is-open) .chest-return {
   opacity: 1;
   transform: translate(-50%, -50%) scale(1);
   animation: chest-close-glow 3s ease-in-out infinite alternate;
 }
-#catalog.is-open .chest:is(:hover,:focus-visible) .chest-return {
+body:has(#catalog.is-open) .chest:is(:hover,:focus-visible) .chest-return {
   border-color: #f1ffe9;
   box-shadow: 0 5px 24px #7ee9ca55, inset 0 1px #e3fff44a;
 }
-#catalog.is-open .chest:is(:hover,:focus-visible) .chest-return::after {
+body:has(#catalog.is-open) .chest:is(:hover,:focus-visible) .chest-return::after {
   transform: translateY(-3px);
 }
 @keyframes chest-close-glow {
@@ -119,16 +119,16 @@
   to {box-shadow: 0 5px 22px #0008, 0 0 22px #65c9b366, inset 0 1px #e3fff450}
 }
 @media (prefers-reduced-motion: reduce) {
-  #catalog.is-open .chest-return {animation:none}
+  body:has(#catalog.is-open) .chest-return {animation:none}
 }
 
 /* Return the covers first, then lower the lid, then reveal the covers inside. */
-#catalog.chest-closing .chest-chip {opacity:0}
-#catalog.chest-closing:not(.chest-lowering) .chest-lid {
+body:has(#catalog.chest-closing) .chest-chip {opacity:0}
+body:has(#catalog.chest-closing:not(.chest-lowering)) .chest-lid {
   transform:rotateX(77deg);
   opacity:.68;
 }
-#catalog.chest-closing .chest-chip img {animation-play-state:paused}
+body:has(#catalog.chest-closing) .chest-chip img {animation-play-state:paused}
 
 @media (min-width:1560px) {.media-folders.chest-layout {padding-inline:94px}}
 
@@ -142,7 +142,7 @@
   transform:scale(1);
   transition:transform 1.5s ease;
 }
-#catalog.is-open .chest-stars {transform:scale(1.09)}
+body:has(#catalog.is-open) .chest-stars {transform:scale(1.09)}
 .chest-stars::before,.chest-stars::after {
   content:"";
   position:absolute;
@@ -223,16 +223,15 @@
 }
 
 /* Opening the catalog leaves the chest and its sky above the foldout. */
-.chest-layout #catalog.is-open > h2,
-#catalog.is-open > h2 > .chest,
-#catalog.is-open .chest-well {
+body:has(#catalog.is-open) .cloud-head .chest,
+body:has(#catalog.is-open) .cloud-head .chest-well {
   display:block;
   visibility:visible;
   opacity:1;
 }
 
 /* Ларец — облако созвездий без рамки и углов. */
-#catalog .chest {
+.cloud-head .chest {
   min-height: clamp(172px, 22vw, 292px);
   padding: 0;
   border: 0;
@@ -242,7 +241,7 @@
   box-shadow: none;
   overflow: visible;
 }
-#catalog .chest::before {
+.cloud-head .chest::before {
   content: "";
   position: absolute;
   z-index: -1;
@@ -257,11 +256,11 @@
   transition: opacity .35s ease, transform .45s ease;
   pointer-events: none;
 }
-#catalog .chest:hover::before {
+.cloud-head .chest:hover::before {
   opacity: 1;
   transform: scale(1.04, 1.08);
 }
-#catalog .chest-well {
+.cloud-head .chest-well {
   inset: 0;
   border-radius: 50%;
   overflow: hidden;
@@ -273,19 +272,19 @@
   -webkit-mask-image: radial-gradient(ellipse 49% 46% at 50% 50%, #000 42%, rgba(0,0,0,.86) 70%, transparent 100%);
   mask-image: radial-gradient(ellipse 49% 46% at 50% 50%, #000 42%, rgba(0,0,0,.86) 70%, transparent 100%);
 }
-#catalog .chest-stars {
+.cloud-head .chest-stars {
   background: transparent;
 }
-#catalog .chest-stars::before,
-#catalog .chest-stars::after {
+.cloud-head .chest-stars::before,
+.cloud-head .chest-stars::after {
   inset: -26% -14%;
 }
-#catalog .chest-chip img {
+.cloud-head .chest-chip img {
   border-color: #d6ecdf80;
   border-radius: 5px;
   box-shadow: 0 4px 14px #00101699, 0 0 18px #8fe9d233;
 }
-#catalog .chest-lid {
+.cloud-head .chest-lid {
   inset: 0;
   padding: 0 8%;
   border: 0;
@@ -298,7 +297,7 @@
   justify-items: center;
   gap: 0;
 }
-#catalog .chest-title {
+.cloud-head .chest-title {
   max-width: 100%;
   font: italic 500 clamp(23px, 3.15vw, 44px)/1.06 'Cormorant Garamond', Georgia, serif;
   letter-spacing: .01em;
@@ -306,11 +305,11 @@
   color: #fff8e6;
   text-shadow: 0 2px 16px #00121b, 0 0 28px #9ef3df59, 0 0 48px #69c5d13d;
 }
-#catalog .chest-action,
-#catalog .chest-latch {
+.cloud-head .chest-action,
+.cloud-head .chest-latch {
   display: none;
 }
-#catalog .chest .chest-return {
+.cloud-head .chest .chest-return {
   border-color: #d7f0e666;
   background: linear-gradient(125deg, #10323bd9, #081b23d9);
   -webkit-backdrop-filter: blur(14px);
@@ -318,9 +317,9 @@
   box-shadow: 0 8px 26px #00111880, inset 0 1px #e6fff12b;
 }
 @media (max-width: 650px) {
-  #catalog .chest { min-height: 140px; }
-  #catalog .chest-title { font-size: clamp(20px, 5.8vw, 32px); padding: 0 4%; }
+  .cloud-head .chest { min-height: 140px; }
+  .cloud-head .chest-title { font-size: clamp(20px, 5.8vw, 32px); padding: 0 4%; }
 }
 @media (prefers-reduced-motion: reduce) {
-  #catalog .chest::before { transition: none; }
+  .cloud-head .chest::before { transition: none; }
 }

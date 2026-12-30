@@ -1,6 +1,6 @@
 (() => {
  const folder = document.getElementById('catalog');
- const chest = folder.querySelector('.chest');
+ const chest = document.querySelector('.cloud-head .chest') || folder.querySelector('.chest');
  const chips = [...chest.querySelectorAll('.chest-chip')];
  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
  const animated = () => !reduced.matches && !document.body.classList.contains('motion-off');
