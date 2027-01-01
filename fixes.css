@@ -573,6 +573,9 @@ body:not(.is-playing) .sound-core{--star-energy:0}
 .cover.na-dvortsovoy-sneg-idet {background:#071c24 url("assets/covers/na-dvortsovoy-sneg-idet-wide.webp") center / cover no-repeat}
 .cover.na-dvortsovoy-sneg-idet .cover-art {object-fit:contain;background-color:transparent!important}
 
+.cover.moya-upavshaya-zvezda-english-version {background:#071c24 url("assets/covers/moya-upavshaya-zvezda-english-version-wide.webp") center / cover no-repeat}
+.cover.moya-upavshaya-zvezda-english-version .cover-art {object-fit:contain;background-color:transparent!important}
+
 .cover.a-zhelaniya-vse-letyat {background:#071c24 url("assets/covers/a-zhelaniya-vse-letyat-wide.webp") center / cover no-repeat}
 .cover.a-zhelaniya-vse-letyat .cover-art {object-fit:contain;background-color:transparent!important}
 

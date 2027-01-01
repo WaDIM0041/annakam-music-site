@@ -34,6 +34,7 @@
   note.append(group);
  });
  const tracks=[
+  {"id":"moya-upavshaya-zvezda-english-version","title":"59 - Моя упавшая звезда — English Version","file":"audio/moya-upavshaya-zvezda-english-version.mp3","cover":"moya-upavshaya-zvezda-english-version","fullCover":"assets/covers/moya-upavshaya-zvezda-english-version.webp","trackNumber":59,"word":"","tag":"makanna · TRACK 59 · ОПЕРА ВСЕЛЕННОЙ","description":"Англоязычная версия песни «Моя упавшая звезда» — история о дороге, воспоминаниях и словах, которые остались невысказанными.\n\nНочной вокзал, уходящий поезд и свет в окне становятся частью неспешного музыкального путешествия. Мужской вокал и электронное звучание создают атмосферу ночи на границе с рассветом.\n\nАльбом: «Опера Вселенной»\nПроект: makanna Music Studio\nВерсия: English Version","duration":363.0935},
   {"id":"a-zhelaniya-vse-letyat","title":"58 - А желания всё летят","file":"audio/a-zhelaniya-vse-letyat.mp3","cover":"a-zhelaniya-vse-letyat","fullCover":"assets/covers/a-zhelaniya-vse-letyat.webp","trackNumber":58,"word":"","tag":"makanna · TRACK 58 · ОПЕРА ВСЕЛЕННОЙ","description":"Первое января. Светает. Дворник звёзды с крыльца сметает, а желания всё летят…\n\nТе желания, что мы загадали в Новогоднюю ночь! А может, желания там, над заснеженными крышами, уже встретились.\n\nМы с вами отвели чуду всего одну ночь в году. А может, у него первого января всё только начинается? Послушайте «А желания всё летят» — и пусть у каждого из нас в этом году всё случится.\n\nОпера Вселенной / Opera of the Universe","duration":273.2135},
   {"id":"na-dvortsovoy-sneg-idet","title":"56 - На Дворцовой снег идёт — версия 1.1","file":"audio/na-dvortsovoy-sneg-idet.mp3","cover":"na-dvortsovoy-sneg-idet","fullCover":"assets/covers/na-dvortsovoy-sneg-idet.webp","trackNumber":56,"word":"","tag":"makanna · TRACK 56 · ОПЕРА ВСЕЛЕННОЙ","description":"Новогодний электронный вальс о мгновении, когда время замирает. Мелодия баяна, чистая гитара, атмосферные синтезаторы и праздничный финал переносят слушателя на заснеженную Дворцовую площадь.","duration":279.7335},
   {"id":"spoy-ey-ryzhiy-kot-remix","title":"55 - Спой ей, рыжий кот — Remix","file":"audio/spoy-ey-ryzhiy-kot-remix.mp3","cover":"spoy-ey-ryzhiy-kot-remix","fullCover":"assets/covers/spoy-ey-ryzhiy-kot-remix.webp?v=8960d783","trackNumber":55,"word":"","tag":"makanna · TRACK 55 · ОПЕРА ВСЕЛЕННОЙ","description":"Альтернативная версия той же зимней истории с более выразительной вокальной подачей. От одиночества и ожидания волшебства к маленькому чуду в канун Нового года.","duration":223.1735},
@@ -110,6 +111,7 @@ function renderQueue(){
   });
 }
 const coverImages={
+  'moya-upavshaya-zvezda-english-version':'assets/covers/moya-upavshaya-zvezda-english-version.webp',
   'a-zhelaniya-vse-letyat':'assets/covers/a-zhelaniya-vse-letyat.webp',
   'davay-molcha-pogovorim':'assets/covers/davay-molcha-pogovorim.webp',
   'spoy-ey-ryzhiy-kot-remix':'assets/covers/spoy-ey-ryzhiy-kot-remix.webp?v=8960d783',
