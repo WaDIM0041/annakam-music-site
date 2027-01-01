@@ -35,8 +35,8 @@
  });
  const tracks=[
   {"id":"novyy-god-v-oknakh-vadim-remix","title":"50 - Новый год. Вот-вот… от Вадима","file":"audio/novyy-god-v-oknakh-vadim-remix.mp3","cover":"novyy-god-vot-vot-ot-vadima","fullCover":"assets/covers/novyy-god-vot-vot-ot-vadima.webp","trackNumber":50,"word":"","tag":"makanna · TRACK 50 · ОПЕРА ВСЕЛЕННОЙ","description":"Друзья, поздравляю всех с наступающим Новым годом! 🎄✨ Желаю всем здоровья и любви ❤️ Это самое главное, а всё остальное придёт. Давайте верить, как в детстве, в чудо и Деда Мороза 🎅, загадывать желания в новогоднюю ночь 🌟 И всё у нас будет отлично и хорошо! С праздником! 🎉 Вадим","duration":280.0135},
-  {"id":"spoy-ey-ryzhiy-kot-remix","title":"55 - Спой ей, рыжий кот — Remix","file":"audio/spoy-ey-ryzhiy-kot-remix.mp3","cover":"spoy-ey-ryzhiy-kot-remix","fullCover":"assets/covers/spoy-ey-ryzhiy-kot-remix.webp?v=8960d783","trackNumber":55,"word":"","tag":"makanna · TRACK 55 · ОПЕРА ВСЕЛЕННОЙ","description":"Альтернативная версия той же зимней истории с более выразительной вокальной подачей. От одиночества и ожидания волшебства к маленькому чуду в канун Нового года.","duration":223.1735},
   {"id":"na-dvortsovoy-sneg-idet","title":"56 - На Дворцовой снег идёт — версия 1.1","file":"audio/na-dvortsovoy-sneg-idet.mp3","cover":"na-dvortsovoy-sneg-idet","fullCover":"assets/covers/na-dvortsovoy-sneg-idet.webp","trackNumber":56,"word":"","tag":"makanna · TRACK 56 · ОПЕРА ВСЕЛЕННОЙ","description":"Новогодний электронный вальс о мгновении, когда время замирает. Мелодия баяна, чистая гитара, атмосферные синтезаторы и праздничный финал переносят слушателя на заснеженную Дворцовую площадь.","duration":279.7335},
+  {"id":"spoy-ey-ryzhiy-kot-remix","title":"55 - Спой ей, рыжий кот — Remix","file":"audio/spoy-ey-ryzhiy-kot-remix.mp3","cover":"spoy-ey-ryzhiy-kot-remix","fullCover":"assets/covers/spoy-ey-ryzhiy-kot-remix.webp?v=8960d783","trackNumber":55,"word":"","tag":"makanna · TRACK 55 · ОПЕРА ВСЕЛЕННОЙ","description":"Альтернативная версия той же зимней истории с более выразительной вокальной подачей. От одиночества и ожидания волшебства к маленькому чуду в канун Нового года.","duration":223.1735},
   {"id":"davay-molcha-pogovorim","title":"57 - Давай молча поговорим","file":"audio/davay-molcha-pogovorim.mp3","cover":"davay-molcha-pogovorim","fullCover":"assets/covers/davay-molcha-pogovorim.webp","trackNumber":57,"word":"","tag":"makanna · TRACK 57 · ОПЕРА ВСЕЛЕННОЙ","description":"«Давай молча поговорим» — история о двух людях на разных концах Петербурга. У неё за окном идёт снег, у него — дождь. Они открывают окна и слушают город через пространство и мысли, которые их связывают. Новый год соединяет их дворы одной тихой ночью.\n\nМелодичная электроника, бас-гитара и тёплое звучание аккордеона сопровождают эту встречу на расстоянии.","duration":207.6135},
   {"id":"ty-odna-v2","title":"51 - Ты одна во всей вселенной — звезда в2","file":"audio/ty-odna-v2.mp3","cover":"ty-odna-v2","fullCover":"assets/covers/ty-odna-v2.webp","trackNumber":51,"word":"","tag":"makanna · TRACK 51 · ОПЕРА ВСЕЛЕННОЙ","description":"Рассвет скользит по краю одеяла, и город просыпается для нас. Сквозь сотни версий и сотни лет я узнаю твой тихий, лёгкий свет: ты одна во всей Вселенной, звезда, что озаряет путь издалека. Утренняя песня makanna о надежде, поиске и ожидании встречи.","duration":332.3335},
   {"id":"december-warm-lights","title":"29 - Декабрь (женский вокал)","file":"audio/december-warm-lights.mp3","cover":"december-warm-lights","trackNumber":29,"group":"experiments","word":"","tag":"makanna · TRACK 29 · WINTER TRANCE · 108 BPM","description":"Зимняя композиция о декабре, тёплом свете окон и вечернем Петербурге.","duration":247.0135},
@@ -153,6 +153,8 @@ const coverImages={
  const $=id=>document.getElementById(id),audio=$('audio'),list=$('tracks'),toggle=$('toggle'),seek=$('seek'),queue=$('queue-panel');
  let current=Math.max(0,tracks.findIndex(track=>!track.standalone)),requestId=0,buffering=false,failed=false;
  let playbackState='idle',playIntent=false,recoveryAttempts=0,recoveryTimer=0,pendingSeek=null,repeatMode='all';
+ const TRACK_GAP_MS=2000;
+ let gapTimer=0,gapNext=-1,queueGap=false;
  const format=n=>Number.isFinite(n)?Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0'):'—:—';
  const icon=name=>'<svg aria-hidden="true"><use href="#i-'+name+'"/></svg>';
  // A native audio resource spans each mobile queue. Track boundaries require no JS.
@@ -171,11 +173,15 @@ const coverImages={
  }
  function chapterFor(index) { return chaptersById.get(tracks[index].id); }
  function fileFor(index) { return chapterFor(index)?.queue.file || tracks[index].file; }
- function elapsedInTrack() { return Math.max(0, audio.currentTime - (chapterFor(current)?.start || 0)); }
+ function elapsedInTrack() { return Math.min(trackDuration(), Math.max(0, audio.currentTime - (chapterFor(current)?.start || 0))); }
  function trackDuration() {
   const chapter = chapterFor(current);
-  if (chapter) return chapter.end - chapter.start;
+  if (chapter) return Math.max(0, chapter.end - chapter.start - (chapter.queue.gap || 0));
   return Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : tracks[current].duration;
+ }
+ function inQueueGap() {
+  const chapter = chapterFor(current), gap = chapter?.queue.gap || 0;
+  return Boolean(gap && chapter && audio.readyState && playIntent && !audio.paused && audio.currentTime >= chapter.end - gap && audio.currentTime < chapter.end);
  }
  function seekTrack(seconds) {
   audio.currentTime = (chapterFor(current)?.start || 0) + Math.min(trackDuration(),Math.max(0,seconds));
@@ -197,7 +203,7 @@ const coverImages={
  function message(text,retry=false,next=false){$('status-text').textContent=text;$('status').hidden=!text;$('retry').hidden=!retry;$('error-next').hidden=!next;}
  function clearRecovery(){clearTimeout(recoveryTimer);recoveryTimer=0;}
  function mediaErrorText(error){if(error?.name==='NotAllowedError')return 'Автозапуск запрещён браузером. Нажмите «Воспроизвести».';const code=audio.error?.code;if(code===2)return 'Передача MP3 прервалась. Можно повторить или перейти дальше.';if(code===3)return 'Не удалось декодировать MP3. Можно повторить или перейти дальше.';if(code===4||error?.name==='NotSupportedError')return 'Не удалось открыть MP3. Файл недоступен или формат не поддерживается. Можно повторить или перейти дальше.';if(error?.name==='TimeoutError')return 'Трек не загрузился вовремя. Можно повторить или перейти дальше.';return 'Не удалось включить трек. Проверьте соединение или перейдите дальше.';}
- function failPlayback(text){clearRecovery();playIntent=false;failed=true;playbackState='error';audio.pause();window.AnnaAtmosphere?.setAudioPlaying(false);setBuffer(false);message(text,true,true);update();}
+ function failPlayback(text){clearRecovery();clearGap();queueGap=false;playIntent=false;failed=true;playbackState='error';audio.pause();window.AnnaAtmosphere?.setAudioPlaying(false);setBuffer(false);message(text,true,true);update();}
  function armRecovery(token){
   if(recoveryTimer||!playIntent||audio.paused||audio.ended)return;
   const observedTime=audio.currentTime;
@@ -297,20 +303,21 @@ const coverImages={
  }
  function update(){
   renderQueue();
-  const playing=playbackState==='playing',pending=playIntent&&!playing,t=tracks[current];
-  document.body.classList.toggle('is-playing',playing);
-  toggle.innerHTML=icon(playing||pending?'pause':'play');toggle.setAttribute('aria-label',playing||pending?'Пауза':'Воспроизвести');
-  $('now-title').textContent=t.title;$('now-label').textContent=playing?'СЕЙЧАС ИГРАЕТ':failed?'ОШИБКА ВОСПРОИЗВЕДЕНИЯ':pending?'ЗАГРУЗКА ТРЕКА':'ВЫБРАННЫЙ ТРЕК';
+  const playing=playbackState==='playing',gapping=playbackState==='gap'||queueGap,pending=playIntent&&!playing&&!gapping,t=tracks[current];
+  const active=playing||gapping||pending;
+  document.body.classList.toggle('is-playing',playing||gapping);
+  toggle.innerHTML=icon(active?'pause':'play');toggle.setAttribute('aria-label',active?'Пауза':'Воспроизвести');
+  $('now-title').textContent=t.title;$('now-label').textContent=gapping?'ПАУЗА ПЕРЕД СЛЕДУЮЩЕЙ':playing?'СЕЙЧАС ИГРАЕТ':failed?'ОШИБКА ВОСПРОИЗВЕДЕНИЯ':pending?'ЗАГРУЗКА ТРЕКА':'ВЫБРАННЫЙ ТРЕК';
   $('player-cover').className='mini-cover '+t.cover;
   $('player-cover').style.backgroundImage=coverImages[t.id]?'url("'+coverImages[t.id]+'")':'';
-  $('object-state').textContent=playing?'ВЫ НА СВОЕЙ ВОЛНЕ':pending?'ТРЕК ЗАГРУЖАЕТСЯ':'ВАША ВОЛНА ЖДЁТ';
-  document.querySelector('.sound-button').setAttribute('aria-label',playing||pending?'Пауза: '+t.title:'Слушать песни');
-  document.querySelector('.core-play-icon').innerHTML=icon(playing||pending?'pause':'play');
-  document.querySelector('.core-play-label').textContent=playing||pending?'Пауза':'Слушать';
-  for(const track of tracks){const c=cards.get(track.id),active=track===t;c.card.classList.toggle('active',active);c.play.innerHTML=icon(active&&(playing||pending)?'pause':'play');c.play.setAttribute('aria-label',(active&&(playing||pending)?'Пауза: ':'Слушать: ')+track.title);c.eq.hidden=!active;}
-  document.querySelectorAll('.queue-track').forEach(q=>{q.classList.toggle('active',q.dataset.play===t.id);q.setAttribute('aria-label',(q.dataset.play===t.id&&(playing||pending)?'Пауза: ':'Слушать: ')+tracks.find(x=>x.id===q.dataset.play).title);});
+  $('object-state').textContent=gapping?'ТИХАЯ ПАУЗА':playing?'ВЫ НА СВОЕЙ ВОЛНЕ':pending?'ТРЕК ЗАГРУЖАЕТСЯ':'ВАША ВОЛНА ЖДЁТ';
+  document.querySelector('.sound-button').setAttribute('aria-label',active?'Пауза: '+t.title:'Слушать песни');
+  document.querySelector('.core-play-icon').innerHTML=icon(active?'pause':'play');
+  document.querySelector('.core-play-label').textContent=active?'Пауза':'Слушать';
+  for(const track of tracks){const c=cards.get(track.id),isActive=track===t;c.card.classList.toggle('active',isActive);c.play.innerHTML=icon(isActive&&active?'pause':'play');c.play.setAttribute('aria-label',(isActive&&active?'Пауза: ':'Слушать: ')+track.title);c.eq.hidden=!isActive;}
+  document.querySelectorAll('.queue-track').forEach(q=>{q.classList.toggle('active',q.dataset.play===t.id);q.setAttribute('aria-label',(q.dataset.play===t.id&&active?'Пауза: ':'Слушать: ')+tracks.find(x=>x.id===q.dataset.play).title);});
   if('mediaSession'in navigator){
-   if(playing)navigator.mediaSession.playbackState='playing';
+   if(playing||gapping)navigator.mediaSession.playbackState='playing';
    else if(!playIntent)navigator.mediaSession.playbackState=
     playbackState==='idle'||playbackState==='ended'?'none':'paused';
   }
@@ -318,6 +325,8 @@ const coverImages={
 
  function updateTime(){
   syncChapter();
+  const gapNow=inQueueGap();
+  if(gapNow!==queueGap){queueGap=gapNow;update();}
   const duration=trackDuration(),elapsed=elapsedInTrack();
   $('elapsed').textContent=format(elapsed);$('duration').textContent=format(duration);
   if(chapterFor(current)&&audio.readyState&&navigator.mediaSession?.setPositionState){
@@ -343,6 +352,8 @@ const coverImages={
   }
   pendingBackgroundTrack=null;
   clearRecovery();
+  clearGap();
+  queueGap=false;
   const id=++requestId;failed=false;playIntent=true;recoveryAttempts=0;pendingSeek=null;playbackState='loading';message('');setBuffer(true);
   const src=new URL(fileFor(index),document.baseURI).href;
   const changedSource=audio.src!==src;
@@ -388,7 +399,24 @@ const coverImages={
   }
   update();
  }
- function pausePlayback(){pendingBackgroundTrack=null;requestId++;playIntent=false;clearRecovery();audio.pause();setBuffer(false);if(playbackState!=='error')playbackState='paused';message('');update();}
+ function pausePlayback(){pendingBackgroundTrack=null;requestId++;playIntent=false;clearRecovery();clearGap();queueGap=false;audio.pause();setBuffer(false);if(playbackState!=='error')playbackState='paused';message('');update();}
+ function clearGap(){
+  if(gapTimer){clearTimeout(gapTimer);gapTimer=0;}
+  gapNext=-1;
+ }
+ function startGap(next){
+  clearGap();
+  gapNext=next;
+  playbackState='gap';
+  window.AnnaAtmosphere?.setAudioPlaying(false);
+  setBuffer(false);
+  gapTimer=setTimeout(()=>{
+   const target=gapNext;
+   gapTimer=0;gapNext=-1;
+   if(target>=0&&playIntent)playTrack(target,{automatic:true});
+  },TRACK_GAP_MS);
+  update();
+ }
  function setupClip(openId,dialogId,clipId,small,large){
   const clip=document.getElementById(clipId),dialog=document.getElementById(dialogId),open=document.getElementById(openId);
   if(!clip||!dialog||!open)return null;
@@ -439,12 +467,14 @@ const coverImages={
  audio.addEventListener('play',update);
  function advanceEndedTrack(){
   if(!audio.ended||!playIntent)return false;
+  if(gapTimer)return true;
   clearRecovery();
   const next=stepInGroup(current,1,repeatMode==='all');
-  if(next>=0)playTrack(next,{automatic:true});
+  if(next>=0)startGap(next);
   else{
    playIntent=false;
    playbackState='ended';
+   queueGap=false;
    setBuffer(false);
    window.AnnaAtmosphere?.setAudioPlaying(false);
    update();
@@ -533,7 +563,6 @@ const coverImages={
   closePlayerMenu();
  });
  $('player-collapse').addEventListener('click',()=>{hidePlayer();playerDock.classList.add('is-after-action');playerShortcut.focus({preventScroll:true});});
- $('player-collapse').addEventListener('click',()=>{hidePlayer();playerShortcut.focus({preventScroll:true});});
  let playerSwipe=null;
  player.addEventListener('pointerdown',event=>{
   if(event.pointerType==='mouse'&&event.button!==0)return;
