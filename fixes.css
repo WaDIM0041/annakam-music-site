@@ -576,6 +576,9 @@ body:not(.is-playing) .sound-core{--star-energy:0}
 .cover.moya-upavshaya-zvezda-zhenskiy-vokal-remix {background:#071c24 url("assets/covers/moya-upavshaya-zvezda-zhenskiy-vokal-remix-wide.webp") center / cover no-repeat}
 .cover.moya-upavshaya-zvezda-zhenskiy-vokal-remix .cover-art {object-fit:contain;background-color:transparent!important}
 
+.cover.skolko-mirov-remix {background:#071c24 url("assets/covers/skolko-mirov-remix-wide.webp") center / cover no-repeat}
+.cover.skolko-mirov-remix .cover-art {object-fit:contain;background-color:transparent!important}
+
 .cover.moya-upavshaya-zvezda-english-version {background:#071c24 url("assets/covers/moya-upavshaya-zvezda-english-version-wide.webp") center / cover no-repeat}
 .cover.moya-upavshaya-zvezda-english-version .cover-art {object-fit:contain;background-color:transparent!important}
 
@@ -895,3 +898,16 @@ body:has(#catalog:is(.is-open,.chest-closing)) .cloud-head .chest-title{opacity:
   }
   .floating-player-dock.is-menu-open .floating-player-return-icon svg { width: 16px; height: 16px; }
 }
+
+/* Два варианта одного превью: две одинаковые стандартные кнопки .cover-play на обложке. */
+.cover-play-group{position:absolute;right:18px;bottom:0;z-index:5;display:flex;flex-direction:row-reverse;align-items:flex-start;gap:14px}
+.cover-play-item{position:relative;display:flex;align-items:center;justify-content:center}
+.track .cover-play-group .cover-play{position:relative;right:auto;bottom:auto;flex:0 0 auto}
+.cover-play-label{position:absolute;left:50%;bottom:calc(50% + 6px);transform:translateX(-50%);font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#f1fffa;line-height:1.2;white-space:nowrap;padding:3px 8px;border:1px solid #cfe9d96b;border-radius:999px;background:#071c25c7;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 4px 14px #00101659;pointer-events:none}
+body.is-playing .track.active .cover-play-group .cover-play:not(.is-playing){background:linear-gradient(155deg,#365159ed,#10252bea);border-color:#ffffff8c;color:#fff;box-shadow:inset 0 1px 0 #ffffff66,inset 0 -1px 0 #00000014,0 12px 28px #000b0f66,0 0 0 3px #040c102e;-webkit-backdrop-filter:none;backdrop-filter:none}
+body.is-playing .track.active .cover-play-group .cover-play:not(.is-playing) svg{filter:drop-shadow(0 1px 2px #000a0ec2) drop-shadow(0 0 7px #000a0e59)}
+body.is-playing .track.active .cover-play-group .cover-play:not(.is-playing):hover{background:#36545b}
+@media(max-width:800px){.cover-play-group{right:14px;gap:12px}}
+@media(max-width:600px){.cover-play-group{right:12px;gap:10px}.cover-play-label{font-size:8px;padding:2px 6px}}
+
+.tracks .track.version-hidden{display:none!important}

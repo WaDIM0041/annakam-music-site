@@ -48,6 +48,7 @@
   {"id":"radio-rassvet-ya-tvoya-zarya","title":"44 - Радио Рассвет — Я твоя заря","file":"audio/radio-rassvet-ya-tvoya-zarya.mp3","cover":"radio-rassvet-ya-tvoya-zarya","fullCover":"assets/covers/radio-rassvet-ya-tvoya-zarya.svg","trackNumber":44,"group":"experiments","word":"","tag":"makanna · TRACK 44 · ОПЕРА ВСЕЛЕННОЙ","description":"Рассвет над Невой, огни просыпающегося города и музыкальная волна «Радио Рассвет».","duration":242.6935},
   {"id":"dobroe-utro-moya-zvezda","title":"43 - С добрым утром, моя звезда","file":"audio/dobroe-utro-moya-zvezda.mp3","cover":"dobroe-utro-moya-zvezda","fullCover":"assets/covers/dobroe-utro-moya-zvezda.webp","trackNumber":43,"group":"experiments","word":"","tag":"makanna · TRACK 43 · ОПЕРА ВСЕЛЕННОЙ","description":"Зимнее утро, солнце и снежинка на ресницах любимой. В «С добрым утром, моя звезда» тихому мужскому голосу отвечает озорная мелодия саксофона. Ближе к финалу танцевальный ритм на мгновение стихает, и почти шёпотом звучит обещание обнять её сегодня.","duration":199.2135},
   {"id":"skolko-mirov","title":"38 - Сколько миров-Столько вселенных","file":"audio/skolko-mirov.mp3","cover":"skolko-mirov","trackNumber":38,"word":"","tag":"makanna · TRACK 38 · ОПЕРА ВСЕЛЕННОЙ","description":"Кто-то торопится к любимым, кто-то звонит родителям, кто-то молча смотрит в окно трамвая.","duration":368.56},
+  {"id":"skolko-mirov-remix","title":"61 - Сколько миров-Столько вселенных (Remix)","file":"audio/skolko-mirov-remix.mp3","cover":"skolko-mirov-remix","fullCover":"assets/covers/skolko-mirov-remix.webp","trackNumber":61,"word":"","tag":"makanna · TRACK 61 · ОПЕРА ВСЕЛЕННОЙ","description":"Кто-то торопится к любимым, кто-то звонит родителям, кто-то молча смотрит в окно трамвая.","duration":402.9735},
   {"id":"navsegda-bass-wave","title":"39 - Навсегда — Басовая волна Транс","file":"audio/navsegda-bass-wave.mp3","cover":"navsegda-bass-wave","trackNumber":39,"word":"","tag":"makanna · TRACK 39 · ТРАНС","description":"Песня по мотивам стихотворения Зельвина Горна «Как хорошо быть чьей-то навсегда». Авторство части строк оспаривается.","lyricsUrl":"https://stihi.ru/2009/11/29/1873","disputeUrl":"https://stihi.ru/avtor/helgashar","duration":223.76},
   {"id":"chashka-u-okna","title":"40 - Чашка у окна","file":"audio/chashka-u-okna.mp3","cover":"chashka-u-okna","fullCover":"assets/covers/chashka-u-okna.webp?v=03db8246","trackNumber":40,"group":"experiments","word":"","tag":"makanna · TRACK 40 · ОПЕРА ВСЕЛЕННОЙ","description":"«Чашка у окна» — песня из альбома makanna «Опера Вселенной». Мягкая электроника, глубокий бас и близкий мужской голос. Чашка на подоконнике и засохший листок сирени в тетради напоминают о человеке, для которого всё ещё хочется оставить свет.","duration":213.984},
   {"id":"svet-u-okna","title":"34 - Свет у окна","file":"audio/svet-u-okna.mp3","cover":"svet-u-okna","trackNumber":34,"word":"","tag":"makanna · TRACK 34 · ОПЕРА ВСЕЛЕННОЙ","description":"Тёплый свет лампы и звёздное небо над городом. Композиция из проекта «Опера Вселенной».","duration":274.6135},
@@ -112,6 +113,7 @@ function renderQueue(){
   });
 }
 const coverImages={
+  'skolko-mirov-remix':'assets/covers/skolko-mirov-remix.webp',
   'moya-upavshaya-zvezda-zhenskiy-vokal-remix':'assets/covers/moya-upavshaya-zvezda-zhenskiy-vokal-remix.webp',
   'moya-upavshaya-zvezda-english-version':'assets/covers/moya-upavshaya-zvezda-english-version.webp',
   'a-zhelaniya-vse-letyat':'assets/covers/a-zhelaniya-vse-letyat.webp',
@@ -205,6 +207,7 @@ const coverImages={
   }
  }
  const cards=new Map();
+ function cardEntry(t){return t?(t.id==='skolko-mirov-remix'?cards.get('skolko-mirov'):cards.get(t.id)):null;}
  let pendingBackgroundTrack=null;
  function message(text,retry=false,next=false){$('status-text').textContent=text;$('status').hidden=!text;$('retry').hidden=!retry;$('error-next').hidden=!next;}
  function clearRecovery(){clearTimeout(recoveryTimer);recoveryTimer=0;}
@@ -274,7 +277,7 @@ const coverImages={
  function render(){
   list.replaceChildren();$('experiments-tracks').replaceChildren();$('queue-tracks').replaceChildren();
   tracks.forEach((t,i)=>{
-   const card=document.createElement('article');card.className='track reveal';card.dataset.id=t.id;
+   const card=document.createElement('article');card.className='track reveal'+(t.id==='skolko-mirov-remix'?' version-hidden':'');card.dataset.id=t.id;
    const cover=document.createElement('div');cover.className='cover '+t.cover;
    cover.innerHTML='<span class="cover-number" aria-hidden="true">'+String(t.trackNumber||i+1).padStart(2,'0')+'</span><span class="cover-note" aria-hidden="true">makanna / ORIGINAL SOUND</span>'+(['december-enters-home','unfamiliar-window-progressive-mix'].includes(t.id)?'<span class="cover-orbit" aria-hidden="true"></span>':'');
    const artwork=document.createElement('img');artwork.className='cover-art';artwork.alt='';artwork.setAttribute('aria-hidden','true');artwork.width=1200;artwork.height=1200;artwork.loading='lazy';artwork.decoding='async';artwork.fetchPriority='low';artwork.src=coverImages[t.id]||'assets/aurora-coast-mobile.webp';cover.prepend(artwork);const view=document.createElement('button');view.type='button';view.className='cover-view';view.setAttribute('aria-label','Открыть обложку: '+t.title);view.addEventListener('click',()=>openCover(t.fullCover||(t.id==='navsegda-bass-wave'?'assets/covers/navsegda-bass-wave.webp':t.id==='skolko-mirov'?'assets/covers/skolko-mirov.webp':t.id==='svet-u-okna'?'assets/covers/svet-u-okna.webp':t.id==='ya-poranshe-ee5ab504'?'assets/covers/ya-poranshe-remix.webp':t.id==='ya-poranshe-e64a3d3d'?'assets/covers/ya-poranshe-mix.webp':artwork.src),t.title));cover.append(view);
@@ -283,7 +286,22 @@ const coverImages={
    playingLabel.className='track-playing-label';
    playingLabel.setAttribute('aria-hidden','true');
    playingLabel.textContent='Сейчас играет';
-   const play=document.createElement('button');play.className='cover-play';play.dataset.play=t.id;cover.append(play);
+   const pairCard=t.id==='skolko-mirov';
+   let play=null,versions=null;
+   if(pairCard){
+    versions=[];
+    const group=document.createElement('div');group.className='cover-play-group';group.setAttribute('role','group');group.setAttribute('aria-label','Слушать оригинал или ремикс');
+    for(const [vid,vlabel] of [['skolko-mirov','Оригинал'],['skolko-mirov-remix','Ремикс']]){
+     const vt=tracks.find(x=>x.id===vid)||t;
+     const item=document.createElement('div');item.className='cover-play-item';
+     const lab=document.createElement('span');lab.className='cover-play-label';lab.textContent=vlabel;lab.setAttribute('aria-hidden','true');item.append(lab);
+     const vb=document.createElement('button');vb.type='button';vb.className='cover-play';vb.dataset.play=vid;vb.dataset.versionId=vid;vb.dataset.label=vlabel;vb.dataset.title=vt.title;vb.setAttribute('aria-label','Слушать '+vlabel.toLowerCase()+' — '+vt.title);vb.innerHTML=icon('play');
+     item.append(vb);group.append(item);versions.push(vb);
+    }
+    cover.append(group);play=versions[0];
+   }else{
+    play=document.createElement('button');play.className='cover-play';play.dataset.play=t.id;cover.append(play);
+   }
    const info=document.createElement('div');info.className='track-info';
    const names=document.createElement('div'),tag=document.createElement('p'),title=document.createElement('h3'),description=document.createElement('p'),artist=document.createElement('p');
    tag.className='eyebrow';tag.textContent=t.tag;title.textContent=t.title;description.className='track-description';description.textContent=t.description;const descMore=document.createElement('button');descMore.type='button';descMore.className='track-description-more';descMore.textContent='Читать полностью';descMore.setAttribute('aria-expanded','false');descMore.hidden=true;descMore.addEventListener('click',()=>{const opened=description.classList.toggle('is-expanded');descMore.textContent=opened?'Свернуть':'Читать полностью';descMore.setAttribute('aria-expanded',String(opened));syncDescriptionToggles();});
@@ -296,12 +314,13 @@ const coverImages={
     description.append(' ',links);
    }
    artist.className='track-artist';artist.textContent='makanna';
-   const eq=document.createElement('span');eq.className='track-equalizer';eq.setAttribute('aria-hidden','true');eq.innerHTML='<i></i><i></i><i></i>';eq.hidden=true;artist.append(eq);names.append(tag,title,playingLabel,description,descMore,artist);
+   const eq=document.createElement('span');eq.className='track-equalizer';eq.setAttribute('aria-hidden','true');eq.innerHTML='<i></i><i></i><i></i>';eq.hidden=true;artist.append(eq);
+   names.append(tag,title,playingLabel,description,descMore,artist);
    const tail=document.createElement('div');tail.className='track-tail';const duration=document.createElement('span');duration.className='track-duration';duration.textContent=format(t.duration)+' / MP3';
    const download=document.createElement('a');download.className='download';download.href=t.file;download.download=t.title+'.mp3';download.setAttribute('aria-label','Скачать '+t.title+' в MP3');download.title='Скачать MP3';download.innerHTML=icon('down');const shareButton=document.createElement('button');shareButton.type='button';shareButton.className='share-track';shareButton.textContent='Поделиться';shareButton.setAttribute('aria-label','Поделиться: '+t.title);shareButton.addEventListener('click',()=>share(t.title,shareUrl(t.id)));tail.append(duration,shareButton);if(audioEnabled)tail.append(download);
-   info.append(names,tail);card.append(cover,info);(t.group==='experiments'?$('experiments-tracks'):list).append(card);cards.set(t.id,{card,play,eq});
+   info.append(names,tail);card.append(cover,info);(t.group==='experiments'?$('experiments-tracks'):list).append(card);cards.set(t.id,{card,play,eq,versions});
   });
-  $('collection-count').textContent=$('track-count').textContent=$('nav-count').textContent=String(list.childElementCount).padStart(2,'0');$('experiments-count').textContent=String($('experiments-tracks').childElementCount).padStart(2,'0');
+  const mainCount=tracks.filter(track=>trackGroup(track)==='main').length;$('collection-count').textContent=$('track-count').textContent=$('nav-count').textContent=String(mainCount).padStart(2,'0');$('experiments-count').textContent=String($('experiments-tracks').childElementCount).padStart(2,'0');
   if(!descriptionResizeObserver&&'ResizeObserver'in window){descriptionResizeObserver=new ResizeObserver(syncDescriptionToggles);}
   document.querySelectorAll('.track-description').forEach(d=>descriptionResizeObserver?.observe(d));
   requestAnimationFrame(syncDescriptionToggles);
@@ -320,7 +339,25 @@ const coverImages={
   document.querySelector('.sound-button').setAttribute('aria-label',active?'Пауза: '+t.title:'Слушать песни');
   document.querySelector('.core-play-icon').innerHTML=icon(active?'pause':'play');
   document.querySelector('.core-play-label').textContent=active?'Пауза':'Слушать';
-  for(const track of tracks){const c=cards.get(track.id),isActive=track===t;c.card.classList.toggle('active',isActive);c.play.innerHTML=icon(isActive&&active?'pause':'play');c.play.setAttribute('aria-label',(isActive&&active?'Пауза: ':'Слушать: ')+track.title);c.eq.hidden=!isActive;}
+  for(const track of tracks){
+    const c=cards.get(track.id);if(!c)continue;
+    const isActive=track===t||(Boolean(c.versions)&&(t.id==='skolko-mirov'||t.id==='skolko-mirov-remix'));
+    c.card.classList.toggle('active',isActive);
+    if(c.versions){
+     for(const vb of c.versions){
+      const vActive=vb.dataset.versionId===t.id;
+      const vPlaying=vActive&&active;
+      vb.classList.toggle('is-current',vActive);
+      vb.classList.toggle('is-playing',vPlaying);
+      vb.innerHTML=icon(vPlaying?'pause':'play');
+      vb.setAttribute('aria-label',(vPlaying?'Пауза: ':'Слушать ')+vb.dataset.label.toLowerCase()+' — '+vb.dataset.title);
+     }
+    }else{
+     c.play.innerHTML=icon(isActive&&active?'pause':'play');
+     c.play.setAttribute('aria-label',(isActive&&active?'Пауза: ':'Слушать: ')+track.title);
+    }
+    c.eq.hidden=!isActive;
+   }
   document.querySelectorAll('.queue-track').forEach(q=>{q.classList.toggle('active',q.dataset.play===t.id);q.setAttribute('aria-label',(q.dataset.play===t.id&&active?'Пауза: ':'Слушать: ')+tracks.find(x=>x.id===q.dataset.play).title);});
   if('mediaSession'in navigator){
    if(playing||gapping)navigator.mediaSession.playbackState='playing';
@@ -503,7 +540,7 @@ const coverImages={
  const player=document.querySelector('.player');
  function revealCurrentTrack(){
   const t=tracks[current];if(!t)return;
-  const entry=cards.get(t.id);if(!entry)return;
+  const entry=cardEntry(t);if(!entry)return;
   const {card}=entry;
   if(card.hidden){search.value='';filter();}
   if(!queue.hidden)showQueue(false);
@@ -692,7 +729,7 @@ const coverImages={
   $('experiments').querySelector('.folder-toggle').scrollIntoView({block:'center'});
  });
  revealFolderAnchor();
- function filter(){const query=search.value.trim().toLocaleLowerCase();let count=0;tracks.forEach(t=>{const card=cards.get(t.id).card;card.hidden=!t.title.toLocaleLowerCase().includes(query);if(!card.hidden){count++;card.classList.remove('waiting');}});$('empty').hidden=count>0;$('experiment-results').hidden=!query || !$('experiments-tracks').querySelector('.track:not([hidden])');}
+ function filter(){const query=search.value.trim().toLocaleLowerCase();let count=0;tracks.forEach(t=>{const entry=cardEntry(t);if(!entry||t.id==='skolko-mirov-remix'||entry.card.dataset.id!==t.id)return;const card=entry.card;const check=t.id==='skolko-mirov'?[t,...tracks.filter(x=>x.id==='skolko-mirov-remix')]:[t];card.hidden=!check.some(x=>x.title.toLocaleLowerCase().includes(query));if(!card.hidden){count++;card.classList.remove('waiting');}});$('empty').hidden=count>0;$('experiment-results').hidden=!query || !$('experiments-tracks').querySelector('.track:not([hidden])');}
  search.addEventListener('input',filter);
  $('clear-search').addEventListener('click',()=>{search.value='';filter();search.focus();});
  function showQueue(open){queue.hidden=!open;$('queue').setAttribute('aria-expanded',String(open));$('queue').setAttribute('aria-label',open?'Закрыть очередь треков':'Открыть очередь треков');}
@@ -709,7 +746,7 @@ const coverImages={
  const sharedIndex=tracks.findIndex(track=>track.id===sharedTrack);
  if(sharedIndex>=0){
   current=sharedIndex;
-  const card=cards.get(tracks[current].id).card;
+  const card=cardEntry(tracks[current]).card;
   const folder=$(trackGroup(tracks[current])==='experiments'?'experiments':'catalog');
   setFolder(folder,true);
   // Measure the shared track once the folder has finished expanding.
